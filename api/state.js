@@ -50,7 +50,7 @@ function publicSlice(st) {
   return {
     settings: {
       studioName: s.settings.studioName, address: s.settings.address, metro: s.settings.metro,
-      city: s.settings.city, about: s.settings.about, hours: s.settings.hours,
+      city: s.settings.city, about: s.settings.about, hours: s.settings.hours, schedule: s.settings.schedule,
       bookingRules: s.settings.bookingRules, phone: s.settings.phone, telegram: s.settings.telegram, telegramBotUrl: s.settings.telegramBotUrl,
     },
     services: s.services.filter((x) => x.active !== false),
@@ -216,6 +216,7 @@ export default async function handler(req, res) {
     if (action === 'book') {
       const state = ensureState(await loadState());
       const b = body.booking || {};
+      b.masterId = 'oksana'; b.masterName = 'Оксана'; // персональная студия: единственный специалист
       if (!b.masterId || !b.serviceTitle || !b.startsAt || !b.clientName) return send(res, 400, { ok: false, error: 'booking requires serviceTitle, masterId, startsAt, clientName' });
       if (Number.isNaN(new Date(b.startsAt).getTime())) return send(res, 400, { ok: false, error: 'invalid startsAt' });
       if (bookingConflict(state, b)) return send(res, 409, { ok: false, error: 'Этот слот уже занят. Выберите другое время.' });

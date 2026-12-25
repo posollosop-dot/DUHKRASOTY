@@ -241,6 +241,36 @@ body.modal-open{overflow:hidden;padding-right:var(--sbw,0px)}
 footer{border-top:1px solid var(--line);padding:34px 0 44px;color:#a9bfb0;font-size:13.5px}
 footer b{font-family:var(--serif);color:var(--milk);font-size:17px}
 
+/* ---------- screens / home tiles / contacts ---------- */
+.screen-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.screen-note{color:#b9c9bf;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+.home-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.home-intro p{color:#b9c9bf;max-width:540px;font-size:15px}
+.home-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.htile{position:relative;border:1px solid var(--line);padding:0;overflow:hidden;border-radius:20px;min-height:172px;cursor:pointer;text-align:left;background:var(--green2);color:var(--milk)}
+.htile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.htile:hover img{transform:scale(1.04)}
+.htile::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(6,18,14,.88))}
+.htile.wide{grid-column:span 2}
+.htile-t{position:absolute;left:18px;right:18px;bottom:16px;z-index:1;font-family:var(--serif);font-size:23px;font-weight:600}
+.htile-t small{display:block;font-family:var(--sans);font-size:13px;color:#d8e4db;margin-top:4px;font-weight:400;line-height:1.4}
+.htile.text{display:flex;align-items:center;min-height:104px;background:linear-gradient(120deg,var(--green2),var(--emerald));grid-column:span 3}
+.htile.text::after{display:none}
+.htile.text .htile-t{position:relative;left:auto;right:auto;bottom:auto;padding:18px}
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:22px;align-items:start}
+.contact-map{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--green2)}
+.contact-map iframe{width:100%;height:420px;border:0;display:block}
+.flink{background:none;border:0;color:#a9bfb0;font-size:13.5px;cursor:pointer;padding:0}
+.flink:hover{color:#fff;text-decoration:underline}
+.about-list{list-style:none;margin-top:12px;display:grid;gap:8px}
+.about-list li{color:#d5e1d8;font-size:14.5px;padding-left:18px;position:relative}
+.about-list li::before{content:'—';position:absolute;left:0;color:var(--wood)}
+.svc-detail-img{width:100%;height:230px;object-fit:cover;border-radius:16px;margin-bottom:16px}
+@media(min-width:901px){.gal-grid figure:first-child{grid-column:span 2}}
+@media(max-width:1200px){.topbar-in{gap:10px}.nav{order:4;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}.nav button{white-space:nowrap}}
+@media(max-width:900px){.home-tiles{grid-template-columns:1fr 1fr}.htile.text{grid-column:span 2}.contact-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.home-tiles{grid-template-columns:1fr}.htile.wide,.htile.text{grid-column:auto}}
+
 @media (max-width:900px){
   .hero-in{grid-template-columns:1fr;padding-top:44px}
   .hero-photo img{height:460px}
@@ -272,11 +302,12 @@ footer b{font-family:var(--serif);color:var(--milk);font-size:17px}
     <span class="mode-badge" id="modeBadge">подключение…</span>
     <nav class="nav" id="mainNav">
       <button data-nav="home" class="on">Главная</button>
-      <button data-goto="catalog">Услуги</button>
-      <button data-goto="consult">Консультации</button>
-      <button data-goto="gallery">Галерея</button>
+      <button data-nav="directions">Направления</button>
+      <button data-nav="services">Услуги и цены</button>
+      <button data-nav="about">Об Оксане</button>
+      <button data-nav="gallery">Галерея</button>
+      <button data-nav="contacts">Контакты</button>
       <button data-nav="cabinet">Кабинет</button>
-      <button data-nav="admin">Админ</button>
     </nav>
     <button class="btn small ghost" id="hdrTg" aria-label="Привязать Telegram">✈ Telegram</button>
     <button class="btn small" id="hdrBook">Записаться</button>
@@ -288,17 +319,17 @@ footer b{font-family:var(--serif);color:var(--milk);font-size:17px}
   <section class="hero" style="padding:0">
     <div class="hero-in">
       <div>
-        <div class="kicker">Премиальная студия красоты</div>
+        <div class="kicker">Персональная студия Оксаны</div>
         <h1>Дух <em>Красоты</em></h1>
-        <p>Стрижки, окрашивания, биозавивка, укладки и уход за волосами — а рядом с креслом мастера тихие консультации по нумерологии и Human Design. Глубокий зелёный, тёплое дерево и свет, в котором хочется остаться.</p>
+        <p>Стрижки, окрашивания, биозавивка, укладки и уход за волосами, а также консультации по нумерологии и Human Design — всё в одном тихом пространстве у метро Большевиков. Запись — сразу к Оксане: без выбора мастера и лишних шагов.</p>
         <div class="hero-addr">
           <span class="chip">📍 <span data-set="addressLine">Пятилеток 17/2</span></span>
           <span class="chip">🚇 <span data-set="metro">метро Большевиков</span></span>
           <span class="chip">🕙 <span data-set="hoursLine">Ежедневно 10:00–20:00</span></span>
         </div>
         <div style="display:flex;gap:12px;flex-wrap:wrap">
-          <button class="btn" data-book="">Записаться онлайн</button>
-          <a class="btn ghost" href="#catalog">Смотреть услуги</a>
+          <button class="btn" data-book="">Записаться</button>
+          <button class="btn ghost" data-nav="services">Услуги и цены</button>
         </div>
       </div>
       <figure class="hero-photo">
@@ -308,33 +339,32 @@ footer b{font-family:var(--serif);color:var(--milk);font-size:17px}
     </div>
   </section>
 
-  <section id="directions">
+  <section class="home-navsec" style="padding-top:34px">
     <div class="wrap">
-      <div class="kicker">Направления студии</div>
-      <h2 class="sec">Шесть направлений — одна студия</h2>
-      <p class="lead">Парикмахерские услуги и консультации оформлены как самостоятельные направления: у каждого своя подача, свои специалисты и свой сценарий записи.</p>
-      <div class="dir-grid" id="dirGrid"></div>
+      <div class="home-intro">
+        <div><div class="kicker">Куда пойдём?</div><h2 class="sec" style="margin-bottom:0">Выберите раздел</h2></div>
+        <p>Каждый раздел открывается отдельно — спокойно, без длинной ленты. Не знаете, с чего начать? Загляните в «Об Оксане» или сразу запишитесь.</p>
+      </div>
+      <div class="home-tiles">
+        <button class="htile wide" data-nav="directions"><img src="assets/studio-wallpaper.jpg" alt="" loading="lazy"><span class="htile-t">Направления<small>Стрижки, окрашивания, уход и консультации — что предлагает студия</small></span></button>
+        <button class="htile" data-nav="services"><img src="assets/studio-chair-detail.jpg" alt="" loading="lazy"><span class="htile-t">Услуги и цены<small>Каталог с ценами и подробностями</small></span></button>
+        <button class="htile" data-book=""><img src="assets/studio-chair.jpg" alt="" loading="lazy"><span class="htile-t">Онлайн-запись<small>Свободные часы — сразу к Оксане</small></span></button>
+        <button class="htile" data-nav="about"><img src="assets/studio-wide.jpg" alt="" loading="lazy"><span class="htile-t">Об Оксане<small>Познакомиться и понять подход</small></span></button>
+        <button class="htile" data-nav="gallery"><img src="assets/hero-salon.jpg" alt="" loading="lazy"><span class="htile-t">Галерея<small>Атмосфера студии в деталях</small></span></button>
+        <button class="htile text" data-nav="contacts"><span class="htile-t">Контакты<small>Пятилеток 17/2 · метро Большевиков — адрес, часы и маршрут</small></span></button>
+      </div>
     </div>
   </section>
+</main>
 
-  <section id="catalog" style="padding-top:10px">
+<main class="view" id="view-directions">
+  <section id="directions">
     <div class="wrap">
-      <div class="kicker">Каталог услуг</div>
-      <h2 class="sec">Услуги и запись</h2>
-      <p class="lead">Выберите направление и услугу — каждая карточка ведёт в запись с реальными свободными слотами выбранного специалиста.</p>
-      <div class="toolbar">
-        <div class="search"><input class="inp" id="svcSearch" type="search" placeholder="Поиск услуги: каскад, airtouch, профиль…"></div>
-        <select class="inp" id="svcSub" style="max-width:280px" aria-label="Подкатегория"></select>
-      </div>
-      <div class="toolbar" id="dirChips" style="margin-top:4px"></div>
-      <div class="svc-grid" id="svcGrid"></div>
-      <noscript>
-        <div class="panel" style="margin-top:22px">
-          <h3 style="font-size:22px;margin-bottom:10px">Услуги студии «Дух Красоты»</h3>
-          <p style="color:#d5e1d8;font-size:14.5px">Стрижки женские, мужские и детские; окрашивания (однотонные, сложные техники Airtouch, балаяж, шатуш, мелирование, осветление и работа с блондом); биозавивка и укладки; уход за волосами; консультации по нумерологии и Human Design. Студия находится в Санкт-Петербурге на улице Пятилеток 17/2, метро Большевиков. Для записи включите JavaScript или позвоните студии.</p>
-        </div>
-      </noscript>
-      <div id="svcEmpty"></div>
+      <div class="screen-head"><button class="btn small ghost" data-nav="home">← На главную</button><span class="screen-note">Дух красоты · Оксана</span></div>
+      <div class="kicker">Направления студии</div>
+      <h2 class="sec">Шесть направлений — одна студия</h2>
+      <p class="lead">Парикмахерские услуги и консультации — шесть самостоятельных направлений. Откройте направление, чтобы увидеть его задачи и услуги внутри.</p>
+      <div class="dir-grid" id="dirGrid"></div>
     </div>
   </section>
 
@@ -367,18 +397,51 @@ footer b{font-family:var(--serif);color:var(--milk);font-size:17px}
     </div>
   </section>
 
+</main>
+
+<main class="view" id="view-services">
+  <section id="catalog" style="padding-top:10px">
+    <div class="wrap">
+      <div class="screen-head"><button class="btn small ghost" data-nav="home">← На главную</button><span class="screen-note">Дух красоты · Оксана</span></div>
+      <div class="kicker">Каталог</div>
+      <h2 class="sec">Услуги и цены</h2>
+      <p class="lead">Цены, длительность и подробности каждой услуги. Кнопка «Подробнее» открывает карточку услуги, а «Записаться» ведёт сразу к Оксане.</p>
+      <div class="toolbar">
+        <div class="search"><input class="inp" id="svcSearch" type="search" placeholder="Поиск услуги: каскад, airtouch, профиль…"></div>
+        <select class="inp" id="svcSub" style="max-width:280px" aria-label="Подкатегория"></select>
+      </div>
+      <div class="toolbar" id="dirChips" style="margin-top:4px"></div>
+      <div class="svc-grid" id="svcGrid"></div>
+      <noscript>
+        <div class="panel" style="margin-top:22px">
+          <h3 style="font-size:22px;margin-bottom:10px">Услуги студии «Дух Красоты»</h3>
+          <p style="color:#d5e1d8;font-size:14.5px">Стрижки женские, мужские и детские; окрашивания (однотонные, сложные техники Airtouch, балаяж, шатуш, мелирование, осветление и работа с блондом); биозавивка и укладки; уход за волосами; консультации по нумерологии и Human Design. Студия находится в Санкт-Петербурге на улице Пятилеток 17/2, метро Большевиков. Для записи включите JavaScript или позвоните студии.</p>
+        </div>
+      </noscript>
+      <div id="svcEmpty"></div>
+    </div>
+  </section>
+
+</main>
+
+<main class="view" id="view-gallery">
   <section id="gallery" style="padding-top:6px">
     <div class="wrap">
+      <div class="screen-head"><button class="btn small ghost" data-nav="home">← На главную</button><span class="screen-note">Дух красоты · Оксана</span></div>
       <div class="kicker">Галерея</div>
       <h2 class="sec">Атмосфера студии</h2>
       <div class="gal-grid" id="galGrid"></div>
     </div>
   </section>
 
+</main>
+
+<main class="view" id="view-about">
   <section id="about" style="padding-top:6px">
     <div class="wrap">
-      <div class="kicker">О студии</div>
-      <h2 class="sec">Дух Красоты на Пятилеток</h2>
+      <div class="screen-head"><button class="btn small ghost" data-nav="home">← На главную</button><span class="screen-note">Дух красоты · Оксана</span></div>
+      <div class="kicker">Обо мне</div>
+      <h2 class="sec">Оксана и её студия</h2>
       <figure class="about-photo">
         <img src="assets/studio-wide.jpg" width="1280" height="720" loading="lazy" alt="Студия «Дух Красоты» целиком: рабочее место у зеркала с подсветкой, торшер, бордовое кресло и изумрудная штора">
         <figcaption>Пространство студии: мягкий свет у зеркала, кресло мастера и глубокая зелень штор — тишина перед началом работы.</figcaption>
@@ -392,7 +455,14 @@ footer b{font-family:var(--serif);color:var(--milk);font-size:17px}
             <dt>Часы работы</dt><dd data-set="hoursLine">Ежедневно 10:00–20:00</dd>
             <dt>Запись</dt><dd>Онлайн на сайте, по телефону или в Telegram — как удобно</dd>
           </dl>
-          <div style="margin-top:18px"><button class="btn" data-book="">Записаться</button></div>
+          <b style="font-family:var(--serif);font-size:19px;display:block;margin-top:22px">Мой подход</b>
+          <ul class="about-list">
+            <li>Один человек и одна запись: вы всегда попадаете ко мне лично, а не к случайному мастеру.</li>
+            <li>Сначала разговор и оценка состояния волос, потом процедура — особенно в сложных окрашиваниях.</li>
+            <li>Честная стоимость до начала работы: если цена зависит от объёма, скажу об этом заранее.</li>
+            <li>Спокойный темп — без навязанных услуг и «продаж в кресле».</li>
+          </ul>
+          <div style="margin-top:18px"><button class="btn" data-book="">Записаться ко мне</button></div>
         </div>
         <div>
           <div class="panel light" style="margin-bottom:16px">
@@ -400,6 +470,37 @@ footer b{font-family:var(--serif);color:var(--milk);font-size:17px}
             <p class="hint" id="rulesText" style="margin-top:8px"></p>
           </div>
           <div id="newsBox"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== CONTACTS ===================== -->
+<main class="view" id="view-contacts">
+  <section id="contacts">
+    <div class="wrap">
+      <div class="screen-head"><button class="btn small ghost" data-nav="home">← На главную</button><span class="screen-note">Дух красоты · Оксана</span></div>
+      <div class="kicker">Контакты</div>
+      <h2 class="sec">Как найти студию</h2>
+      <p class="lead">Студия находится у метро Большевиков. Позвоните, напишите или постройте маршрут — и приходите вовремя: запись ведётся плотно, без очередей и ожидания.</p>
+      <div class="contact-grid" style="margin-top:24px">
+        <div class="panel">
+          <dl class="kv">
+            <dt>Адрес</dt><dd data-set="addressLine">Пятилеток 17/2</dd>
+            <dt>Метро</dt><dd data-set="metro">Большевиков (Проспект Большевиков)</dd>
+            <dt>Часы работы</dt><dd id="contactHours">Ежедневно 10:00–20:00</dd>
+          </dl>
+          <div class="btn-row" style="margin-top:20px">
+            <a class="btn" id="contactCall" href="tel:" style="display:none">Позвонить</a>
+            <button class="btn ghost" id="contactTg">✈ Написать в Telegram</button>
+            <a class="btn ghost" id="contactRoute" href="https://yandex.ru/maps/?text=" target="_blank" rel="noopener">Построить маршрут</a>
+            <button class="btn" data-book="">Записаться к Оксане</button>
+          </div>
+          <p class="hint" style="margin-top:16px">Точный маршрут до подъезда построят Яндекс Карты по кнопке выше. Если нашли студию не сразу — позвоните, подскажу.</p>
+        </div>
+        <div class="contact-map">
+          <iframe title="Студия «Дух красоты» на карте: Санкт-Петербург, Пятилеток 17/2" src="https://www.google.com/maps?q=%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%2C%20%D0%9F%D1%8F%D1%82%D0%B8%D0%BB%D0%B5%D1%82%D0%BE%D0%BA%2017/2&z=16&output=embed" loading="lazy"></iframe>
         </div>
       </div>
     </div>
@@ -477,10 +578,11 @@ footer b{font-family:var(--serif);color:var(--milk);font-size:17px}
     <b>Дух Красоты</b>
     <div style="margin-top:6px">Санкт-Петербург, Пятилеток 17/2 · метро Большевиков · <span data-set="hoursLine">Ежедневно 10:00–20:00</span></div>
     <div style="margin-top:4px">Онлайн-запись, личный кабинет и push-напоминания — после вашего разрешения.</div>
-    <nav style="margin-top:14px;display:flex;gap:18px;flex-wrap:wrap" aria-label="Разделы сайта">
-      <a href="#directions">Направления</a><a href="#catalog">Услуги и запись</a><a href="#consult">Нумерология и Human Design</a><a href="#gallery">Галерея</a><a href="#about">О студии</a>
-      <a href="https://yandex.ru/maps/?text=%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%2C%20%D0%9F%D1%8F%D1%82%D0%B8%D0%BB%D0%B5%D1%82%D0%BE%D0%BA%2017%2F2" target="_blank" rel="noopener">Открыть в Яндекс Картах</a>
+    <nav style="margin-top:14px;display:flex;gap:18px;flex-wrap:wrap;align-items:center" aria-label="Разделы сайта">
+      <button class="flink" data-nav="directions">Направления</button><button class="flink" data-nav="services">Услуги и цены</button><button class="flink" data-nav="about">Об Оксане</button><button class="flink" data-nav="gallery">Галерея</button><button class="flink" data-nav="contacts">Контакты</button>
+      <a class="flink" href="https://yandex.ru/maps/?text=%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%2C%20%D0%9F%D1%8F%D1%82%D0%B8%D0%BB%D0%B5%D1%82%D0%BE%D0%BA%2017%2F2" target="_blank" rel="noopener">Открыть в Яндекс Картах</a>
     </nav>
+    <div style="margin-top:16px"><button class="btn small ghost" data-open-admin>Вход для студии · Админка</button></div>
   </div>
 </footer>
 
@@ -567,7 +669,7 @@ function seedServices(){
           active:true, needsConsult:flags.includes('C'), onlineAllowed:flags.includes('O'),
           needsBirth:flags.includes('B'), allowBodygraph:flags.includes('F'),
           prep:prepFor(dir,flags,sub),
-          masterIds: dir==='num'||dir==='hd' ? ['m3'] : dir==='color' ? ['m2'] : dir==='bio'||dir==='care' ? ['m1','m2'] : ['m1','m2'],
+          masterIds:['oksana'],
         });
       }
     }
@@ -579,17 +681,16 @@ function seedState(){
     settings:{
       studioName:'Дух Красоты', address:'Пятилеток 17/2', metro:'Большевиков (Проспект Большевиков)',
       city:'Санкт-Петербург', phone:'', telegram:'',
-      about:'«Дух Красоты» — студия у метро Большевиков, где парикмахерское искусство встречается с тихими консультационными практиками. Глубокий ботанический зелёный, изумрудный текстиль, бордовые акценты и тёплое дерево задают камерную атмосферу: здесь не торопятся и смотрят на волосы как на часть образа в целом.',
+      about:'Меня зовут Оксана, и «Дух красоты» — моя студия у метро Большевиков. Здесь нет большого зала и случайных мастеров: вы приходите ко мне лично — на разговор, стрижку, окрашивание или консультацию. Глубокий ботанический зелёный, изумрудный текстиль, бордовые акценты и тёплое дерево задают камерную атмосферу, где не торопятся и смотрят на волосы как на часть образа в целом.',
       hours:{start:10,end:20,step:30,buffer:15},
+      schedule:{workDays:[1,2,3,4,5,6,0],break:{enabled:false,start:'13:00',end:'13:30'},daysOff:{},customHours:{}},
       bookingRules:'Перенос и отмена — не позже чем за 3 часа до визита. Сложное окрашивание начинается с консультации и оценки состояния волос. Для онлайн-консультаций ссылка приходит после подтверждения записи.',
       remind24h:true, remind2h:true, remindHours24:24, remindHours2:2,
       adminPin:'2026', vapidPublicKey:'', telegramBotUrl:'', galleryExtraUrls:[],
     },
     services:seedServices(),
     masters:[
-      {id:'m1',name:'Мастер-парикмахер',spec:'Женские и детские стрижки, укладки, уход',directions:['cuts','bio','care'],active:true},
-      {id:'m2',name:'Колорист',spec:'Сложные окрашивания, осветление, биозавивка',directions:['color','bio','care','cuts'],active:true},
-      {id:'m3',name:'Консультант',spec:'Нумерология и Human Design',directions:['num','hd'],active:true},
+      {id:'oksana',name:'Оксана',spec:'Основатель студии — запись только к ней',directions:['cuts','color','bio','care','num','hd'],active:true},
     ],
     bookings:[], pushSubs:[], pushLog:[], telegramBindings:{},
     news:[{id:'n1',title:'Онлайн-запись открыта',text:'Выбирайте направление, услугу и свободное время — кнопка «Записаться» вверху страницы. Сложные окрашивания начнём с консультации.',active:true,createdAt:new Date().toISOString()}],
@@ -661,7 +762,19 @@ function applySettings(){
   const s=DB.settings;
   $$('[data-set="addressLine"]').forEach(e=>e.textContent=s.address||'Пятилеток 17/2');
   $$('[data-set="metro"]').forEach(e=>e.textContent='метро '+(s.metro||'Большевиков'));
-  $$('[data-set="hoursLine"]').forEach(e=>e.textContent='Ежедневно '+settingsStr());
+  const sch=scheduleOf();
+  $$('[data-set="hoursLine"]').forEach(e=>e.textContent=(sch.workDays.length===7?'Ежедневно ':'По расписанию ')+settingsStr());
+  const ch=$('#contactHours');
+  if(ch){
+    const names=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
+    ch.innerHTML=[1,2,3,4,5,6,0].map(d=>'<div>'+names[d]+': '+(sch.workDays.includes(d)?settingsStr():'выходной')+'</div>').join('')
+      +(sch.brk?'<div>Перерыв: '+esc(sch.brk.start)+'–'+esc(sch.brk.end)+'</div>':'')
+      +(Object.keys(sch.daysOff).length?'<div>Закрытые даты: '+Object.keys(sch.daysOff).sort().map(esc).join(', ')+'</div>':'');
+  }
+  const call=$('#contactCall');
+  if(call){ const ph=digits(s.phone); if(ph){ call.href='tel:+'+ph; call.style.display=''; } else { call.style.display='none'; } }
+  const route=$('#contactRoute');
+  if(route) route.href='https://yandex.ru/maps/?text='+encodeURIComponent((s.city||'Санкт-Петербург')+', '+(s.address||'Пятилеток 17/2'));
   const about=$('#aboutText'); if(about) about.textContent=s.about||'';
   const rules=$('#rulesText'); if(rules) rules.textContent=s.bookingRules||'';
   document.title=(s.studioName||'Дух Красоты')+' — студия у метро Большевиков | Стрижки, окрашивания, консультации';
@@ -670,6 +783,13 @@ function applySettings(){
 /* ---------- каталог ---------- */
 let catDir='all', catSub='all';
 const svcById=(id)=>DB.services.find(s=>s.id===id);
+const ONLY_SPECIALIST={id:'oksana',name:'Оксана',spec:'Основатель студии — запись только к ней',directions:['cuts','color','bio','care','num','hd'],active:true};
+function normalizeStudioData(){
+  if(!DB) return;
+  DB.masters=[{...ONLY_SPECIALIST}];
+  (DB.services||[]).forEach(sv=>{sv.masterIds=['oksana'];});
+  (DB.bookings||[]).forEach(b=>{b.masterId='oksana'; b.masterName='Оксана';});
+}
 const masterById=(id)=>(DB.masters||[]).find(m=>m.id===id);
 function priceLabel(s){
   if(!s) return '';
@@ -694,12 +814,13 @@ function openDirectionModal(dirId){
   const items=DB.services.filter(s=>s.direction===dirId&&s.active!==false);
   $('#modalBox').classList.remove('wide');
   $('#modalBox').innerHTML='<h2>'+esc(d.title)+'</h2><p class="sub">'+esc(d.note)+' Услуг в направлении: '+items.length+'.</p>'
-    +(items.length?items.map(s=>'<div class="booking-item" style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div style="min-width:200px;flex:1"><b>'+esc(s.title)+'</b><div class="hint" style="color:#7a857c">'+esc(s.subcategory)+' · '+s.durationMin+' мин'+(s.needsConsult?' · сначала консультация':'')+'</div></div><span class="tag price">'+esc(priceLabel(s))+'</span><button class="btn small" data-dirbooksvc="'+s.id+'">Записаться</button></div>').join(''):'<div class="warnbox">В этом направлении пока нет активных услуг.</div>')
-    +'<div class="btn-row"><button class="btn ghost" id="dirAll" style="color:var(--green2);border-color:#b7a77f">Весь каталог</button><span class="sp"></span><button class="btn ghost" id="dirClose" style="color:var(--green2);border-color:#b7a77f">Закрыть</button></div>';
+    +(items.length?items.map(s=>'<div class="booking-item" style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div style="min-width:200px;flex:1"><b>'+esc(s.title)+'</b><div class="hint" style="color:#7a857c">'+esc(s.subcategory)+' · '+s.durationMin+' мин'+(s.needsConsult?' · сначала консультация':'')+'</div></div><span class="tag price">'+esc(priceLabel(s))+'</span><button class="btn small ghost" data-dirinfo="'+s.id+'" style="color:var(--green2);border-color:#b7a77f">Подробнее</button><button class="btn small" data-dirbooksvc="'+s.id+'">Записаться</button></div>').join(''):'<div class="warnbox">В этом направлении пока нет активных услуг.</div>')
+    +'<div class="btn-row"><button class="btn ghost" id="dirAll" style="color:var(--green2);border-color:#b7a77f">Услуги направления</button><span class="sp"></span><button class="btn ghost" id="dirClose" style="color:var(--green2);border-color:#b7a77f">Закрыть</button></div>';
   openModal();
   
   $$('#modalBox [data-dirbooksvc]').forEach(b=>b.onclick=()=>openBooking({serviceId:b.dataset.dirbooksvc}));
-  const da=$('#dirAll'); if(da) da.onclick=()=>{closeModal();catDir=dirId;catSub='all';renderCatalog();document.getElementById('catalog').scrollIntoView({behavior:'smooth'});}; const dc=$('#dirClose'); if(dc) dc.onclick=closeModal;
+  $$('#modalBox [data-dirinfo]').forEach(b=>b.onclick=()=>openServiceDetail(b.dataset.dirinfo));
+  const da=$('#dirAll'); if(da) da.onclick=()=>{closeModal();catDir=dirId;catSub='all';renderCatalog();showView('services');}; const dc=$('#dirClose'); if(dc) dc.onclick=closeModal;
 }
 function subOptions(){
   const subs=[...new Set(DB.services.filter(s=>(catDir==='all'||s.direction===catDir)&&s.active!==false).map(s=>s.subcategory))];
@@ -723,10 +844,11 @@ function renderCatalog(){
     return '<article class="svc"><div class="svc-top"><div><div class="sub">'+esc(directionOf(s).title)+' · '+esc(s.subcategory)+'</div><h3>'+esc(s.title)+'</h3></div>'
       +'<button class="fav'+(fav?' on':'')+'" data-fav="'+s.id+'" aria-label="В избранное">'+(fav?'♥':'♡')+'</button></div>'
       +'<p>'+esc(s.description||'')+'</p><div class="svc-meta">'+tags+'</div>'
-      +'<div class="svc-foot"><span class="price">'+esc(priceLabel(s))+'</span><button class="btn small" data-book="'+s.id+'">Записаться</button></div></article>';
+      +'<div class="svc-foot"><span class="price">'+esc(priceLabel(s))+'</span><button class="btn small ghost" data-svcinfo="'+s.id+'" style="color:var(--green2);border-color:#b7a77f">Подробнее</button><button class="btn small" data-book="'+s.id+'">Записаться</button></div></article>';
   }).join('');
   $('#svcEmpty').innerHTML=list.length?'':'<div class="empty">Ничего не нашлось. Попробуйте другой запрос или направление.</div>';
   $$('#svcGrid [data-book]').forEach(b=>b.onclick=()=>openBooking({serviceId:b.dataset.book}));
+  $$('#svcGrid [data-svcinfo]').forEach(b=>b.onclick=()=>openServiceDetail(b.dataset.svcinfo));
   $$('#svcGrid [data-fav]').forEach(b=>b.onclick=()=>{
     const id=b.dataset.fav;
     prefs.favorites=prefs.favorites.includes(id)?prefs.favorites.filter(x=>x!==id):[...prefs.favorites,id];
@@ -758,17 +880,35 @@ function renderNews(){
 }
 
 /* ---------- слоты ---------- */
+function scheduleOf(){
+  const s=(DB.settings&&DB.settings.schedule)||{};
+  return {
+    workDays:Array.isArray(s.workDays)?s.workDays:[0,1,2,3,4,5,6],
+    brk:(s.brk&&s.brk.enabled)?s.brk:null,
+    daysOff:s.daysOff||{},
+    customHours:s.customHours||{},
+  };
+}
+function minsOf(t){ const m=String(t||'').split(':'); const v=(Number(m[0])||0)*60+(Number(m[1])||0); return v; }
 function genSlots(dateStr,masterId,durationMin,excludeId){
   const h=DB.settings.hours||{start:10,end:20,step:30,buffer:15};
-  const step=Number(h.step||30), buffer=Number(h.buffer||15);
+  const sch=scheduleOf();
   const dayStart=new Date(dateStr+'T00:00:00');
   if(Number.isNaN(dayStart.getTime())) return [];
-  const close=new Date(dateStr+'T'+pad(h.end)+':00:00');
+  if(sch.daysOff[dateStr]) return [];
+  if(!sch.workDays.includes(dayStart.getDay())) return [];
+  const cust=sch.customHours[dateStr];
+  const startH=cust?Number(cust.start):Number(h.start), endH=cust?Number(cust.end):Number(h.end);
+  const step=Number(h.step||30), buffer=Number(h.buffer||15);
+  const close=new Date(dateStr+'T'+pad(endH)+':00:00');
   const now=new Date();
-  const occ=occupiedBookings(excludeId).filter(b=>b.masterId===masterId);
+  const occ=occupiedBookings(excludeId).filter(b=>b.masterId===(masterId||'oksana'));
+  const brkS=sch.brk?minsOf(sch.brk.start):null, brkE=sch.brk?minsOf(sch.brk.end):null;
   const out=[];
-  for(let cur=new Date(dateStr+'T'+pad(h.start)+':00:00'); cur.getTime()+durationMin*60000<=close.getTime(); cur=new Date(cur.getTime()+step*60000)){
+  for(let cur=new Date(dateStr+'T'+pad(startH)+':00:00'); cur.getTime()+durationMin*60000<=close.getTime(); cur=new Date(cur.getTime()+step*60000)){
     if(dateKey(cur)===dateKey(now)&&cur.getTime()<now.getTime()+30*60000) continue;
+    const curM=cur.getHours()*60+cur.getMinutes();
+    if(brkS!==null&&curM<brkE&&(curM+durationMin)>brkS) continue;
     const end=cur.getTime()+durationMin*60000;
     const clash=occ.some(b=>{
       const bs=new Date(b.startsAt).getTime(); const be=bs+(Number(b.durationMin)||60)*60000+buffer*60000;
@@ -778,6 +918,7 @@ function genSlots(dateStr,masterId,durationMin,excludeId){
   }
   return out;
 }
+
 function hasConflict(masterId,startsAt,durationMin,excludeId){
   const s=new Date(startsAt).getTime(); const e=s+(Number(durationMin)||60)*60000;
   return occupiedBookings(excludeId).some(b=>{
@@ -796,23 +937,17 @@ function formatsFor(s){
   return ['studio'];
 }
 const FORMAT_LABEL={studio:'В студии',online:'Онлайн',agree:'По предварительной договорённости'};
-function mastersForService(s){
-  if(!s) return DB.masters.filter(m=>m.active!==false);
-  const ids=(s.masterIds&&s.masterIds.length)?s.masterIds:DB.masters.filter(m=>(m.directions||[]).includes(s.direction)).map(m=>m.id);
-  const list=DB.masters.filter(m=>m.active!==false&&ids.includes(m.id));
-  return list.length?list:DB.masters.filter(m=>m.active!==false);
-}
 function openBooking(prefill={}){
   if(movedSection) restoreMoved();
   const svc=prefill.serviceId?svcById(prefill.serviceId):null;
   bk={
     step:1, directionId:prefill.directionId||(svc?svc.direction:'cuts'),
-    serviceId:prefill.serviceId||'', masterId:prefill.masterId||'',
+    serviceId:prefill.serviceId||'', masterId:'oksana',
     format:'studio', consultFirst:null, date:dateKey(new Date()), time:'',
     name:prefs.client.name||'', phone:prefs.client.phone||'', email:prefs.client.email||'', telegram:prefs.client.telegram||'',
     comment:'', birthDate:'', birthTime:'', birthPlace:'', bodygraphName:'', errors:'',
   };
-  if(svc){ bk.masterId=mastersForService(svc)[0]?.id||bk.masterId; bk.consultFirst=svc.needsConsult?true:false; }
+  if(svc){ bk.consultFirst=svc.needsConsult?true:false; }
   renderBooking(); openModal();
 }
 function bkService(){return svcById(bk.serviceId);}
@@ -864,11 +999,34 @@ function openModal(){
 }
 function modalHead(title,sub){
   return '<h2>'+esc(title)+'</h2>'+(sub?'<p class="sub">'+esc(sub)+'</p>':'')
-    +'<div class="steps">'+['Услуга','Специалист и формат','Дата и время','Контакты','Подтверждение'].map((t,i)=>{
+    +'<div class="steps">'+['Услуга','Дата и время','Контакты','Подтверждение'].map((t,i)=>{
       const n=i+1; const cls=n===bk.step?'on':(n<bk.step?'done':''); return '<span class="'+cls+'">'+n+'. '+t+'</span>';}).join('')+'</div>';
 }
+function serviceVisual(s){
+  if(!s) return 'assets/studio-wide.jpg';
+  if(s.direction==='num'||s.direction==='hd') return 'assets/mood-botanical.jpg';
+  const pool={'cuts':'assets/studio-chair.jpg','color':'assets/studio-wallpaper.jpg','bio':'assets/studio-wide.jpg','care':'assets/studio-chair-detail.jpg'};
+  return pool[s.direction]||'assets/studio-wide.jpg';
+}
+function openServiceDetail(id){
+  const s=svcById(id); if(!s) return;
+  if(movedSection) restoreMoved();
+  const box=$('#modalBox'); box.classList.remove('wide');
+  box.innerHTML='<img class="svc-detail-img" src="'+esc(serviceVisual(s))+'" alt="">'
+    +'<h2>'+esc(s.title)+'</h2><p class="sub">'+esc(directionOf(s).title)+' · '+esc(s.subcategory)+'</p>'
+    +(s.description?'<p style="font-size:15px;margin-bottom:14px">'+esc(s.description)+'</p>':'')
+    +'<div class="bk-meta"><span class="tag price">'+esc(priceLabel(s))+'</span><span class="tag dur">'+s.durationMin+' мин</span>'
+    +(s.needsConsult?'<span class="tag warn">сначала консультация</span>':'')
+    +'<span class="tag">'+esc(s.onlineAllowed?'очно и онлайн':'в студии')+'</span></div>'
+    +(s.prep?'<div class="sumbox"><b>Подготовка и особенности:</b> '+esc(s.prep)+'</div>':'')
+    +'<p class="hint" style="color:#7a857c">Запись ведётся сразу к Оксане — выбирать специалиста не нужно.</p>'
+    +'<div class="btn-row"><button class="btn ghost" id="svcDetailClose" style="color:var(--green2);border-color:#b7a77f">Назад</button><span class="sp"></span><button class="btn" id="svcDetailBook">Записаться</button></div>';
+  openModal();
+  const cl=$('#svcDetailClose'); if(cl) cl.onclick=closeModal;
+  const bkBtn=$('#svcDetailBook'); if(bkBtn) bkBtn.onclick=()=>openBooking({serviceId:s.id});
+}
 function renderBooking(){
-  const box=$('#modalBox'); const s=bkService();
+  const box=$('#modalBox'); box.classList.remove('wide'); const s=bkService();
   let body='';
   if(bk.step===1){
     const services=DB.services.filter(x=>x.active!==false&&x.direction===bk.directionId);
@@ -876,100 +1034,103 @@ function renderBooking(){
       +DIRECTIONS.map(d=>'<option value="'+d.id+'"'+(d.id===bk.directionId?' selected':'')+'>'+esc(d.title)+'</option>').join('')+'</select></div>'
       +'<div class="field"><label>Услуга</label><select class="inp" id="bkSvc"><option value="">Выберите услугу…</option>'
       +services.map(x=>'<option value="'+x.id+'"'+(x.id===bk.serviceId?' selected':'')+'>'+esc(x.subcategory)+' — '+esc(x.title)+' · '+x.durationMin+' мин · '+esc(priceLabel(x))+(x.needsConsult?' · сначала консультация':'')+'</option>').join('')+'</select></div>'
-      +(s?'<div class="sumbox"><b>'+esc(s.title)+'</b><br>'+esc(s.description||'')+(s.prep?'<br><span class="hint" style="color:#7a857c">'+esc(s.prep)+'</span>':'')+'</div>':'<div class="sumbox">Сначала выберите направление и услугу. Для сложных окрашиваний стоимость уточняется после консультации и оценки состояния волос.</div>');
-  } else if(bk.step===2){
-    const masters=mastersForService(s);
-    body='<div class="field"><label>Специалист</label><div class="radio-row">'
-      +masters.map(m=>'<label><input type="radio" name="bkMaster" value="'+m.id+'"'+(bk.masterId===m.id?' checked':'')+'><span><b>'+esc(m.name)+'</b><small>'+esc(m.spec||'')+'</small></span></label>').join('')+'</div></div>'
-      +'<div class="field"><label>Формат</label><div class="radio-row">'
-      +formatsFor(s).map(f=>'<label><input type="radio" name="bkFormat" value="'+f+'"'+(bk.format===f?' checked':'')+'><span>'+FORMAT_LABEL[f]+'</span></label>').join('')+'</div></div>'
+      +(s?'<div class="sumbox"><b>'+esc(s.title)+'</b><br>'+esc(s.description||'')+'<br>'+esc(priceLabel(s))+' · '+s.durationMin+' мин'+(s.prep?'<br><span class="hint" style="color:#7a857c">'+esc(s.prep)+'</span>':'')+'</div>':'<div class="sumbox">Сначала выберите направление и услугу. Для сложных окрашиваний стоимость уточняется после консультации и оценки состояния волос.</div>')
+      +(s&&s.onlineAllowed?'<div class="field"><label>Формат</label><div class="radio-row">'
+        +formatsFor(s).map(f=>'<label><input type="radio" name="bkFormat" value="'+f+'"'+(bk.format===f?' checked':'')+'><span>'+FORMAT_LABEL[f]+'</span></label>').join('')+'</div></div>':'')
       +(s&&s.needsConsult?'<div class="field"><label>Как начнём?</label><div class="radio-row">'
         +'<label><input type="radio" name="bkConsult" value="1"'+(bk.consultFirst?' checked':'')+'><span><b>Сначала консультация</b><small>Оценка состояния волос и подбор точной стоимости/техники — 30 минут.</small></span></label>'
-        +'<label><input type="radio" name="bkConsult" value="0"'+(!bk.consultFirst?' checked':'')+'><span><b>Сразу к услуге</b><small>Если состояние волос уже оценено мастером.</small></span></label></div></div>':'');
-  } else if(bk.step===3){
+        +'<label><input type="radio" name="bkConsult" value="0"'+(!bk.consultFirst?' checked':'')+'><span><b>Сразу к услуге</b><small>Если состояние волос уже оценено.</small></span></label></div></div>':'');
+  } else if(bk.step===2){
     const today=dateKey(new Date()); const maxD=dateKey(new Date(Date.now()+30*86400000));
-    const slots=genSlots(bk.date,bk.masterId,bkDuration(),bk.editId);
+    const slots=genSlots(bk.date,'oksana',bkDuration(),bk.editId);
     body='<div class="form-row"><div class="field"><label>Дата</label><input class="inp" id="bkDate" type="date" min="'+today+'" max="'+maxD+'" value="'+bk.date+'"></div>'
-      +'<div class="field"><label>Специалист</label><input class="inp" disabled value="'+esc((masterById(bk.masterId)||{}).name||'—')+'"></div></div>'
-      +'<p class="hint" style="color:#7a857c">Свободные слоты для «'+esc(bkTitle())+'» · '+bkDuration()+' мин. Занятые интервалы скрыты, а не помечены фиктивно.</p>'
-      +(slots.length?'<div class="slots">'+slots.map(t=>'<button class="slot'+(bk.time===t?' on':'')+'" data-slot="'+t+'">'+t+'</button>').join('')+'</div>':'<div class="warnbox">На эту дату свободных слотов нет. Выберите другой день или специалиста.</div>');
-  } else if(bk.step===4){
+      +'<div class="field"><label>Услуга</label><input class="inp" disabled value="'+esc(bkTitle())+'"></div></div>'
+      +'<p class="hint" style="color:#7a857c">Свободные часы Оксаны для «'+esc(bkTitle())+'» · '+bkDuration()+' мин. Занятые интервалы скрыты, а не помечены фиктивно.</p>'
+      +(slots.length?'<div class="slots">'+slots.map(t=>'<button class="slot'+(bk.time===t?' on':'')+'" data-slot="'+t+'">'+t+'</button>').join('')+'</div>':'<div class="warnbox">На эту дату свободного времени нет. Выберите другой день.</div>');
+  } else if(bk.step===3){
     body='<div class="form-row"><div class="field"><label>Ваше имя *</label><input class="inp" id="bkName" value="'+esc(bk.name)+'" placeholder="Как обращаться"></div>'
       +'<div class="field"><label>Телефон *</label><input class="inp" id="bkPhone" inputmode="tel" value="'+esc(bk.phone)+'" placeholder="+7 ___ ___-__-__"></div></div>'
-      +'<div class="form-row"><div class="field"><label>Email'+(bk.format==='online'?' *':'')+'</label><input class="inp" id="bkEmail" type="email" value="'+esc(bk.email)+'" placeholder="you@example.com"></div>'
-      +'<div class="field"><label>Telegram</label><input class="inp" id="bkTg" value="'+esc(bk.telegram)+'" placeholder="@username"></div></div>'
+      +(bk.format!=='studio'?'<div class="form-row"><div class="field"><label>Email</label><input class="inp" id="bkEmail" type="email" value="'+esc(bk.email)+'" placeholder="you@example.com"></div>'
+        +'<div class="field"><label>Telegram</label><input class="inp" id="bkTg" value="'+esc(bk.telegram)+'" placeholder="@username"></div></div>'
+        +'<p class="hint" style="color:#7a857c;margin:-6px 0 12px">Для онлайн-формата укажите email или Telegram — туда придёт ссылка и напоминание.</p>':'')
       +(s&&s.needsBirth?'<div class="sumbox"><b>Для построения карты нужны данные рождения</b><div class="form-row" style="margin-top:10px"><div class="field"><label>Дата рождения</label><input class="inp" id="bkBirthDate" type="date" value="'+esc(bk.birthDate)+'"></div><div class="field"><label>Точное время</label><input class="inp" id="bkBirthTime" type="time" value="'+esc(bk.birthTime)+'"></div></div><div class="field"><label>Место рождения</label><input class="inp" id="bkBirthPlace" value="'+esc(bk.birthPlace)+'" placeholder="Город, страна"></div><p class="hint" style="color:#7a857c">Данные используются только для подготовки разбора и не отображаются публично.</p></div>':'')
       +(s&&s.allowBodygraph?'<div class="field"><label>Готовый файл/изображение бодиграфа (необязательно)</label><input class="inp" id="bkBodyFile" type="file" accept="image/*,.pdf"><div class="hint" id="bkBodyName" style="color:#7a857c;margin-top:6px">'+esc(bk.bodygraphName||'Файл не прикреплён')+'</div></div>':'')
       +(s&&s.prep?'<div class="sumbox"><b>Подготовка:</b> '+esc(s.prep)+'</div>':'')
-      +'<div class="field"><label>Комментарий</label><textarea class="inp" id="bkComment" placeholder="Пожелания, история окрашиваний, вопросы к консультации…">'+esc(bk.comment)+'</textarea></div>';
-  } else if(bk.step===5){
-    const m=masterById(bk.masterId)||{};
+      +'<div class="field"><label>Комментарий <span style="color:#7a857c;font-weight:400">(необязательно)</span></label><textarea class="inp" id="bkComment" placeholder="Пожелания, история окрашиваний, вопросы…">'+esc(bk.comment)+'</textarea></div>';
+  } else if(bk.step===4){
     body='<div class="sumbox"><b>'+esc(bkTitle())+'</b><br>'
-      +'Специалист: '+esc(m.name||'—')+'<br>Формат: '+esc(FORMAT_LABEL[bk.format]||bk.format)+'<br>'
+      +'Запись к Оксане лично<br>Формат: '+esc(FORMAT_LABEL[bk.format]||bk.format)+'<br>'
       +'Когда: '+esc(fmtWhen(new Date(bk.date+'T'+bk.time+':00').toISOString()))+' · '+bkDuration()+' мин<br>'
       +'Стоимость: '+esc(bk.consultFirst&&s&&s.needsConsult?'уточняется после консультации':priceLabel(s))+'<br>'
       +'Гость: '+esc(bk.name)+' · '+esc(bk.phone)+(bk.email?' · '+esc(bk.email):'')+'<br>'
       +'Адрес студии: '+(DB.settings.city?esc(DB.settings.city)+', ':'')+esc(DB.settings.address||'')+', метро '+esc(DB.settings.metro||'')+'</div>'
       +'<p class="hint" style="color:#7a857c">'+esc(DB.settings.bookingRules||'')+'</p>'
       +(bk.errors?'<div class="warnbox" style="margin-top:14px">'+esc(bk.errors)+'</div>':'');
-  } else if(bk.step===6){
-    body='<div class="okbox"><b>Заявка '+esc(bk.doneCode||'')+' принята.</b><br>Мы отправили её мастеру студии. Подтверждение придёт сообщением; перед визитом напомним за 24 часа и за 2 часа — если вы разрешите push-уведомления.</div>'
+  } else if(bk.step===5){
+    body='<div class="okbox"><b>Заявка '+esc(bk.doneCode||'')+' принята.</b><br>Оксана получила её и подтвердит запись сообщением; перед визитом напомнит за 24 часа и за 2 часа — если вы разрешите push-уведомления.</div>'
       +'<div class="sumbox">'+esc(bkTitle())+'<br>'+esc(fmtWhen(new Date(bk.date+'T'+bk.time+':00').toISOString()))+' · '+esc(FORMAT_LABEL[bk.format]||'')+'</div>'
       +(!prefs.pushSub?'<p class="hint" style="color:#7a857c;margin-bottom:10px">Включённые push-уведомления напомнят о записи. Разрешение спросим только сейчас, после успешной записи.</p>':'');
   }
-  const back=bk.step>1&&bk.step<6?'<button class="btn ghost" id="bkBack" style="color:var(--green2);border-color:#b7a77f">Назад</button>':'';
-  const next=bk.step<5?'<button class="btn" id="bkNext">Далее</button>'
-    : bk.step===5?'<button class="btn" id="bkSubmit">Подтвердить запись</button>'
+  const back=bk.step>1&&bk.step<5?'<button class="btn ghost" id="bkBack" style="color:var(--green2);border-color:#b7a77f">Назад</button>':'';
+  const next=bk.step<4?'<button class="btn" id="bkNext">Далее</button>'
+    : bk.step===4?'<button class="btn" id="bkSubmit">Подтвердить запись</button>'
     : '<button class="btn" id="bkToCabin">Мои записи</button><button class="btn ghost" id="bkTg" style="color:var(--green2);border-color:#b7a77f">✈ Привязать Telegram</button>'+(!prefs.pushSub?'<button class="btn ghost" id="bkPush" style="color:var(--green2);border-color:#b7a77f">Включить push-напоминания</button>':'')+'<button class="btn ghost" id="bkDone" style="color:var(--green2);border-color:#b7a77f">Закрыть</button>';
-  box.innerHTML=modalHead(bk.step===6?'Заявка принята':bkTitle(), bk.step===6?'Готово — ваша запись сохранена.':'Студия «Дух Красоты» · Пятилеток 17/2 · метро Большевиков')
-    +(bk.errors&&bk.step<5?'<div class="warnbox">'+esc(bk.errors)+'</div>':'')
+  box.innerHTML=modalHead(bk.step===5?'Заявка принята':bkTitle(), bk.step===5?'Готово — ваша запись сохранена.':'Студия «Дух Красоты» · Пятилеток 17/2 · метро Большевиков')
+    +(bk.errors&&bk.step<4?'<div class="warnbox">'+esc(bk.errors)+'</div>':'')
     +body+'<div class="btn-row">'+back+'<span class="sp"></span>'+next+'</div>';
   syncModalChrome(); box.scrollTop=0; bindBooking();
 }
 function readBookingStep(){
   if(!bk) return;
-  if(bk.step===1){ bk.directionId=$('#bkDir')?.value||bk.directionId; bk.serviceId=$('#bkSvc')?.value||''; }
-  if(bk.step===2){ bk.masterId=document.querySelector('input[name="bkMaster"]:checked')?.value||bk.masterId; bk.format=document.querySelector('input[name="bkFormat"]:checked')?.value||bk.format; const c=document.querySelector('input[name="bkConsult"]:checked'); if(c) bk.consultFirst=c.value==='1'; }
-  if(bk.step===3){ bk.date=$('#bkDate')?.value||bk.date; }
-  if(bk.step===4){ bk.name=$('#bkName')?.value.trim()||''; bk.phone=$('#bkPhone')?.value.trim()||''; bk.email=$('#bkEmail')?.value.trim()||''; bk.telegram=$('#bkTg')?.value.trim()||''; bk.comment=$('#bkComment')?.value||''; if($('#bkBirthDate')){bk.birthDate=$('#bkBirthDate').value;bk.birthTime=$('#bkBirthTime').value;bk.birthPlace=$('#bkBirthPlace').value.trim();} const f=$('#bkBodyFile'); if(f&&f.files&&f.files[0]) bk.bodygraphName=f.files[0].name+' ('+Math.max(1,Math.round(f.files[0].size/1024))+' КБ)'; }
+  if(bk.step===1){
+    bk.directionId=$('#bkDir')?.value||bk.directionId; bk.serviceId=$('#bkSvc')?.value||'';
+    const f=document.querySelector('input[name="bkFormat"]:checked'); if(f) bk.format=f.value;
+    const c=document.querySelector('input[name="bkConsult"]:checked'); if(c) bk.consultFirst=c.value==='1';
+  }
+  if(bk.step===2){ bk.date=$('#bkDate')?.value||bk.date; }
+  if(bk.step===3){
+    bk.name=$('#bkName')?.value.trim()||''; bk.phone=$('#bkPhone')?.value.trim()||'';
+    bk.email=$('#bkEmail')?.value.trim()||''; bk.telegram=$('#bkTg')?.value.trim()||'';
+    bk.comment=$('#bkComment')?.value||'';
+    if($('#bkBirthDate')){bk.birthDate=$('#bkBirthDate').value;bk.birthTime=$('#bkBirthTime').value;bk.birthPlace=$('#bkBirthPlace').value.trim();}
+    const f=$('#bkBodyFile'); if(f&&f.files&&f.files[0]) bk.bodygraphName=f.files[0].name+' ('+Math.max(1,Math.round(f.files[0].size/1024))+' КБ)';
+  }
 }
 function validateStep(){
   readBookingStep(); bk.errors='';
   if(bk.step===1&&!bk.serviceId){bk.errors='Выберите услугу из списка.';return false;}
-  if(bk.step===2&&!bk.masterId){bk.errors='Выберите специалиста.';return false;}
-  if(bk.step===3&&!bk.time){bk.errors='Выберите свободное время.';return false;}
-  if(bk.step===4){
+  if(bk.step===2&&!bk.time){bk.errors='Выберите свободное время.';return false;}
+  if(bk.step===3){
     if(bk.name.length<2){bk.errors='Укажите имя.';return false;}
     if(digits(bk.phone).length<10){bk.errors='Укажите телефон полностью, иначе мы не сможем подтвердить запись.';return false;}
-    if(bk.format==='online'&&!/^\S+@\S+\.\S+$/.test(bk.email)&&!bk.telegram){bk.errors='Для онлайн-формата укажите email или Telegram — туда придёт ссылка и напоминание.';return false;}
+    if(bk.format!=='studio'&&!/^\S+@\S+\.\S+$/.test(bk.email)&&!bk.telegram){bk.errors='Для онлайн-формата укажите email или Telegram — туда придёт ссылка и напоминание.';return false;}
     const s=bkService();
     if(s&&s.needsBirth&&(!bk.birthDate||!bk.birthTime||!bk.birthPlace)){bk.errors='Для этой услуги нужны точные дата, время и место рождения.';return false;}
   }
   return true;
 }
 function bindBooking(){
-  
   if(bk.step===1){
-    $('#bkDir').onchange=()=>{bk.directionId=$('#bkDir').value;bk.serviceId='';bk.masterId='';renderBooking();};
-    $('#bkSvc').onchange=()=>{const s=bkService(); bk.serviceId=$('#bkSvc').value; bk.masterId=s?(mastersForService(s)[0]?.id||''):(mastersForService(null)[0]?.id||''); bk.format='studio'; bk.consultFirst=s?s.needsConsult:false; renderBooking();};
+    $('#bkDir').onchange=()=>{bk.directionId=$('#bkDir').value;bk.serviceId='';bk.format='studio';bk.consultFirst=null;renderBooking();};
+    $('#bkSvc').onchange=()=>{const s=bkService(); bk.serviceId=$('#bkSvc').value; bk.masterId='oksana'; bk.format='studio'; bk.consultFirst=s?s.needsConsult:false; renderBooking();};
+    $$('input[name="bkFormat"],input[name="bkConsult"]').forEach(i=>i.onchange=readBookingStep);
   }
   if(bk.step===2){
-    $$('input[name="bkMaster"],input[name="bkFormat"],input[name="bkConsult"]').forEach(i=>i.onchange=readBookingStep);
-  }
-  if(bk.step===3){
     $('#bkDate').onchange=()=>{bk.date=$('#bkDate').value;bk.time='';renderBooking();};
     $$('#modalBox [data-slot]').forEach(b=>b.onclick=()=>{bk.time=b.dataset.slot;renderBooking();});
   }
-  if(bk.step===4){
+  if(bk.step===3){
     const bf=$('#bkBodyFile'); if(bf) bf.onchange=()=>{readBookingStep(); const el=$('#bkBodyName'); if(el) el.textContent=bf.files&&bf.files[0]?bf.files[0].name:'Файл не прикреплён';};
   }
   const back=$('#bkBack'); if(back) back.onclick=()=>{readBookingStep();bk.step=Math.max(1,bk.step-1);bk.errors='';renderBooking();};
-  const next=$('#bkNext'); if(next) next.onclick=()=>{if(!validateStep()){renderBooking();return;} bk.step++; if(bk.step===3){bk.time=''; if(!genSlots(bk.date,bk.masterId,bkDuration(),bk.editId).length){}} renderBooking();};
+  const next=$('#bkNext'); if(next) next.onclick=()=>{if(!validateStep()){renderBooking();return;} bk.step++; if(bk.step===2){bk.time='';} renderBooking();};
   const sub=$('#bkSubmit'); if(sub) sub.onclick=submitBooking;
-  const cab=$('#bkToCabin'); if(cab) cab.onclick=()=>{closeModal();openCabinetModal();}; const dn=$('#bkDone'); if(dn) dn.onclick=closeModal;
+  const cab=$('#bkToCabin'); if(cab) cab.onclick=()=>{closeModal();openCabinetModal();};
+  const dn=$('#bkDone'); if(dn) dn.onclick=closeModal;
   const pb=$('#bkPush'); if(pb) pb.onclick=async()=>{const ok=await subscribePush('client'); if(ok){pb.remove();} renderPushStatus();};
   const tgb=$('#bkTg'); if(tgb) tgb.onclick=()=>openTelegramBind();
 }
+
 function addPushLog(entry){
   DB.pushLog=DB.pushLog||[];
   DB.pushLog.unshift({id:uid('log'),at:new Date().toISOString(),status:'local-only',attempts:0,error:'',...entry});
@@ -994,14 +1155,14 @@ async function submitBooking(){
   };
   // локальная проверка конфликта — до подписи
   if(hasConflict(booking.masterId,booking.startsAt,booking.durationMin,booking.id)){
-    bk.errors='Этот слот только что заняли. Вернитесь на шаг времени и выберите другое.'; bk.step=3; bk.time=''; renderBooking(); return;
+    bk.errors='Этот слот только что заняли. Вернитесь на шаг времени и выберите другое.'; bk.step=2; bk.time=''; renderBooking(); return;
   }
   prefs.client={name:bk.name,phone:bk.phone,email:bk.email,telegram:bk.telegram}; savePrefs();
   if(serverMode){
     const r=await apiPost({action:'book',booking});
     if(!r.ok){
       bk.errors=r.error||'Не удалось сохранить запись на сервере. Попробуйте ещё раз.';
-      if(r.status===409||String(r.error||'').includes('занят')){bk.step=3;bk.time='';}
+      if(r.status===409||String(r.error||'').includes('занят')){bk.step=2;bk.time='';}
       renderBooking(); return;
     }
     if(r.booking){booking.id=r.booking.id;booking.code=r.booking.code;}
@@ -1010,7 +1171,7 @@ async function submitBooking(){
   if(ix>=0) DB.bookings[ix]=booking; else DB.bookings.push(booking);
   addPushLog({type:bk.editId?'reschedule':'new_booking',toLabel:'админ студии',title:'Заявка '+booking.code,body:booking.serviceTitle+' · '+fmtWhen(booking.startsAt)+' · '+booking.clientName,error:serverMode?'': 'Демо-режим браузера: уведомление хранится только здесь, для реальной доставки подключите сервер и VAPID.'});
   if(!serverMode||!adminAuthed) saveLocalDB();
-  bk.doneCode=booking.code; bk.step=6; bk.errors='';
+  bk.doneCode=booking.code; bk.step=5; bk.errors='';
   renderBooking(); renderCabinet(); if(adminAuthed) renderAdmin();
   toast('Заявка '+booking.code+' принята. Ожидайте подтверждения студии.');
 }
@@ -1149,7 +1310,7 @@ function bookingCard(b,opts={}){
   const canCancel=['new','confirmed'].includes(b.status);
   const canReschedule=['new','confirmed'].includes(b.status);
   return '<article class="booking-item"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><h4>'+esc(b.serviceTitle)+'</h4><span class="status st-'+esc(b.status)+'">'+esc(statusLabel(b.status))+'</span></div>'
-    +'<div class="bk-meta"><span class="tag dur">'+esc(fmtWhen(b.startsAt))+'</span><span class="tag">'+esc(b.masterName||'—')+'</span><span class="tag">'+esc(FORMAT_LABEL[b.format]||b.format)+'</span><span class="tag price">'+esc(b.priceNote||'')+'</span><span class="tag">'+esc(b.code||'')+'</span></div>'
+    +'<div class="bk-meta"><span class="tag dur">'+esc(fmtWhen(b.startsAt))+'</span><span class="tag">'+'Оксана'+'</span><span class="tag">'+esc(FORMAT_LABEL[b.format]||b.format)+'</span><span class="tag price">'+esc(b.priceNote||'')+'</span><span class="tag">'+esc(b.code||'')+'</span></div>'
     +(b.comment?'<p class="hint" style="color:#68766d">'+esc(b.comment)+'</p>':'')
     +(opts.actions&&(canCancel||canReschedule)?'<div class="btn-row">'+(canReschedule?'<button class="btn small ghost" style="color:var(--green2);border-color:#b7a77f" data-resched="'+b.id+'">Перенести</button>':'')+(canCancel?'<button class="btn small ghost" style="color:var(--burgundy);border-color:#d8a7ad" data-cancel="'+b.id+'">Отменить</button>':'')+'</div>':'')
     +'</article>';
@@ -1194,7 +1355,7 @@ async function clientCancelBooking(id){
 }
 function openClientReschedule(id){
   const b=DB.bookings.find(x=>x.id===id); if(!b) return;
-  bk={step:3,editId:id,date:dateKey(new Date()),time:'',serviceId:b.serviceId,directionId:b.directionId,masterId:b.masterId,format:b.format,consultFirst:b.kind==='consult',name:b.clientName,phone:b.phone,email:b.email,telegram:b.telegram,comment:b.comment,birthDate:b.birth?.date||'',birthTime:b.birth?.time||'',birthPlace:b.birth?.place||'',bodygraphName:b.bodygraphFileName||''};
+  bk={step:2,editId:id,date:dateKey(new Date()),time:'',serviceId:b.serviceId,directionId:b.directionId,masterId:'oksana',format:b.format,consultFirst:b.kind==='consult',name:b.clientName,phone:b.phone,email:b.email,telegram:b.telegram,comment:b.comment,birthDate:b.birth?.date||'',birthTime:b.birth?.time||'',birthPlace:b.birth?.place||'',bodygraphName:b.bodygraphFileName||''};
   // мини-режим переноса поверх третьего шага визарда
   const oldSubmit=submitBooking;
   bk._rescheduleId=id;
@@ -1222,7 +1383,7 @@ function renderReschedule(){
 }
 
 /* ---------- админка ---------- */
-const ADMIN_TABS=[['overview','Обзор'],['bookings','Записи и расписание'],['clients','Клиенты'],['masters','Специалисты'],['services','Услуги и каталог'],['content','Контент и галерея'],['push','Push и журнал'],['settings','Настройки']];
+const ADMIN_TABS=[['overview','Обзор'],['bookings','Записи'],['clients','Клиенты'],['schedule','Расписание'],['services','Услуги и каталог'],['content','Контент и галерея'],['push','Push и журнал'],['settings','Настройки']];
 function renderAdminTabs(){
   $('#adminTabs').innerHTML=ADMIN_TABS.map(([id,t])=>'<button data-atab="'+id+'" class="'+(adminTab===id?'on':'')+'">'+t+'</button>').join('')
     +'<button id="adminRefresh" style="margin-left:auto">⟳ Обновить</button><button id="adminCloseWindow">Закрыть окно</button><button id="adminLogout">Выйти</button>';
@@ -1259,9 +1420,9 @@ function renderAdmin(){
       +(bookings.filter(b=>!['done','cancelled','no_show'].includes(b.status)).slice(0,6).map(b=>bookingCard(b,{actions:true})).join('')||'<p class="hint">Записей пока нет.</p>')+'</div></div>';
   }
   else if(adminTab==='bookings'){
-    host.innerHTML='<div class="panel light"><b style="font-family:var(--serif);font-size:20px;color:var(--green2)">Все записи</b><p class="hint" style="margin:6px 0 14px">Статус меняется сразу и сохраняется. Клиент получит уведомление, если включён push и настроен сервер.</p>'
-      +'<div style="overflow-x:auto"><table><thead><tr><th>Когда</th><th>Клиент</th><th>Услуга</th><th>Специалист</th><th>Формат</th><th>Статус</th><th></th></tr></thead><tbody>'
-      +bookings.map(b=>'<tr><td>'+esc(fmtWhen(b.startsAt))+'<br><span class="hint">'+esc(b.code||'')+'</span></td><td><b>'+esc(b.clientName)+'</b><br>'+esc(b.phone)+(b.email?'<br>'+esc(b.email):'')+(b.birth&&b.birth.date?'<br><span class="hint">Рождение: '+esc(b.birth.date)+' '+esc(b.birth.time||'')+', '+esc(b.birth.place||'')+'</span>':'')+(b.bodygraphFileName?'<br><span class="hint">Бодиграф: '+esc(b.bodygraphFileName)+'</span>':'')+'</td><td>'+esc(b.serviceTitle)+'<br><span class="hint">'+esc(b.priceNote||'')+'</span></td><td>'+esc(b.masterName||'')+'</td><td>'+esc(FORMAT_LABEL[b.format]||b.format)+'</td><td><select class="inp" style="padding:7px 9px" data-bstatus="'+b.id+'">'+['new','confirmed','arrived','in_progress','done','cancelled','no_show'].map(s=>'<option value="'+s+'"'+(b.status===s?' selected':'')+'>'+statusLabel(s)+'</option>').join('')+'</select></td><td><button class="btn small ghost" style="color:var(--green2);border-color:#b7a77f" data-bresched="'+b.id+'">Перенести</button></td></tr>').join('')
+    host.innerHTML='<div class="panel light"><b style="font-family:var(--serif);font-size:20px;color:var(--green2)">Все записи</b><p class="hint" style="margin:6px 0 14px">Статус меняется сразу и сохраняется. Клиент получит уведомление, если включён push и настроен сервер.</p>'+'<div class="field" style="margin-top:6px"><label>Поиск по имени, телефону или коду записи</label><input class="inp" id="admBkSearch" placeholder="Имя, телефон или код…"></div>'
+      +'<div style="overflow-x:auto"><table><thead><tr><th>Когда</th><th>Клиент</th><th>Услуга</th><th>Формат</th><th>Статус</th><th></th></tr></thead><tbody>'
+      +bookings.map(b=>'<tr data-search="'+esc(((b.clientName||'')+' '+(b.phone||'')+' '+(b.code||'')).toLowerCase())+'"><td>'+esc(fmtWhen(b.startsAt))+'<br><span class="hint">'+esc(b.code||'')+'</span></td><td><b>'+esc(b.clientName)+'</b><br>'+esc(b.phone)+(b.email?'<br>'+esc(b.email):'')+(b.birth&&b.birth.date?'<br><span class="hint">Рождение: '+esc(b.birth.date)+' '+esc(b.birth.time||'')+', '+esc(b.birth.place||'')+'</span>':'')+(b.bodygraphFileName?'<br><span class="hint">Бодиграф: '+esc(b.bodygraphFileName)+'</span>':'')+'</td><td>'+esc(b.serviceTitle)+'<br><span class="hint">'+esc(b.priceNote||'')+'</span></td><td>'+esc(FORMAT_LABEL[b.format]||b.format)+'</td><td><select class="inp" style="padding:7px 9px" data-bstatus="'+b.id+'">'+['new','confirmed','arrived','in_progress','done','cancelled','no_show'].map(s=>'<option value="'+s+'"'+(b.status===s?' selected':'')+'>'+statusLabel(s)+'</option>').join('')+'</select></td><td><button class="btn small ghost" style="color:var(--green2);border-color:#b7a77f" data-bresched="'+b.id+'">Перенести</button></td></tr>').join('')
       +'</tbody></table></div></div>';
   }
   else if(adminTab==='clients'){
@@ -1270,17 +1431,31 @@ function renderAdmin(){
     host.innerHTML='<div class="panel light"><b style="font-family:var(--serif);font-size:20px;color:var(--green2)">Клиенты</b><p class="hint" style="margin:6px 0 14px">Собираются из записей по телефону/email. Личный кабинет клиента необязателен для записи.</p>'
       +(map.size?[...map.values()].map(c=>'<div class="booking-item" style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap"><div><b>'+esc(c.name)+'</b><div class="hint">'+esc(c.phone)+(c.email?' · '+esc(c.email):'')+(c.telegram?' · '+esc(c.telegram):'')+'</div></div><span class="tag dur">'+c.count+' зап. · посл.: '+esc(fmtDate(c.last))+'</span></div>').join(''):'<p class="hint">Клиентов пока нет.</p>')+'</div>';
   }
-  else if(adminTab==='masters'){
-    host.innerHTML='<div class="panel light"><b style="font-family:var(--serif);font-size:20px;color:var(--green2)">Специалисты</b><p class="hint" style="margin:6px 0 16px">Имена, специализации и направления редактируются здесь и сразу попадают в сценарий записи.</p>'
-      +(DB.masters||[]).map((m,i)=>'<div class="booking-item" data-master-row="'+m.id+'"><div class="form-row"><div class="field"><label>Имя</label><input class="inp" data-mf="name" value="'+esc(m.name)+'"></div><div class="field"><label>Специализация</label><input class="inp" data-mf="spec" value="'+esc(m.spec||'')+'"></div></div>'
-        +'<div class="field"><label>Направления</label><div style="display:flex;flex-wrap:wrap;gap:8px">'+DIRECTIONS.map(d=>'<label style="font-size:13px"><input type="checkbox" data-mdir="'+d.id+'"'+((m.directions||[]).includes(d.id)?' checked':'')+'> '+esc(d.title)+'</label>').join('')+'</div></div>'
-        +'<label style="font-size:13.5px"><input type="checkbox" data-mf="active" '+(m.active!==false?'checked':'')+'> Показывать в записи</label>'
-        +'<div class="btn-row"><button class="btn small" data-msave="'+m.id+'">Сохранить</button><button class="btn small ghost" style="color:var(--burgundy);border-color:#d8a7ad" data-mdel="'+m.id+'">Удалить</button></div></div>').join('')
-      +'<button class="btn" id="mAdd">+ Добавить специалиста</button></div>';
+  else if(adminTab==='schedule'){
+    const s=DB.settings; const h=s.hours||{start:10,end:20,step:30,buffer:15}; const sch=scheduleOf();
+    const dayNames=[[1,'Понедельник'],[2,'Вторник'],[3,'Среда'],[4,'Четверг'],[5,'Пятница'],[6,'Суббота'],[0,'Воскресенье']];
+    const offList=Object.keys(sch.daysOff).sort();
+    const custList=Object.entries(sch.customHours).map(([d,v])=>d+' · '+v.start+':00–'+v.end+':00');
+    host.innerHTML='<div class="panel light"><b style="font-family:var(--serif);font-size:20px;color:var(--green2)">Расписание Оксаны</b><p class="hint" style="margin:6px 0 16px">Эти часы видит клиент при записи: недоступные дни и интервалы не показываются как свободные. Изменения применяются сразу после сохранения.</p>'
+      +'<b style="font-family:var(--serif);font-size:17px;color:var(--green2)">Рабочие дни и часы</b><div style="display:flex;flex-wrap:wrap;gap:10px;margin:12px 0">'
+      +dayNames.map(([d,t])=>'<label style="font-size:13.5px"><input type="checkbox" data-sch-day="'+d+'"'+(sch.workDays.includes(d)?' checked':'')+'> '+t+'</label>').join('')+'</div>'
+      +'<div class="form-row"><div class="field"><label>Открытие (час)</label><input class="inp" id="schStart" type="number" min="0" max="23" value="'+h.start+'"></div><div class="field"><label>Закрытие (час)</label><input class="inp" id="schEnd" type="number" min="1" max="24" value="'+h.end+'"></div></div>'
+      +'<div class="form-row"><div class="field"><label>Шаг слотов, мин</label><input class="inp" id="schStep" type="number" min="10" step="10" value="'+(h.step||30)+'"></div><div class="field"><label>Буфер между записями, мин</label><input class="inp" id="schBuffer" type="number" min="0" step="5" value="'+(h.buffer||15)+'"></div></div>'
+      +'<label class="toggle"><input type="checkbox" id="schBrkOn" '+(sch.brk?'checked':'')+'><span>Перерыв в рабочем дне</span></label>'
+      +'<div class="form-row"><div class="field"><label>Перерыв с</label><input class="inp" id="schBrkStart" type="time" value="'+esc(sch.brk?sch.brk.start:'13:00')+'"></div><div class="field"><label>Перерыв до</label><input class="inp" id="schBrkEnd" type="time" value="'+esc(sch.brk?sch.brk.end:'13:30')+'"></div></div>'
+      +'<div class="btn-row"><button class="btn" id="schSave">Сохранить расписание</button></div>'
+      +'<hr style="border:0;border-top:1px solid #e7dcc2;margin:20px 0"><b style="font-family:var(--serif);font-size:17px;color:var(--green2)">Исключения: выходные и отпуск</b><p class="hint" style="margin:6px 0 14px">Закрытая дата полностью убирается из записи. Для отпуска выберите диапазон дат — каждая дата закроется отдельно.</p>'
+      +'<div class="form-row"><div class="field"><label>Закрыть одну дату</label><input class="inp" id="schOffDate" type="date"></div><div class="field"><label>Отпуск: с</label><input class="inp" id="schVacFrom" type="date"></div></div>'
+      +'<div class="form-row"><div class="field"><label>Отпуск: по</label><input class="inp" id="schVacTo" type="date"></div><div class="field"><label>Свои часы на дату: открытие (час)</label><input class="inp" id="schCustStart" type="number" min="0" max="23" placeholder="Например, 12"></div></div>'
+      +'<div class="form-row"><div class="field"><label>Свои часы: закрытие (час)</label><input class="inp" id="schCustEnd" type="number" min="1" max="24" placeholder="Например, 18"></div><div class="field"><label>Свои часы для даты</label><input class="inp" id="schCustDate" type="date"></div></div>'
+      +'<div class="btn-row"><button class="btn small" id="schOffAdd">Закрыть дату / отпуск</button><button class="btn small ghost" id="schCustAdd" style="color:var(--green2);border-color:#b7a77f">Добавить свои часы на дату</button></div>'
+      +(offList.length?'<div class="hint" style="margin:12px 0">Закрыто для записи: '+offList.map(d=>esc(d)+' <button class="btn small ghost" data-schoffdel="'+d+'" style="color:var(--burgundy);border-color:#d8a7ad">открыть</button>').join(' · ')+'</div>':'<p class="hint" style="margin-top:12px">Закрытых дат пока нет.</p>')
+      +(custList.length?'<div class="hint">Свои часы: '+custList.map(x=>esc(x)).join(' · ')+'</div>':'')
+      +'</div>';
   }
   else if(adminTab==='services'){
     const opts=DIRECTIONS.map(d=>{const items=DB.services.filter(s=>s.direction===d.id); return '<optgroup label="'+esc(d.title)+'">'+items.map(s=>'<option value="'+s.id+'">'+esc(s.title)+'</option>').join('')+'</optgroup>';}).join('');
-    host.innerHTML='<div class="panel light"><b style="font-family:var(--serif);font-size:20px;color:var(--green2)">Услуги и цены</b><p class="hint" style="margin:6px 0 16px">Каждая услуга редактируется отдельно: описание, цена (фиксы/от/после консультации), длительность, исполнитель, подготовка и доступность онлайн-записи.</p>'
+    host.innerHTML='<div class="panel light"><b style="font-family:var(--serif);font-size:20px;color:var(--green2)">Услуги и цены</b><p class="hint" style="margin:6px 0 16px">Каждая услуга редактируется отдельно: описание, цена (фиксы/от/после консультации), длительность, подготовка и доступность онлайн-записи.</p>'
       +'<div class="field"><label>Выберите услугу</label><select class="inp" id="admSvcSelect">'+opts+'</select></div><div id="admSvcForm"></div>'
       +'<div class="btn-row"><button class="btn" id="svcAdd">+ Новая услуга</button></div></div>';
     renderServiceEditor();
@@ -1292,11 +1467,11 @@ function renderAdmin(){
       +'<div class="form-row"><div class="field"><label>Адрес</label><input class="inp" id="ctAddr" value="'+esc(s.address||'')+'"></div><div class="field"><label>Метро</label><input class="inp" id="ctMetro" value="'+esc(s.metro||'')+'"></div></div>'
       +'<div class="form-row"><div class="field"><label>Телефон</label><input class="inp" id="ctPhone" value="'+esc(s.phone||'')+'" placeholder="Необязательно"></div><div class="field"><label>Telegram студии</label><input class="inp" id="ctTg" value="'+esc(s.telegram||'')+'" placeholder="@studio"></div></div>'
       +'<div class="field"><label>Ссылка на Telegram-бота студии (для привязки клиентов)</label><input class="inp" id="ctTgBot" value="'+esc(s.telegramBotUrl||'')+'" placeholder="https://t.me/your_studio_bot"></div>'
-      +'<div class="field"><label>О студии</label><textarea class="inp" id="ctAbout">'+esc(s.about||'')+'</textarea></div>'
+      +'<div class="field"><label>Об Оксане и студии (раздел «Обо мне»)</label><textarea class="inp" id="ctAbout">'+esc(s.about||'')+'</textarea></div>'
       +'<div class="field"><label>Правила записи</label><textarea class="inp" id="ctRules">'+esc(s.bookingRules||'')+'</textarea></div>'
       +'<button class="btn" id="ctSave">Сохранить контент</button>'
       +'<hr style="border:0;border-top:1px solid #e7dcc2;margin:22px 0"><b style="font-family:var(--serif);font-size:19px;color:var(--green2)">Галерея по ссылкам</b>'
-      +'<p class="hint" style="margin:6px 0 12px">Основные фото лежат в папке assets (главное — hero-salon.jpg, второе загруженное фото). Сюда можно добавить ещё фото по URL.</p>'
+      +'<p class="hint" style="margin:6px 0 12px">Основные фото лежат в папке assets. Сюда можно добавить ещё фото по URL — например, реальные работы после процедур с согласия клиентов.</p>'
       +'<div class="form-row"><div class="field"><input class="inp" id="galUrl" placeholder="https://…/photo.jpg"></div><button class="btn" id="galAdd">Добавить</button></div>'
       +'<div id="galList" class="hint">'+((s.galleryExtraUrls||[]).map((u,i)=>esc(u)+' <button class="btn small ghost" style="color:var(--burgundy);border-color:#d8a7ad" data-galdel="'+i+'">удалить</button>').join('<br>')||'Дополнительных фото пока нет.')+'</div>'
       +'<hr style="border:0;border-top:1px solid #e7dcc2;margin:22px 0"><b style="font-family:var(--serif);font-size:19px;color:var(--green2)">Новости на сайте</b><div id="newsAdmin" style="margin-top:12px">'
@@ -1325,8 +1500,6 @@ function renderAdmin(){
   else if(adminTab==='settings'){
     const s=DB.settings; const h=s.hours||{start:10,end:20,step:30,buffer:15};
     host.innerHTML='<div class="panel light"><b style="font-family:var(--serif);font-size:20px;color:var(--green2)">Настройки студии</b>'
-      +'<div class="form-row" style="margin-top:14px"><div class="field"><label>Открытие (час)</label><input class="inp" id="setStart" type="number" min="0" max="23" value="'+h.start+'"></div><div class="field"><label>Закрытие (час)</label><input class="inp" id="setEnd" type="number" min="1" max="24" value="'+h.end+'"></div></div>'
-      +'<div class="form-row"><div class="field"><label>Шаг слотов, мин</label><input class="inp" id="setStep" type="number" min="10" step="10" value="'+(h.step||30)+'"></div><div class="field"><label>Буфер между записями, мин</label><input class="inp" id="setBuffer" type="number" min="0" step="5" value="'+(h.buffer||15)+'"></div></div>'
       +'<div class="form-row"><div class="field"><label>Напоминание 1, часов</label><input class="inp" id="setR24" type="number" min="1" max="72" value="'+(s.remindHours24||24)+'"></div><div class="field"><label>Напоминание 2, часов</label><input class="inp" id="setR2" type="number" min="1" max="12" value="'+(s.remindHours2||2)+'"></div></div>'
       +'<label class="toggle"><input type="checkbox" id="setRemind24" '+(s.remind24h!==false?'checked':'')+'><span>Первое напоминание включено</span></label>'
       +'<label class="toggle"><input type="checkbox" id="setRemind2" '+(s.remind2h!==false?'checked':'')+'><span>Второе напоминание включено</span></label>'
@@ -1347,7 +1520,7 @@ function renderServiceEditor(){
     +'<div class="form-row"><div class="field"><label>Цена, ₽</label><input class="inp" id="sePrice" type="number" min="0" value="'+Number(s.priceFrom||0)+'"></div>'
     +'<div class="field"><label>Тип цены</label><select class="inp" id="sePtype"><option value="fixed"'+(s.priceType==='fixed'?' selected':'')+'>Фиксированная</option><option value="from"'+(s.priceType==='from'?' selected':'')+'>От (зависит от объёма)</option><option value="after"'+(s.priceType==='after'?' selected':'')+'>После консультации</option></select></div></div>'
     +'<div class="form-row"><div class="field"><label>Длительность, мин</label><input class="inp" id="seDur" type="number" min="10" step="5" value="'+Number(s.durationMin||60)+'"></div>'
-    +'<div class="field"><label>Исполнители</label><div style="display:flex;flex-wrap:wrap;gap:8px">'+DB.masters.map(m=>'<label style="font-size:13px"><input type="checkbox" data-se-master="'+m.id+'"'+((s.masterIds||[]).includes(m.id)?' checked':'')+'> '+esc(m.name)+'</label>').join('')+'</div></div></div>'
+    +''
     +'<div class="field"><label>Подготовка / условия</label><textarea class="inp" id="sePrep">'+esc(s.prep||'')+'</textarea></div>'
     +'<label class="toggle"><input type="checkbox" id="seActive" '+(s.active!==false?'checked':'')+'><span>Услуга активна и видна клиентам</span></label>'
     +'<label class="toggle"><input type="checkbox" id="seConsult" '+(s.needsConsult?'checked':'')+'><span>Нужна предварительная консультация</span></label>'
@@ -1359,7 +1532,7 @@ function renderServiceEditor(){
     s.title=$('#seTitle').value.trim()||s.title; s.subcategory=$('#seSub').value.trim()||s.subcategory;
     s.direction=$('#seDir').value; s.description=$('#seDesc').value; s.priceFrom=Number($('#sePrice').value||0);
     s.priceType=$('#sePtype').value; s.durationMin=Math.max(10,Number($('#seDur').value||60));
-    s.masterIds=$$('#admSvcForm [data-se-master]:checked').map(x=>x.dataset.seMaster);
+    s.masterIds=['oksana'];
     s.prep=$('#sePrep').value; s.active=$('#seActive').checked; s.needsConsult=$('#seConsult').checked;
     s.onlineAllowed=$('#seOnline').checked; s.needsBirth=$('#seBirth').checked; s.allowBodygraph=$('#seBody').checked;
     await saveDB('service'); applySettings(); renderCatalog(); renderAdmin(); toast('Услуга сохранена.');
@@ -1370,6 +1543,7 @@ function renderServiceEditor(){
   };
 }
 async function bindAdmin(host){
+  const bkSearch=$('#admBkSearch'); if(bkSearch) bkSearch.oninput=()=>{ const q=bkSearch.value.trim().toLowerCase(); const qd=q.replace(/\D/g,''); $$('#adminBody [data-search]').forEach(r=>{ const ds=r.dataset.search||''; const ok=!q||ds.includes(q)||(qd&&ds.replace(/\D/g,'').includes(qd)); r.style.display=ok?'':'none'; }); };
   // статусы записей
   $$('#adminBody [data-bstatus]').forEach(sel=>sel.onchange=async()=>{
     const b=DB.bookings.find(x=>x.id===sel.dataset.bstatus); if(!b) return;
@@ -1379,28 +1553,46 @@ async function bindAdmin(host){
   });
   $$('#adminBody [data-bresched]').forEach(btn=>btn.onclick=()=>{
     const b=DB.bookings.find(x=>x.id===btn.dataset.bresched); if(!b) return;
-    bk={step:3,_rescheduleId:b.id,date:dateKey(new Date(b.startsAt)),time:'',serviceId:b.serviceId,directionId:b.directionId,masterId:b.masterId,format:b.format,consultFirst:b.kind==='consult',name:b.clientName,phone:b.phone,email:b.email,telegram:b.telegram,comment:b.comment||'',birthDate:b.birth?.date||'',birthTime:b.birth?.time||'',birthPlace:b.birth?.place||'',bodygraphName:b.bodygraphFileName||''};
+    bk={step:3,_rescheduleId:b.id,date:dateKey(new Date(b.startsAt)),time:'',serviceId:b.serviceId,directionId:b.directionId,masterId:'oksana',format:b.format,consultFirst:b.kind==='consult',name:b.clientName,phone:b.phone,email:b.email,telegram:b.telegram,comment:b.comment||'',birthDate:b.birth?.date||'',birthTime:b.birth?.time||'',birthPlace:b.birth?.place||'',bodygraphName:b.bodygraphFileName||''};
     renderReschedule();
   });
-  // мастера
-  const mAdd=$('#mAdd'); if(mAdd) mAdd.onclick=async()=>{DB.masters.push({id:uid('m'),name:'Новый специалист',spec:'',directions:['cuts'],active:true}); await saveDB('master-add'); renderAdmin();};
-  $$('#adminBody [data-msave]').forEach(btn=>btn.onclick=async()=>{
-    const row=btn.closest('[data-master-row]'); const m=DB.masters.find(x=>x.id===btn.dataset.msave); if(!m||!row) return;
-    m.name=row.querySelector('[data-mf="name"]').value.trim()||m.name;
-    m.spec=row.querySelector('[data-mf="spec"]').value.trim();
-    m.active=row.querySelector('[data-mf="active"]').checked;
-    m.directions=$$('[data-mdir]:checked',row).map(x=>x.dataset.mdir);
-    await saveDB('master'); renderCatalog(); renderAdmin(); toast('Специалист сохранён.');
-  });
-  $$('#adminBody [data-mdel]').forEach(btn=>btn.onclick=async()=>{
-    if(!confirm('Удалить специалиста из записи? Существующие записи не удаляются.')) return;
-    DB.masters=DB.masters.filter(m=>m.id!==btn.dataset.mdel); await saveDB('master-del'); renderCatalog(); renderAdmin();
+  // расписание
+  const schSave=$('#schSave'); if(schSave) schSave.onclick=async()=>{
+    const s=DB.settings; if(!s.schedule) s.schedule={workDays:[0,1,2,3,4,5,6],brk:{enabled:false,start:'13:00',end:'13:30'},daysOff:{},customHours:{}};
+    s.schedule.workDays=$$('#adminBody [data-sch-day]:checked').map(x=>Number(x.dataset.schDay));
+    s.hours={start:Number($('#schStart').value||10),end:Number($('#schEnd').value||20),step:Number($('#schStep').value||30),buffer:Number($('#schBuffer').value||15)};
+    s.schedule.brk={enabled:$('#schBrkOn').checked,start:$('#schBrkStart').value||'13:00',end:$('#schBrkEnd').value||'13:30'};
+    await saveDB('schedule'); applySettings(); renderAdmin(); toast('Расписание сохранено: клиенты видят только доступные часы Оксаны.');
+  };
+  const offAdd=$('#schOffAdd'); if(offAdd) offAdd.onclick=async()=>{
+    const s=DB.settings;
+    if(!s.schedule) s.schedule={workDays:[0,1,2,3,4,5,6],brk:{enabled:false,start:'13:00',end:'13:30'},daysOff:{},customHours:{}};
+    s.schedule.daysOff=s.schedule.daysOff||{};
+    const one=$('#schOffDate').value; const vf=$('#schVacFrom').value; const vt=$('#schVacTo').value;
+    if(one) s.schedule.daysOff[one]=true;
+    if(vf&&vt){ let d=new Date(vf+'T00:00:00'); const endD=new Date(vt+'T00:00:00'); let guard=0; while(d<=endD&&guard++<62){ s.schedule.daysOff[dateKey(d)]=true; d=new Date(d.getTime()+86400000); } }
+    if(!one&&!(vf&&vt)){ toast('Укажите дату или диапазон отпуска.','err'); return; }
+    await saveDB('schedule-off'); applySettings(); renderAdmin(); toast('Даты закрыты для записи.');
+  };
+  const custAdd=$('#schCustAdd'); if(custAdd) custAdd.onclick=async()=>{
+    const d=$('#schCustDate').value; const stV=$('#schCustStart').value; const enV=$('#schCustEnd').value;
+    if(!d||stV===''||enV===''){ toast('Укажите дату и свои часы открытия/закрытия.','err'); return; }
+    const s=DB.settings;
+    if(!s.schedule) s.schedule={workDays:[0,1,2,3,4,5,6],brk:{enabled:false,start:'13:00',end:'13:30'},daysOff:{},customHours:{}};
+    s.schedule.customHours=s.schedule.customHours||{};
+    s.schedule.customHours[d]={start:Number(stV),end:Number(enV)};
+    if(s.schedule.daysOff) delete s.schedule.daysOff[d];
+    await saveDB('schedule-custom'); applySettings(); renderAdmin(); toast('Свои часы на '+d+' сохранены.');
+  };
+  $$('#adminBody [data-schoffdel]').forEach(b=>b.onclick=async()=>{
+    const s=DB.settings; if(s.schedule&&s.schedule.daysOff) delete s.schedule.daysOff[b.dataset.schoffdel];
+    await saveDB('schedule-open'); applySettings(); renderAdmin(); toast('Дата снова открыта для записи.');
   });
   // услуги
   const sel=$('#admSvcSelect'); if(sel) sel.onchange=renderServiceEditor;
   const sAdd=$('#svcAdd'); if(sAdd) sAdd.onclick=async()=>{
     const dir=svcById(sel.value)?.direction||'cuts';
-    const ns={id:uid('svc'),direction:dir,subcategory:dirById(dir).title,title:'Новая услуга',description:'',durationMin:60,priceType:'fixed',priceFrom:0,priceTo:null,active:true,needsConsult:dir==='color',onlineAllowed:dir==='num'||dir==='hd',needsBirth:dir==='hd',allowBodygraph:dir==='hd',prep:'',masterIds:DB.masters.filter(m=>(m.directions||[]).includes(dir)).map(m=>m.id)};
+    const ns={id:uid('svc'),direction:dir,subcategory:dirById(dir).title,title:'Новая услуга',description:'',durationMin:60,priceType:'fixed',priceFrom:0,priceTo:null,active:true,needsConsult:dir==='color',onlineAllowed:dir==='num'||dir==='hd',needsBirth:dir==='hd',allowBodygraph:dir==='hd',prep:'',masterIds:['oksana']};
     DB.services.push(ns); await saveDB('service-add'); catDir='all'; catSub='all'; renderCatalog(); renderAdminTabs(); renderAdmin();
     const newsel=$('#admSvcSelect'); if(newsel){newsel.value=ns.id; renderServiceEditor();}
   };
@@ -1458,7 +1650,7 @@ async function bindAdmin(host){
   };
   // настройки
   const setSave=$('#setSave'); if(setSave) setSave.onclick=async()=>{
-    const s=DB.settings; s.hours={start:Number($('#setStart').value||10),end:Number($('#setEnd').value||20),step:Number($('#setStep').value||30),buffer:Number($('#setBuffer').value||15)};
+    const s=DB.settings;
     s.remindHours24=Number($('#setR24').value||24); s.remindHours2=Number($('#setR2').value||2);
     s.remind24h=$('#setRemind24').checked; s.remind2h=$('#setRemind2').checked;
     s.vapidPublicKey=$('#setVapid').value.trim();
@@ -1485,12 +1677,14 @@ $('#overlay').addEventListener('click',e=>{if(e.target.id==='overlay') closeModa
 /* ---------- init ---------- */
 function bindStatic(){
   const mc=$('#modalClose'); if(mc) mc.onclick=closeModal;
-  $$('#mainNav [data-nav]').forEach(b=>b.onclick=()=>{ if(b.dataset.nav==='cabinet') openCabinetModal(); else if(b.dataset.nav==='admin') openAdminModal(); else showView(b.dataset.nav); });
+  $$('[data-nav]').forEach(b=>b.onclick=()=>{ if(b.dataset.nav==='cabinet') openCabinetModal(); else if(b.dataset.nav==='admin') openAdminModal(); else showView(b.dataset.nav); });
   $$('.brand[data-nav]').forEach(b=>b.onclick=(e)=>{e.preventDefault();showView('home');});
   $$('[data-goto]').forEach(b=>b.onclick=()=>{showView('home'); setTimeout(()=>document.getElementById(b.dataset.goto)?.scrollIntoView({behavior:'smooth'}),60);});
   $('#hdrBook').onclick=()=>openBooking({});
   const hdrTg=$('#hdrTg'); if(hdrTg) hdrTg.onclick=()=>openTelegramBind();
   const cabTg=$('#cabTgBtn'); if(cabTg) cabTg.onclick=()=>openTelegramBind();
+  const ctgBtn=$('#contactTg'); if(ctgBtn) ctgBtn.onclick=()=>openTelegramBind();
+  const fa=$('[data-open-admin]'); if(fa) fa.onclick=()=>openAdminModal();
   $$('[data-book]').forEach(b=>b.onclick=()=>openBooking({serviceId:b.dataset.book||undefined}));
   $$('[data-dirbook]').forEach(b=>b.onclick=()=>openBooking({directionId:b.dataset.dirbook}));
   $('#svcSearch').addEventListener('input',renderCatalog);
@@ -1525,9 +1719,9 @@ function bindStatic(){
   };
 }
 (async function init(){
-  DB=loadLocalDB();
+  DB=loadLocalDB(); normalizeStudioData();
   bindStatic();
-  const serverOk=await initBackend();
+  const serverOk=await initBackend(); normalizeStudioData();
   const badge=$('#modeBadge');
   if(serverOk){ badge.textContent='Сервер подключён'; badge.classList.add('server'); }
   else{ badge.textContent='Демо: данные в браузере'; }
