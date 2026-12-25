@@ -110,6 +110,8 @@ textarea.inp{resize:vertical;min-height:84px}
 .svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-top:22px}
 .svc{background:var(--card);color:var(--ink);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:9px;box-shadow:0 10px 26px rgba(4,20,15,.25);border:1px solid #e8dcc3}
 .svc-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.svc-top>div{order:1;min-width:0}
+.svc-top .fav{order:2}
 .svc h3{font-size:20px;color:var(--green2)}
 .svc .sub{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--burgundy);font-weight:800}
 .svc p{font-size:14px;color:#55645b;flex:1}
@@ -313,22 +315,26 @@ footer b{font-family:var(--serif);color:var(--milk);font-size:17px}
   .svc-main .toolbar{flex-direction:column;align-items:stretch}
   .svc-main #svcSub{display:none}
   .svc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .svc{padding:14px}
-  .svc h3{font-size:16px}
-  .svc p{font-size:12.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .svc{padding:12px;gap:7px}
+  .svc h3{font-size:15px}
+  .svc p{font-size:12.5px;line-height:1.5}
   .svc-top .sub{display:none}
   .svc-meta{gap:5px}
   .svc-meta .tag{font-size:11px;padding:3px 8px}
   .svc-meta .tag:last-child{display:none}
-  .svc-foot .price{font-size:17px}
+  .svc-foot .price{font-size:18px;line-height:1.25}
   .svc-foot .btn{padding:9px 8px;font-size:12.5px}
   .svc-group-head h3{font-size:18px}
   .svc-cats{top:148px;min-width:0;max-width:100%}
   .svc-workspace{grid-template-columns:minmax(0,1fr)}
   .svc-main{min-width:0}
   .svc{min-width:0}
-  .svc h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .svc p{-webkit-line-clamp:2}
+  .svc-top{display:block}
+  .svc-top::after{content:"";display:block;clear:both}
+  .svc-top>div{min-width:0}
+  .svc .fav{float:right;width:28px;height:28px;font-size:14px;margin:1px 0 4px 8px}
+  .svc h3{display:block;-webkit-line-clamp:unset;overflow:visible;line-height:1.32;font-size:14.5px}
+  .svc p{display:block;-webkit-line-clamp:unset;overflow:visible}
   .svc-workspace .svc-foot{flex-direction:column;align-items:stretch;gap:8px;flex-wrap:nowrap}
   .svc-foot .btn{width:100%}
 }
@@ -914,11 +920,11 @@ function renderCatalog(){
   const grid=$('#svcGrid');
   const cardHtml=(s)=>{
     const fav=prefs.favorites.includes(s.id);
-    const tags='<span class="tag price">'+esc(priceLabel(s))+'</span><span class="tag dur">'+s.durationMin+' мин</span>'
+    const tags='<span class="tag dur">'+s.durationMin+' мин</span>'
       +(s.needsConsult?'<span class="tag warn">сначала консультация</span>':'')
       +(s.onlineAllowed?'<span class="tag">очно и онлайн</span>':'<span class="tag">в студии</span>');
-    return '<article class="svc"><div class="svc-top"><div><div class="sub">'+esc(directionOf(s).title)+' · '+esc(s.subcategory)+'</div><h3>'+esc(s.title)+'</h3></div>'
-      +'<button class="fav'+(fav?' on':'')+'" data-fav="'+s.id+'" aria-label="В избранное">'+(fav?'♥':'♡')+'</button></div>'
+    return '<article class="svc"><div class="svc-top">'
+      +'<button class="fav'+(fav?' on':'')+'" data-fav="'+s.id+'" aria-label="В избранное">'+(fav?'♥':'♡')+'</button><div><div class="sub">'+esc(directionOf(s).title)+' · '+esc(s.subcategory)+'</div><h3>'+esc(s.title)+'</h3></div></div>'
       +'<p>'+esc(s.description||'')+'</p><div class="svc-meta">'+tags+'</div>'
       +'<div class="svc-foot"><span class="price">'+esc(priceLabel(s))+'</span><button class="btn small ghost" data-svcinfo="'+s.id+'" style="color:var(--green2);border-color:#b7a77f">Подробнее</button><button class="btn small" data-book="'+s.id+'">Записаться</button></div></article>';
   };
