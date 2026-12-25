@@ -1,6 +1,6 @@
 /* Дух Красоты — service worker: Web Push + offline shell */
-const CACHE = 'duh-krasoty-v2';
-const SHELL = ['/', '/index.html', '/assets/hero-salon.jpg', '/assets/studio-chair.jpg', '/assets/studio-wide.jpg', '/manifest.webmanifest'];
+const CACHE = 'duh-krasoty-v3';
+const SHELL = ['/', '/index.html', '/assets/hero-salon.jpg?v=2', '/assets/studio-chair.jpg?v=2', '/assets/studio-wide.jpg?v=2', '/manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
