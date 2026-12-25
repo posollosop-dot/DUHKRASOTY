@@ -86,7 +86,7 @@ h2.sec{font-size:clamp(30px,4.4vw,44px);margin-bottom:12px}
 .chip{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(246,239,227,.35);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--milk);background:rgba(246,239,227,.06)}
 .hero-photo{position:relative}
 .hero-photo img{width:100%;height:600px;object-fit:cover;object-position:center 30%;border-radius:26px;box-shadow:var(--shadow);border:1px solid rgba(246,239,227,.25)}
-.hero-photo .figcap{position:absolute;left:16px;bottom:16px;background:rgba(12,36,30,.82);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:14px;padding:12px 16px;max-width:330px}
+.hero-photo .figcap{margin-top:12px;background:rgba(246,239,227,.07);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
 .hero-photo .figcap b{font-family:var(--serif);font-size:17px;display:block;margin-bottom:2px}
 .hero-photo .figcap span{font-size:12.5px;color:#c7d6cb}
 
@@ -266,6 +266,26 @@ footer b{font-family:var(--serif);color:var(--milk);font-size:17px}
 .about-list li{color:#d5e1d8;font-size:14.5px;padding-left:18px;position:relative}
 .about-list li::before{content:'—';position:absolute;left:0;color:var(--wood)}
 .svc-detail-img{width:100%;height:230px;object-fit:cover;border-radius:16px;margin-bottom:16px}
+.svc-workspace{display:grid;grid-template-columns:232px 1fr;gap:26px;align-items:start;margin-top:10px}
+.svc-cats{position:sticky;top:134px;display:flex;flex-direction:column;gap:6px;max-height:calc(100dvh - 160px);overflow-y:auto;padding-right:2px}
+.svc-cats .cat-dir{font-family:var(--serif);font-size:15px;font-weight:700;color:#fff;margin:12px 2px 4px}
+.svc-cats .cat-dir:first-child{margin-top:0}
+.svc-cats button{text-align:left;background:rgba(246,239,227,.06);border:1px solid var(--line);color:var(--milk);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.35}
+.svc-cats button:hover{background:rgba(246,239,227,.14)}
+.svc-cats button.on{background:var(--milk);color:var(--green);border-color:var(--milk);font-weight:700}
+.svc-group{margin-bottom:34px;scroll-margin-top:150px}
+.svc-group-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:16px}
+.svc-group-head h3{font-size:21px;color:#fff}
+.svc-group-head span{color:#b9c9bf;font-size:12.5px;white-space:nowrap}
+.svc-workspace .svc-foot{flex-wrap:wrap}
+.svc-workspace .svc-foot .price{flex:1 1 100%;margin-right:0}
+.svc-workspace .svc-foot .btn{flex:1 1 auto}
+@media(max-width:900px){
+  .svc-workspace{grid-template-columns:1fr;gap:14px}
+  .svc-cats{top:118px;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;max-height:none;background:rgba(12,36,30,.97);border:1px solid var(--line);border-radius:14px;padding:8px;z-index:20}
+  .svc-cats .cat-dir{display:none}
+  .svc-cats button{white-space:nowrap;flex:none}
+}
 @media(min-width:901px){.gal-grid figure:first-child{grid-column:span 2}}
 @media(max-width:1200px){.topbar-in{gap:10px}.nav{order:4;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}.nav button{white-space:nowrap}}
 @media(max-width:900px){.home-tiles{grid-template-columns:1fr 1fr}.htile.text{grid-column:span 2}.contact-grid{grid-template-columns:1fr}}
@@ -406,19 +426,24 @@ footer b{font-family:var(--serif);color:var(--milk);font-size:17px}
       <div class="kicker">Каталог</div>
       <h2 class="sec">Услуги и цены</h2>
       <p class="lead">Цены, длительность и подробности каждой услуги. Кнопка «Подробнее» открывает карточку услуги, а «Записаться» ведёт сразу к Оксане.</p>
-      <div class="toolbar">
-        <div class="search"><input class="inp" id="svcSearch" type="search" placeholder="Поиск услуги: каскад, airtouch, профиль…"></div>
-        <select class="inp" id="svcSub" style="max-width:280px" aria-label="Подкатегория"></select>
-      </div>
-      <div class="toolbar" id="dirChips" style="margin-top:4px"></div>
-      <div class="svc-grid" id="svcGrid"></div>
-      <noscript>
+      <div class="svc-workspace">
+        <aside class="svc-cats" id="svcCats" aria-label="Категории услуг"></aside>
+        <div class="svc-main">
+          <div class="toolbar">
+            <div class="search"><input class="inp" id="svcSearch" type="search" placeholder="Поиск услуги: каскад, airtouch, профиль…"></div>
+            <select class="inp" id="svcSub" style="max-width:280px" aria-label="Подкатегория"></select>
+          </div>
+          <div class="toolbar" id="dirChips" style="margin-top:4px"></div>
+          <div id="svcGrid"></div>
+          <noscript>
         <div class="panel" style="margin-top:22px">
           <h3 style="font-size:22px;margin-bottom:10px">Услуги студии «Дух Красоты»</h3>
           <p style="color:#d5e1d8;font-size:14.5px">Стрижки женские, мужские и детские; окрашивания (однотонные, сложные техники Airtouch, балаяж, шатуш, мелирование, осветление и работа с блондом); биозавивка и укладки; уход за волосами; консультации по нумерологии и Human Design. Студия находится в Санкт-Петербурге на улице Пятилеток 17/2, метро Большевиков. Для записи включите JavaScript или позвоните студии.</p>
         </div>
       </noscript>
-      <div id="svcEmpty"></div>
+          <div id="svcEmpty"></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -836,7 +861,7 @@ function renderCatalog(){
     .filter(s=>catSub==='all'||s.subcategory===catSub)
     .filter(s=>!q||(s.title+' '+s.subcategory+' '+(s.description||'')+' '+directionOf(s).title).toLowerCase().includes(q));
   const grid=$('#svcGrid');
-  grid.innerHTML=list.map(s=>{
+  const cardHtml=(s)=>{
     const fav=prefs.favorites.includes(s.id);
     const tags='<span class="tag price">'+esc(priceLabel(s))+'</span><span class="tag dur">'+s.durationMin+' мин</span>'
       +(s.needsConsult?'<span class="tag warn">сначала консультация</span>':'')
@@ -845,8 +870,38 @@ function renderCatalog(){
       +'<button class="fav'+(fav?' on':'')+'" data-fav="'+s.id+'" aria-label="В избранное">'+(fav?'♥':'♡')+'</button></div>'
       +'<p>'+esc(s.description||'')+'</p><div class="svc-meta">'+tags+'</div>'
       +'<div class="svc-foot"><span class="price">'+esc(priceLabel(s))+'</span><button class="btn small ghost" data-svcinfo="'+s.id+'" style="color:var(--green2);border-color:#b7a77f">Подробнее</button><button class="btn small" data-book="'+s.id+'">Записаться</button></div></article>';
-  }).join('');
+  };
+  // группировка по категориям: направление -> подкатегория -> услуги
+  const groups=[];
+  list.forEach(s=>{
+    const key=s.direction+'|'+s.subcategory;
+    let g=groups.find(x=>x.key===key);
+    if(!g){ g={key,dir:s.direction,sub:s.subcategory,items:[]}; groups.push(g); }
+    g.items.push(s);
+  });
+  grid.innerHTML=groups.map(g=>'<section class="svc-group" data-grp="'+esc(g.key)+'"><div class="svc-group-head"><h3>'+esc(dirById(g.dir).title)+' · '+esc(g.sub)+'</h3><span>'+g.items.length+' услуг</span></div><div class="svc-grid">'+g.items.map(cardHtml).join('')+'</div></section>').join('');
   $('#svcEmpty').innerHTML=list.length?'':'<div class="empty">Ничего не нашлось. Попробуйте другой запрос или направление.</div>';
+  // боковая навигация по категориям
+  const cats=$('#svcCats');
+  if(cats){
+    let ch='';
+    for(const d of DIRECTIONS){
+      const subs=[...new Set(DB.services.filter(s=>s.active!==false&&s.direction===d.id).map(s=>s.subcategory))];
+      if(!subs.length) continue;
+      ch+='<div class="cat-dir">'+esc(d.title)+'</div>';
+      subs.forEach(sub=>{
+        const cnt=DB.services.filter(s=>s.active!==false&&s.direction===d.id&&s.subcategory===sub).length;
+        ch+='<button data-catgo="'+d.id+'|'+esc(sub)+'" class="'+(catDir===d.id&&catSub===sub?'on':'')+'">'+esc(sub)+' <span style="opacity:.6">· '+cnt+'</span></button>';
+      });
+    }
+    cats.innerHTML=ch;
+    $$('#svcCats [data-catgo]').forEach(b=>b.onclick=()=>{
+      const parts=b.dataset.catgo.split('|'); const dir=parts[0]; const sub=parts.slice(1).join('|');
+      catDir=dir; catSub=sub; renderCatalog();
+      const el=[...document.querySelectorAll('#svcGrid [data-grp]')].find(e=>e.dataset.grp===dir+'|'+sub);
+      if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  }
   $$('#svcGrid [data-book]').forEach(b=>b.onclick=()=>openBooking({serviceId:b.dataset.book}));
   $$('#svcGrid [data-svcinfo]').forEach(b=>b.onclick=()=>openServiceDetail(b.dataset.svcinfo));
   $$('#svcGrid [data-fav]').forEach(b=>b.onclick=()=>{
@@ -855,6 +910,7 @@ function renderCatalog(){
     savePrefs(); renderCatalog(); renderCabinet();
   });
 }
+
 function renderGallery(){
   const items=[
     {src:'assets/studio-wide.jpg',w:1280,h:720,cap:'Студия целиком: свет у зеркала, кресло и изумрудная штора'},
