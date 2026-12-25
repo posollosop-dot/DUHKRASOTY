@@ -1,0 +1,11 @@
+{
+  "name": "duh-krasoty",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Дух Красоты — премиальная студия: каталог услуг, онлайн-запись, личный кабинет, админ-панель и Web Push.",
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4",
+    "web-push": "^3.6.7"
+  }
+}
