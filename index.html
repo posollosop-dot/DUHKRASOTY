@@ -268,7 +268,7 @@ footer b{font-family:var(--serif);color:var(--milk);font-size:17px}
 .svc-detail-img{width:100%;height:230px;object-fit:cover;border-radius:16px;margin-bottom:16px}
 .svc-workspace{display:grid;grid-template-columns:232px 1fr;gap:26px;align-items:start;margin-top:10px}
 .svc-cats{position:sticky;top:134px;display:flex;flex-direction:column;gap:6px;max-height:calc(100dvh - 160px);overflow-y:auto;padding-right:2px}
-.svc-cats .cat-dir{font-family:var(--serif);font-size:15px;font-weight:700;color:#fff;margin:12px 2px 4px}
+.svc-cats .cat-dir{font-family:var(--serif);font-size:15px;font-weight:700;color:#fff;margin:12px 2px 4px;background:none;border:0;text-align:left;cursor:pointer;padding:0}
 .svc-cats .cat-dir:first-child{margin-top:0}
 .svc-cats button{text-align:left;background:rgba(246,239,227,.06);border:1px solid var(--line);color:var(--milk);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.35}
 .svc-cats button:hover{background:rgba(246,239,227,.14)}
@@ -281,7 +281,31 @@ footer b{font-family:var(--serif);color:var(--milk);font-size:17px}
 .svc-workspace .svc-foot .price{flex:1 1 100%;margin-right:0}
 .svc-workspace .svc-foot .btn{flex:1 1 auto}
 @media(max-width:900px){
-  .svc-workspace{grid-template-columns:1fr;gap:14px}
+  #dirChips{display:none}
+  .svc-main .toolbar{flex-direction:column;align-items:stretch}
+  .svc-main #svcSub{display:none}
+  .svc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .svc{padding:14px}
+  .svc h3{font-size:16px}
+  .svc p{font-size:12.5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .svc-top .sub{display:none}
+  .svc-meta{gap:5px}
+  .svc-meta .tag{font-size:11px;padding:3px 8px}
+  .svc-meta .tag:last-child{display:none}
+  .svc-foot .price{font-size:17px}
+  .svc-foot .btn{padding:9px 8px;font-size:12.5px}
+  .svc-group-head h3{font-size:18px}
+  .svc-cats{top:148px;min-width:0;max-width:100%}
+  .svc-workspace{grid-template-columns:minmax(0,1fr)}
+  .svc-main{min-width:0}
+  .svc{min-width:0}
+  .svc h3{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .svc p{-webkit-line-clamp:2}
+  .svc-workspace .svc-foot{flex-direction:column;align-items:stretch;gap:8px;flex-wrap:nowrap}
+  .svc-foot .btn{width:100%}
+}
+@media(max-width:900px){
+  .svc-workspace{grid-template-columns:minmax(0,1fr);gap:14px}
   .svc-cats{top:118px;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;max-height:none;background:rgba(12,36,30,.97);border:1px solid var(--line);border-radius:14px;padding:8px;z-index:20}
   .svc-cats .cat-dir{display:none}
   .svc-cats button{white-space:nowrap;flex:none}
@@ -829,8 +853,8 @@ function renderDirections(){
     return '<button class="dir-card '+d.visual+'" data-dirgo="'+d.id+'"><h3>'+esc(d.title)+'</h3><p>'+esc(d.note)+'</p><span class="dir-meta">'+count+' услуг · выбрать направление →</span></button>';
   }).join('');
   $$('#dirGrid [data-dirgo]').forEach(b=>b.onclick=()=>openDirectionModal(b.dataset.dirgo));
-  const chips=['all',...DIRECTIONS.map(d=>d.id)];
-  $('#dirChips').innerHTML=chips.map(id=>'<button class="fchip'+(catDir===id?' on':'')+'" data-chip="'+id+'">'+(id==='all'?'Все направления':esc(dirById(id).title))+'</button>').join('');
+  const chips=DIRECTIONS.map(d=>d.id);
+  $('#dirChips').innerHTML=chips.map(id=>'<button class="fchip'+(catDir===id?' on':'')+'" data-chip="'+id+'">'+(esc(dirById(id).title))+'</button>').join('');
   $$('#dirChips [data-chip]').forEach(b=>b.onclick=()=>{catDir=b.dataset.chip;catSub='all';renderCatalog();});
 }
 function openDirectionModal(dirId){
@@ -879,7 +903,8 @@ function renderCatalog(){
     if(!g){ g={key,dir:s.direction,sub:s.subcategory,items:[]}; groups.push(g); }
     g.items.push(s);
   });
-  grid.innerHTML=groups.map(g=>'<section class="svc-group" data-grp="'+esc(g.key)+'"><div class="svc-group-head"><h3>'+esc(dirById(g.dir).title)+' · '+esc(g.sub)+'</h3><span>'+g.items.length+' услуг</span></div><div class="svc-grid">'+g.items.map(cardHtml).join('')+'</div></section>').join('');
+  const shownGroups=(window.innerWidth<=900&&catDir==='all'&&catSub==='all'&&!q)?groups.slice(0,1):groups;
+  grid.innerHTML=shownGroups.map(g=>'<section class="svc-group" data-grp="'+esc(g.key)+'"><div class="svc-group-head"><h3>'+esc(dirById(g.dir).title)+' · '+esc(g.sub)+'</h3><span>'+g.items.length+' услуг</span></div><div class="svc-grid">'+g.items.map(cardHtml).join('')+'</div></section>').join('');
   $('#svcEmpty').innerHTML=list.length?'':'<div class="empty">Ничего не нашлось. Попробуйте другой запрос или направление.</div>';
   // боковая навигация по категориям
   const cats=$('#svcCats');
@@ -888,7 +913,7 @@ function renderCatalog(){
     for(const d of DIRECTIONS){
       const subs=[...new Set(DB.services.filter(s=>s.active!==false&&s.direction===d.id).map(s=>s.subcategory))];
       if(!subs.length) continue;
-      ch+='<div class="cat-dir">'+esc(d.title)+'</div>';
+      ch+='<button class="cat-dir" data-catdir="'+d.id+'">'+esc(d.title)+'</button>';
       subs.forEach(sub=>{
         const cnt=DB.services.filter(s=>s.active!==false&&s.direction===d.id&&s.subcategory===sub).length;
         ch+='<button data-catgo="'+d.id+'|'+esc(sub)+'" class="'+(catDir===d.id&&catSub===sub?'on':'')+'">'+esc(sub)+' <span style="opacity:.6">· '+cnt+'</span></button>';
@@ -902,6 +927,7 @@ function renderCatalog(){
       if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
     });
   }
+  $$('#svcCats [data-catdir]').forEach(b=>b.onclick=()=>{catDir=b.dataset.catdir;catSub='all';renderCatalog(); const el=document.querySelector('#svcGrid [data-grp]'); if(el) el.scrollIntoView({behavior:'smooth',block:'start'});});
   $$('#svcGrid [data-book]').forEach(b=>b.onclick=()=>openBooking({serviceId:b.dataset.book}));
   $$('#svcGrid [data-svcinfo]').forEach(b=>b.onclick=()=>openServiceDetail(b.dataset.svcinfo));
   $$('#svcGrid [data-fav]').forEach(b=>b.onclick=()=>{
