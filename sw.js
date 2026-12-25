@@ -1,6 +1,6 @@
 /* Дух Красоты — service worker: Web Push + offline shell */
-const CACHE = 'duh-krasoty-v1';
-const SHELL = ['/', '/index.html', '/assets/hero-salon.jpg', '/manifest.webmanifest'];
+const CACHE = 'duh-krasoty-v2';
+const SHELL = ['/', '/index.html', '/assets/hero-salon.jpg', '/assets/studio-chair.jpg', '/assets/studio-wide.jpg', '/manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -16,7 +16,15 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.pathname.startsWith('/api/')) return;
   e.respondWith(
-    fetch(e.request).catch(() => caches.match(e.request).then((r) => r || caches.match('/index.html')))
+    fetch(e.request).catch(async () => {
+      const cached = await caches.match(e.request);
+      if (cached) return cached;
+      if (e.request.mode === 'navigate') {
+        const shell = await caches.match('/index.html');
+        if (shell) return shell;
+      }
+      throw new Error('offline: ' + url.pathname);
+    })
   );
 });
 
