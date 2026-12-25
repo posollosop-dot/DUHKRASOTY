@@ -1,15 +1,12 @@
 {
-  "name": "Дух Красоты",
-  "short_name": "Дух Красоты",
-  "description": "Студия красоты у метро Большевиков: стрижки, окрашивания, укладки, уход, нумерология и Human Design. Онлайн-запись.",
-  "lang": "ru",
+  "name": "Шашлычная №1 — доставка шашлыка",
+  "short_name": "Шашлычная №1",
   "start_url": "/",
-  "scope": "/",
   "display": "standalone",
-  "background_color": "#0E1310",
-  "theme_color": "#0E1310",
+  "background_color": "#17120d",
+  "theme_color": "#17120d",
   "icons": [
-    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    {"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png"}
   ]
 }

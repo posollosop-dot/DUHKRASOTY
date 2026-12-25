@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Шашлычная №1 — меню по QR</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0; background:#FFFBF5; color:#2C1D10; font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif; display:flex; align-items:center; justify-content:center; min-height:100vh; padding:18px}
+  .card{background:#fff; border:2px solid #EDDCC4; border-radius:26px; max-width:420px; width:100%; text-align:center; padding:28px 22px 22px; box-shadow:0 14px 40px rgba(60,35,10,.12)}
+  .card img.logo{width:132px; height:132px; object-fit:cover; border-radius:26px; background:#FFF3E0}
+  .card h1{margin:14px 0 2px; font-size:30px}
+  .card .sub{color:#8A7157; margin:0 0 16px}
+  .card img.qr{width:252px; height:252px; border:1px solid #EDDCC4; border-radius:16px; padding:8px; background:#fff}
+  .card .hint{font-weight:700; font-size:17px; margin:14px 0 4px}
+  .card .meta{color:#8A7157; font-size:14px; margin:0}
+  .card .foot{border-top:1px dashed #EDDCC4; margin-top:16px; padding-top:12px; color:#6E5741; font-size:14px}
+  .card .foot b{color:#2C1D10}
+  .printbtn{margin-top:18px; background:#E4572E; color:#fff; border:0; border-radius:999px; padding:12px 24px; font-size:16px; font-weight:700; cursor:pointer}
+  @media print{ .printbtn{display:none} body{background:#fff} .card{box-shadow:none} }
+</style>
+</head>
+<body>
+  <div class="card">
+    <img class="logo" src="/assets/mascot.png" alt="Шашлычная №1">
+    <h1>Шашлычная №1</h1>
+    <p class="sub">Меню · шашлык на углях · Липецк</p>
+    <img class="qr" src="/assets/qr-menu.png" alt="QR-код меню">
+    <p class="hint">Наведите камеру телефона — откроется меню</p>
+    <p class="meta">Заказ и доставка по Липецку</p>
+    <div class="foot">
+      <b>+7 (910) 254-77-99</b><br>
+      г. Липецк, проспект 60 лет СССР, 37<br>
+      Ежедневно 09:00–21:00 · бесплатная доставка от 2 500 ₽
+    </div>
+    <button class="printbtn" onclick="window.print()">Распечатать карточку</button>
+  </div>
+</body>
+</html>
