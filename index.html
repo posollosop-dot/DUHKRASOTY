@@ -46,9 +46,10 @@ button{font-family:inherit;cursor:pointer}
 
 /* ---------- header ---------- */
 .topbar{position:sticky;top:0;z-index:60;background:rgba(12,36,30,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.topbar-in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.topbar-in{max-width:1340px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px;margin-right:auto}
-.brand .mark{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--emerald2),var(--green2));border:1px solid rgba(246,239,227,.35);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:19px;font-style:italic;color:var(--milk)}
+.brand .mark{width:46px;height:46px;flex:none;display:block}
+.logo-mark svg{width:46px;height:46px;display:block}
 .brand b{font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:.01em;line-height:1.1;display:block}
 .brand small{font-size:11.5px;color:#b9c9bf;letter-spacing:.04em}
 .nav{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
@@ -63,8 +64,6 @@ button{font-family:inherit;cursor:pointer}
 .btn.light:hover{background:var(--milk2)}
 .btn.small{padding:8px 16px;font-size:13.5px}
 .btn:disabled{opacity:.55;cursor:not-allowed}
-.mode-badge{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px solid rgba(246,239,227,.4);padding:5px 10px;border-radius:999px;color:#d8e4db}
-.mode-badge.server{color:#bfe8d2;border-color:rgba(127,219,170,.5)}
 
 /* ---------- layout ---------- */
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
@@ -192,8 +191,8 @@ th{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#aebfb2}
 body.modal-open{overflow:hidden;padding-right:var(--sbw,0px)}
 .overlay{position:fixed;inset:0;background:rgba(5,18,14,.72);z-index:100;display:none;place-items:center;overflow:hidden;padding:18px 12px}
 .overlay.on{display:grid}
-.modal-shell{width:min(640px,100%);max-height:100%;display:flex;flex-direction:column;gap:10px;min-height:0}
-.modal-shell.wide{width:min(1080px,100%);height:min(100%,940px)}
+.modal-shell{width:min(640px,calc(100vw - 24px));max-width:100%;min-width:0;max-height:100%;display:flex;flex-direction:column;gap:10px;min-height:0}
+.modal-shell.wide{width:min(1080px,calc(100vw - 24px));height:min(100%,940px)}
 .modal-shell.fixh{height:min(calc(100dvh - 92px),860px)}
 .modal-topbar{display:flex;justify-content:flex-end;flex:none}
 .modal-close{display:inline-flex;align-items:center;gap:8px;background:var(--milk);color:var(--green2);border:1px solid #d9cdb2;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:var(--shadow)}
@@ -221,7 +220,7 @@ body.modal-open{overflow:hidden;padding-right:var(--sbw,0px)}
 .modal-shell.fixh .modal{display:flex;flex-direction:column}
 .modal-shell.fixh .modal>.btn-row{margin-top:auto}
 .steps{display:flex;gap:6px;margin:14px 0 20px;flex-wrap:wrap}
-.steps span{flex:1;min-width:70px;text-align:center;font-size:11.5px;font-weight:700;letter-spacing:.04em;padding:8px 4px;border-radius:999px;background:#ece2cb;color:#7c6c48}
+.steps span{flex:1 1 0;min-width:0;text-align:center;font-size:11.5px;font-weight:700;letter-spacing:.02em;padding:8px 4px;border-radius:999px;background:#ece2cb;color:#7c6c48;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .steps span.on{background:var(--emerald);color:#fff}
 .steps span.done{background:var(--green2);color:#fff}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:9px;margin:12px 0}
@@ -266,6 +265,35 @@ footer b{font-family:var(--serif);color:var(--milk);font-size:17px}
 .about-list li{color:#d5e1d8;font-size:14.5px;padding-left:18px;position:relative}
 .about-list li::before{content:'—';position:absolute;left:0;color:var(--wood)}
 .svc-detail-img{width:100%;height:230px;object-fit:cover;border-radius:16px;margin-bottom:16px}
+.modal.wide .wrap{padding:0}
+.modal.wide .panel.light{border-radius:18px;box-shadow:0 12px 32px rgba(16,51,41,.09)}
+.modal .kpi{border-top:3px solid var(--emerald)}
+.modal .kpi:nth-child(2){border-top-color:var(--burgundy)}
+.modal .kpi:nth-child(3){border-top-color:var(--wood)}
+.modal .kpi:nth-child(4){border-top-color:var(--emerald2)}
+.modal .kpi:nth-child(5){border-top-color:var(--graphite)}
+.admin-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:14px;margin-top:14px}
+.admin-card{background:#fffdf7;border:1px solid #e8dcc3;border-radius:16px;padding:16px}
+.admin-card-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.admin-card-top h4{font-family:var(--serif);font-size:17px;line-height:1.25;color:var(--green2)}
+.admin-client{font-size:13.5px;margin-top:8px;color:#335146;line-height:1.5;word-break:break-word}
+.admin-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;align-items:center}
+.admin-actions select{flex:1 1 160px;min-width:0}
+.log-list{display:grid;gap:10px;margin-top:12px}
+.log-row{background:#fffdf7;border:1px solid #e8dcc3;border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.5}
+.log-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:6px}
+.log-when{color:#7a857c;font-size:12.5px;white-space:nowrap}
+@media(max-width:640px){
+  .modal.wide{padding:16px 12px}
+  .modal.wide .panel.light{padding:16px}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .modal .tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}
+  .modal .tabs button{flex:none;white-space:nowrap}
+  .admin-actions{flex-direction:column;align-items:stretch}
+  .admin-actions select{flex:1 1 auto;width:100%}
+  .admin-actions .btn{width:100%}
+  .steps span{font-size:10px;padding:7px 2px}
+}
 .svc-workspace{display:grid;grid-template-columns:232px 1fr;gap:26px;align-items:start;margin-top:10px}
 .svc-cats{position:sticky;top:134px;display:flex;flex-direction:column;gap:6px;max-height:calc(100dvh - 160px);overflow-y:auto;padding-right:2px}
 .svc-cats .cat-dir{font-family:var(--serif);font-size:15px;font-weight:700;color:#fff;margin:12px 2px 4px;background:none;border:0;text-align:left;cursor:pointer;padding:0}
@@ -340,10 +368,9 @@ footer b{font-family:var(--serif);color:var(--milk);font-size:17px}
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="#" data-nav="home">
-      <span class="mark">ДК</span>
+      <span class="mark logo-mark" aria-hidden="true"><svg viewBox="0 0 48 48" role="img" aria-label="Логотип студии Дух Красоты"><defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f7a5c"/><stop offset="1" stop-color="#0c241e"/></linearGradient><linearGradient id="lgGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3c896"/><stop offset="1" stop-color="#a97e4f"/></linearGradient></defs><circle cx="24" cy="24" r="22" fill="url(#lgG)" stroke="url(#lgGold)" stroke-width="1.7"/><circle cx="24" cy="24" r="18.6" fill="none" stroke="rgba(246,239,227,.38)" stroke-width="0.7"/><path d="M24 7.2c2.9 3.1 2.9 6.4 0 9.4-2.9-3-2.9-6.3 0-9.4Z" fill="url(#lgGold)"/><path d="M24 16.6c.7 2.4.7 4.3 0 6.2" stroke="url(#lgGold)" stroke-width="1.1" fill="none" stroke-linecap="round"/><text x="24" y="33.5" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="14.5" font-weight="600" letter-spacing="1" fill="#f6efe3">ДК</text><circle cx="10.5" cy="24" r="1" fill="url(#lgGold)"/><circle cx="37.5" cy="24" r="1" fill="url(#lgGold)"/></svg></span>
       <span><b>Дух Красоты</b><small>метро Большевиков · Пятилеток 17/2</small></span>
     </a>
-    <span class="mode-badge" id="modeBadge">подключение…</span>
     <nav class="nav" id="mainNav">
       <button data-nav="home" class="on">Главная</button>
       <button data-nav="directions">Направления</button>
@@ -1081,7 +1108,7 @@ function openModal(){
 }
 function modalHead(title,sub){
   return '<h2>'+esc(title)+'</h2>'+(sub?'<p class="sub">'+esc(sub)+'</p>':'')
-    +'<div class="steps">'+['Услуга','Дата и время','Контакты','Подтверждение'].map((t,i)=>{
+    +'<div class="steps">'+(window.innerWidth<540?['Услуга','Дата','Контакты','Итого']:['Услуга','Дата и время','Контакты','Подтверждение']).map((t,i)=>{
       const n=i+1; const cls=n===bk.step?'on':(n<bk.step?'done':''); return '<span class="'+cls+'">'+n+'. '+t+'</span>';}).join('')+'</div>';
 }
 function serviceVisual(s){
@@ -1502,10 +1529,20 @@ function renderAdmin(){
       +(bookings.filter(b=>!['done','cancelled','no_show'].includes(b.status)).slice(0,6).map(b=>bookingCard(b,{actions:true})).join('')||'<p class="hint">Записей пока нет.</p>')+'</div></div>';
   }
   else if(adminTab==='bookings'){
-    host.innerHTML='<div class="panel light"><b style="font-family:var(--serif);font-size:20px;color:var(--green2)">Все записи</b><p class="hint" style="margin:6px 0 14px">Статус меняется сразу и сохраняется. Клиент получит уведомление, если включён push и настроен сервер.</p>'+'<div class="field" style="margin-top:6px"><label>Поиск по имени, телефону или коду записи</label><input class="inp" id="admBkSearch" placeholder="Имя, телефон или код…"></div>'
-      +'<div style="overflow-x:auto"><table><thead><tr><th>Когда</th><th>Клиент</th><th>Услуга</th><th>Формат</th><th>Статус</th><th></th></tr></thead><tbody>'
-      +bookings.map(b=>'<tr data-search="'+esc(((b.clientName||'')+' '+(b.phone||'')+' '+(b.code||'')).toLowerCase())+'"><td>'+esc(fmtWhen(b.startsAt))+'<br><span class="hint">'+esc(b.code||'')+'</span></td><td><b>'+esc(b.clientName)+'</b><br>'+esc(b.phone)+(b.email?'<br>'+esc(b.email):'')+(b.birth&&b.birth.date?'<br><span class="hint">Рождение: '+esc(b.birth.date)+' '+esc(b.birth.time||'')+', '+esc(b.birth.place||'')+'</span>':'')+(b.bodygraphFileName?'<br><span class="hint">Бодиграф: '+esc(b.bodygraphFileName)+'</span>':'')+'</td><td>'+esc(b.serviceTitle)+'<br><span class="hint">'+esc(b.priceNote||'')+'</span></td><td>'+esc(FORMAT_LABEL[b.format]||b.format)+'</td><td><select class="inp" style="padding:7px 9px" data-bstatus="'+b.id+'">'+['new','confirmed','arrived','in_progress','done','cancelled','no_show'].map(s=>'<option value="'+s+'"'+(b.status===s?' selected':'')+'>'+statusLabel(s)+'</option>').join('')+'</select></td><td><button class="btn small ghost" style="color:var(--green2);border-color:#b7a77f" data-bresched="'+b.id+'">Перенести</button></td></tr>').join('')
-      +'</tbody></table></div></div>';
+    host.innerHTML='<div class="panel light"><b style="font-family:var(--serif);font-size:20px;color:var(--green2)">Все записи</b><p class="hint" style="margin:6px 0 14px">Статус меняется сразу и сохраняется. Клиент получит уведомление, если включён push и настроен сервер.</p>'
+      +'<div class="field" style="margin-top:6px"><label>Поиск по имени, телефону или коду записи</label><input class="inp" id="admBkSearch" placeholder="Имя, телефон или код…"></div>'
+      +'<div class="admin-list">'
+      +bookings.map(b=>'<article class="admin-card" data-search="'+esc(((b.clientName||'')+' '+(b.phone||'')+' '+(b.code||'')).toLowerCase())+'">'
+        +'<div class="admin-card-top"><h4>'+esc(b.serviceTitle)+'</h4><span class="status st-'+esc(b.status)+'">'+esc(statusLabel(b.status))+'</span></div>'
+        +'<div class="bk-meta"><span class="tag dur">'+esc(fmtWhen(b.startsAt))+'</span><span class="tag">'+esc(b.code||'')+'</span><span class="tag">'+esc(FORMAT_LABEL[b.format]||b.format)+'</span><span class="tag price">'+esc(b.priceNote||'')+'</span></div>'
+        +'<div class="admin-client"><b>'+esc(b.clientName)+'</b><br>'+esc(b.phone)+(b.email?'<br>'+esc(b.email):'')+(b.telegram?'<br>'+esc(b.telegram):'')
+        +(b.birth&&b.birth.date?'<br><span class="hint">Рождение: '+esc(b.birth.date)+' '+esc(b.birth.time||'')+', '+esc(b.birth.place||'')+'</span>':'')
+        +(b.bodygraphFileName?'<br><span class="hint">Бодиграф: '+esc(b.bodygraphFileName)+'</span>':'')+'</div>'
+        +(b.comment?'<p class="hint" style="margin-top:8px">Комментарий: '+esc(b.comment)+'</p>':'')
+        +'<div class="admin-actions"><select class="inp" data-bstatus="'+b.id+'" aria-label="Статус записи">'+['new','confirmed','arrived','in_progress','done','cancelled','no_show'].map(s2=>'<option value="'+s2+'"'+(b.status===s2?' selected':'')+'>'+statusLabel(s2)+'</option>').join('')+'</select><button class="btn small ghost" data-bresched="'+b.id+'" style="color:var(--green2);border-color:#b7a77f">Перенести</button></div>'
+        +'</article>').join('')
+      +(bookings.length?'':'<p class="hint">Записей пока нет.</p>')
+      +'</div></div>';
   }
   else if(adminTab==='clients'){
     const map=new Map();
@@ -1573,9 +1610,9 @@ function renderAdmin(){
       +'<div class="sumbox"><b>Telegram-привязка:</b> бот студии: '+esc(DB.settings.telegramBotUrl||'не указан (Админка → Контент)')+'<br>Привязано аккаунтов: '+Object.keys(DB.telegramBindings||{}).filter(k=>(DB.telegramBindings||{})[k].status==='bound').length+'</div>'
       +'<b style="font-family:var(--serif);font-size:19px;color:var(--green2)">Подписки ('+subs.filter(s=>s.active!==false).length+')</b>'
       +'<div class="hint" style="margin:8px 0 16px">'+(subs.length?subs.map(s=>esc(s.role||'client')+' · '+esc(s.label||'')+' · '+(s.marketing?'реклама: да':'реклама: нет')+' · '+(s.active===false?'отключена':'активна')).join('<br>'):'Подписок в серверном состоянии пока нет. На этом устройстве push можно включить кнопкой выше.')+'</div>'
-      +'<b style="font-family:var(--serif);font-size:19px;color:var(--green2)">Журнал отправок</b><div style="overflow-x:auto;margin-top:10px"><table><thead><tr><th>Время</th><th>Тип</th><th>Кому</th><th>Событие</th><th>Статус</th><th>Попыток</th><th>Ошибка</th></tr></thead><tbody>'
-      +((DB.pushLog||[]).slice(0,40).map(l=>'<tr><td>'+esc(fmtWhen(l.at))+'</td><td>'+esc(l.type||'')+'</td><td>'+esc(l.toLabel||'')+'</td><td><b>'+esc(l.title||'')+'</b><br>'+esc(l.body||'')+'</td><td>'+esc(l.status||'')+'</td><td>'+(l.attempts||0)+'</td><td>'+esc(l.error||'')+'</td></tr>').join('')||'<tr><td colspan="7">Журнал пуст.</td></tr>')
-      +'</tbody></table></div></div>';
+      +'<b style="font-family:var(--serif);font-size:19px;color:var(--green2)">Журнал отправок</b><div class="log-list">'
+      +((DB.pushLog||[]).slice(0,40).map(l=>'<div class="log-row"><div class="log-top"><span class="status st-'+(l.status==='sent'?'confirmed':(l.status==='failed'||l.status==='invalid')?'cancelled':'new')+'">'+esc(l.status||'')+'</span><span class="log-when">'+esc(fmtWhen(l.at))+'</span></div><b>'+esc(l.title||'')+'</b><div class="hint">'+esc(l.type||'')+' · '+esc(l.toLabel||'')+' · попыток: '+(l.attempts||0)+'</div>'+(l.body?'<div>'+esc(l.body)+'</div>':'')+(l.error?'<div class="hint" style="color:#9b1c1c">Ошибка: '+esc(l.error)+'</div>':'')+'</div>').join('')||'<p class="hint">Журнал пуст.</p>')
+      +'</div></div>';
     renderPushStatus($('#pushStatusAdmin')?.textContent||undefined);
     const st=$('#pushStatusAdmin'); if(st) st.textContent=(prefs.pushSub?'На этом устройстве push включён. ':'На этом устройстве push не включён. ')+(serverMode?'Серверная отправка доступна.':'Сервер не подключён (демо): доступна только локальная проверка.');
   }
@@ -1804,9 +1841,6 @@ function bindStatic(){
   DB=loadLocalDB(); normalizeStudioData();
   bindStatic();
   const serverOk=await initBackend(); normalizeStudioData();
-  const badge=$('#modeBadge');
-  if(serverOk){ badge.textContent='Сервер подключён'; badge.classList.add('server'); }
-  else{ badge.textContent='Демо: данные в браузере'; }
   const admHint=document.querySelector('#adminLoginBox .hint');
   if(admHint) admHint.textContent=serverMode?'Введите токен администратора (ADMIN_TOKEN на сервере).':'Сервер не подключён: демо-режим браузера. PIN по умолчанию — 2026 (меняется в Настройках; после деплоя используйте ADMIN_TOKEN).';
   applySettings(); renderCatalog(); renderGallery(); renderNews(); renderCabinet(); renderAdmin();
