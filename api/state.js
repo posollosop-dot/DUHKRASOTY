@@ -42,6 +42,7 @@ function ensureState(s) {
   st.pushSubs = Array.isArray(st.pushSubs) ? st.pushSubs : [];
   st.pushLog = Array.isArray(st.pushLog) ? st.pushLog : [];
   st.news = Array.isArray(st.news) ? st.news : [];
+  st.telegramBindings = st.telegramBindings && typeof st.telegramBindings === 'object' ? st.telegramBindings : {};
   return st;
 }
 function publicSlice(st) {
@@ -50,7 +51,7 @@ function publicSlice(st) {
     settings: {
       studioName: s.settings.studioName, address: s.settings.address, metro: s.settings.metro,
       city: s.settings.city, about: s.settings.about, hours: s.settings.hours,
-      bookingRules: s.settings.bookingRules, phone: s.settings.phone, telegram: s.settings.telegram,
+      bookingRules: s.settings.bookingRules, phone: s.settings.phone, telegram: s.settings.telegram, telegramBotUrl: s.settings.telegramBotUrl,
     },
     services: s.services.filter((x) => x.active !== false),
     masters: s.masters.filter((m) => m.active !== false).map((m) => ({ id: m.id, name: m.name, spec: m.spec, directions: m.directions || [] })),
@@ -92,6 +93,23 @@ async function deliver(state, targets, payload, type) {
   }
   state.pushLog = state.pushLog.slice(0, 300);
   return added;
+}
+const normTg = (v) => String(v || '').trim().replace(/^@/, '').toLowerCase();
+async function sendTelegramChat(chatId, text) {
+  const token = process.env.TELEGRAM_STUDIO_BOT_TOKEN;
+  if (!token) return { status: 'skipped', error: 'TELEGRAM_STUDIO_BOT_TOKEN не настроен на сервере' };
+  if (!chatId) return { status: 'skipped', error: 'нет chat_id' };
+  try {
+    const r = await fetch('https://api.telegram.org/bot' + token + '/sendMessage', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: String(chatId), text: String(text).slice(0, 4000), disable_web_page_preview: true }),
+    });
+    if (!r.ok) return { status: 'failed', error: 'Telegram HTTP ' + r.status };
+    return { status: 'sent' };
+  } catch (e) { return { status: 'failed', error: (e && e.message) || 'ошибка Telegram' }; }
+}
+function logTelegram(state, type, label, text, res) {
+  state.pushLog.unshift({ id: uid('log'), at: new Date().toISOString(), type, toLabel: label, title: 'Telegram', body: String(text).slice(0, 500), status: res.status, error: res.error || '', attempts: res.status === 'skipped' ? 0 : 1 });
 }
 function fmtWhen(iso) {
   try {
@@ -220,9 +238,48 @@ export default async function handler(req, res) {
           url: '/', tag: 'booking-' + b.id,
         }, 'booking_received_client');
       }
+      const tgText = 'Новая заявка ' + b.code + '\n' + b.serviceTitle + '\n' + fmtWhen(b.startsAt) + ' · ' + (b.format || '') + '\nКлиент: ' + b.clientName + ' · ' + b.phone;
+      const adminChats = String(process.env.TELEGRAM_ADMIN_CHAT_IDS || state.settings.telegramAdminChatId || '').split(',').map((x) => x.trim()).filter(Boolean);
+      for (const cid of adminChats) { const rr = await sendTelegramChat(cid, tgText); logTelegram(state, 'telegram_new_booking_admin', 'админ Telegram', tgText, rr); }
+      const uname = normTg(b.telegram);
+      const bind = uname && state.telegramBindings ? state.telegramBindings[uname] : null;
+      if (bind && bind.status === 'bound' && bind.notify !== false && bind.chatId) {
+        const clientText = 'Дух Красоты: заявка ' + b.code + ' принята.\n' + b.serviceTitle + '\n' + fmtWhen(b.startsAt) + ' · ' + (b.masterName || '') + '\nПодтвердим запись сообщением.';
+        const rr = await sendTelegramChat(bind.chatId, clientText); logTelegram(state, 'telegram_booking_client', b.clientName, clientText, rr);
+      }
+      state.pushLog = state.pushLog.slice(0, 300);
       await maybeRunReminders(state);
       await saveState(state);
       return send(res, 200, { ok: true, booking: { id: b.id, code: b.code, status: b.status } });
+    }
+
+    if (action === 'telegramBindRequest') {
+      const state = ensureState(await loadState());
+      const username = normTg(body.username);
+      if (!/^[a-z0-9_]{3,32}$/.test(username)) return send(res, 400, { ok: false, error: 'invalid telegram username' });
+      const code = String(Math.floor(100000 + Math.random() * 900000));
+      state.telegramBindings[username] = { username, code, status: 'pending', chatId: null, notify: true, createdAt: new Date().toISOString() };
+      await saveState(state);
+      return send(res, 200, { ok: true, code });
+    }
+    if (action === 'telegramBindCheck') {
+      const state = ensureState(await loadState());
+      const username = normTg(body.username);
+      const bind = state.telegramBindings[username];
+      if (bind && String(bind.code) === String(body.code || '') && bind.status === 'bound') return send(res, 200, { ok: true, bound: true, chatId: bind.chatId || null });
+      return send(res, 200, { ok: true, bound: false, status: bind ? bind.status : 'none' });
+    }
+    if (action === 'telegramBindSetNotify') {
+      const state = ensureState(await loadState());
+      const bind = state.telegramBindings[normTg(body.username)];
+      if (bind && bind.status === 'bound') { bind.notify = !!body.notify; await saveState(state); }
+      return send(res, 200, { ok: true });
+    }
+    if (action === 'telegramUnbind') {
+      const state = ensureState(await loadState());
+      delete state.telegramBindings[normTg(body.username)];
+      await saveState(state);
+      return send(res, 200, { ok: true });
     }
 
     if (action === 'clientUpdate') {
