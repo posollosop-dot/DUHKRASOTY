@@ -1,5 +1,5 @@
 /* Дух Красоты — service worker: Web Push + offline shell */
-const CACHE = 'duh-krasoty-v15';
+const CACHE = 'duh-krasoty-v16';
 const SHELL = ['/', '/index.html', '/assets/studio-chair.jpg?v=2', '/assets/studio-wide.jpg?v=2', '/manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {
