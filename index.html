@@ -557,6 +557,7 @@ footer b{font-family:var(--sans);color:var(--milk);font-size:15px}
 .cookie-bar[hidden]{display:none}
 .cookie-bar a{color:var(--burgundy);text-decoration:underline}
 .cookie-txt{flex:1 1 320px}
+.mm-box{background:#fbf7ee;border:1px dashed #cfc09c;border-radius:16px;padding:18px;margin-bottom:16px}
 /* R14: редизайн админ-панели */
 .modal-shell.wide{height:auto;max-height:min(100%,940px)}
 .admin-sub{color:#6E7A70;font-size:14.5px;margin-top:8px;max-width:640px}
@@ -808,13 +809,15 @@ footer b{font-family:var(--sans);color:var(--milk);font-size:15px}
 <main class="view" id="view-admin">
   <section>
     <div class="wrap">
-      <div class="kicker">Административная панель</div>
-      <h2 class="sec">Управление студией</h2>
+      <div class="kicker">Личный кабинет Оксаны</div>
+      <h2 class="sec">Кабинет студии</h2>
       <p class="admin-sub">Записи клиентов, расписание Оксаны, каталог услуг, контент сайта и настройки уведомлений.</p>
       <div id="adminLoginBox" class="panel light" style="max-width:560px;margin-top:24px">
-        <b style="font-family:var(--serif);font-size:21px;color:var(--green2)">Вход для администратора</b>
-        <p class="hint" style="margin:8px 0 14px" id="adminLoginHint">Введите токен администратора (переменная ADMIN_TOKEN на сервере). В демо-режиме браузера используйте PIN студии.</p>
-        <div class="field"><label>Токен / PIN</label><input class="inp" id="adminTokenInp" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+        <b id="adminLoginTitle" style="font-family:var(--serif);font-size:21px;color:var(--green2)">Вход в кабинет студии</b>
+        <p class="hint" style="margin:8px 0 14px" id="adminLoginHint">Введите email и пароль студии.</p>
+        <div class="field"><label>Email</label><input class="inp" id="adminEmailInp" type="email" autocomplete="username" placeholder="studio@example.ru"></div>
+        <div class="field"><label>Пароль</label><input class="inp" id="adminPassInp" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+        <div class="field" id="adminPass2Wrap" hidden><label>Повторите пароль</label><input class="inp" id="adminPass2Inp" type="password" autocomplete="new-password" placeholder="••••••••"></div>
         <button class="btn" id="adminLoginBtn">Войти</button>
       </div>
       <div id="adminApp" style="display:none">
@@ -835,7 +838,7 @@ footer b{font-family:var(--sans);color:var(--milk);font-size:15px}
     <nav style="margin-top:16px;display:flex;gap:20px;flex-wrap:wrap;align-items:center" aria-label="Разделы сайта">
       <button class="flink" data-nav="directions">Направления</button><button class="flink" data-nav="services">Услуги</button><button class="flink" data-nav="about">Обо мне</button><button class="flink" data-nav="gallery">Работы</button><button class="flink" data-nav="contacts">Контакты</button><button class="flink" data-doc="privacy">Политика конфиденциальности</button><button class="flink" data-doc="offer">Публичная оферта</button>
     </nav>
-    <div style="margin-top:18px"><button class="btn small ghost" data-open-admin>Вход для студии</button></div>
+    <div style="margin-top:18px"><button class="btn small ghost" data-open-admin>Кабинет Оксаны</button></div>
   </div>
 </footer>
 
@@ -928,7 +931,7 @@ function seedState(){
       schedule:{workDays:[1,2,3,4,5,6,0],break:{enabled:false,start:'13:00',end:'13:30'},daysOff:{},customHours:{}},
       bookingRules:'Перенос и отмена — не позже чем за 3 часа до визита. Сложное окрашивание начинается с консультации и оценки состояния волос.',
       remind24h:true, remind2h:true, remindHours24:24, remindHours2:2,
-      adminPin:'2026', vapidPublicKey:'', telegramBotUrl:'', galleryExtraUrls:[],
+      adminPin:'2026', adminEmail:'', adminPassHash:'', vapidPublicKey:'', telegramBotUrl:'', galleryExtraUrls:[],
     },
     services:seedServices(),
     masters:[
@@ -1034,6 +1037,12 @@ function normalizeStudioData(){
   if(prefs&&Array.isArray(prefs.favorites)) prefs.favorites=prefs.favorites.filter(id=>DB.services.some(sv=>sv.id===id));
   if(DB.settings&&DB.settings.bookingRules) DB.settings.bookingRules=DB.settings.bookingRules.replace(' Для онлайн-консультаций ссылка приходит после подтверждения записи.','').replace('Для онлайн-консультаций ссылка приходит после подтверждения записи. ','');
   (DB.bookings||[]).forEach(b=>{b.masterId='oksana'; b.masterName='Оксана';});
+  DB.clients=Array.isArray(DB.clients)?DB.clients:[];
+  if(DB.clients.length===0&&(DB.bookings||[]).length){
+    const cm=new Map();
+    DB.bookings.forEach(b=>{const k=digits(b.phone)||b.clientName; if(k&&!cm.has(k)) cm.set(k,{id:uid('cl'),name:b.clientName||'',phone:b.phone||'',email:b.email||'',telegram:b.telegram||'',createdAt:b.createdAt||new Date().toISOString()});});
+    DB.clients=[...cm.values()];
+  }
 }
 const masterById=(id)=>(DB.masters||[]).find(m=>m.id===id);
 function priceLabel(s){
@@ -1394,6 +1403,13 @@ function enhanceSelect(sel,opts){
   return wrap;
 }
 
+function upsertClient(c){
+  DB.clients=Array.isArray(DB.clients)?DB.clients:[];
+  const key=digits(c.phone||''); const ix=key?DB.clients.findIndex(x=>digits(x.phone||'')===key):-1;
+  const rec={name:c.name||'',phone:c.phone||'',email:c.email||'',telegram:c.telegram||''};
+  if(ix>=0){ Object.entries(rec).forEach(([k,v])=>{ if(v) DB.clients[ix][k]=v; }); return DB.clients[ix]; }
+  const r={id:uid('cl'),...rec,createdAt:new Date().toISOString()}; DB.clients.push(r); return r;
+}
 function renderBooking(){
   const box=$('#modalBox'); box.classList.remove('wide'); const s=bkService();
   let body='';
@@ -1545,6 +1561,7 @@ async function submitBooking(){
   const ix=DB.bookings.findIndex(b=>b.id===booking.id);
   if(ix>=0) DB.bookings[ix]=booking; else DB.bookings.push(booking);
   addPushLog({type:bk.editId?'reschedule':'new_booking',toLabel:'админ студии',title:'Заявка '+booking.code,body:booking.serviceTitle+' · '+fmtWhen(booking.startsAt)+' · '+booking.clientName,error:serverMode?'': 'Демо-режим браузера: уведомление хранится только здесь, для реальной доставки подключите сервер и VAPID.'});
+  upsertClient({name:booking.clientName,phone:booking.phone,email:booking.email,telegram:booking.telegram});
   if(!serverMode||!adminAuthed) saveLocalDB();
   bk.doneCode=booking.code; bk.step=5; bk.errors='';
   renderBooking(); renderCabinet(); if(adminAuthed) renderAdmin();
@@ -1759,13 +1776,25 @@ function renderReschedule(){
 
 /* ---------- админка ---------- */
 const ADMIN_TABS=[['overview','Обзор'],['bookings','Записи'],['clients','Клиенты'],['schedule','Расписание'],['services','Услуги и каталог'],['content','Контент и галерея'],['push','Push и журнал'],['settings','Настройки']];
+async function dkHash(s){
+  try{ if(window.crypto&&crypto.subtle){ const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('dk:'+s)); return 'h'+[...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,'0')).join(''); } }catch(e){}
+  let x=5381; const str='dk:'+s; for(let i=0;i<str.length;i++) x=((x<<5)+x+str.charCodeAt(i))>>>0; return 'f'+x.toString(16);
+}
+function dkSetupMode(){ return !serverMode && !(DB.settings&&DB.settings.adminEmail&&DB.settings.adminPassHash); }
+function syncLoginBox(){
+  const setup=dkSetupMode();
+  const t=$('#adminLoginTitle'); if(t) t.textContent=setup?'Создайте доступ в кабинет':'Вход в кабинет студии';
+  const hh=$('#adminLoginHint'); if(hh) hh.textContent=setup?'Первый вход: придумайте email и пароль Оксаны. В демо-режиме они хранятся только в этом браузере. На боевом сервере вход задаётся переменными ADMIN_EMAIL и ADMIN_PASSWORD.':'Введите email и пароль студии.';
+  const w2=$('#adminPass2Wrap'); if(w2) w2.hidden=!setup;
+  const b=$('#adminLoginBtn'); if(b) b.textContent=setup?'Создать доступ и войти':'Войти';
+}
 function renderAdminTabs(){
   $('#adminTabs').innerHTML=ADMIN_TABS.map(([id,t])=>'<button data-atab="'+id+'" class="'+(adminTab===id?'on':'')+'">'+t+'</button>').join('');
   const act=$('#adminActions');
   if(act) act.innerHTML='<button id="adminRefresh" class="adm-util" title="Перечитать данные">⟳ Обновить</button><button id="adminLogout" class="adm-util danger">Выйти</button>';
   $$('#adminTabs [data-atab]').forEach(b=>b.onclick=()=>{adminTab=b.dataset.atab;renderAdmin(); const mb=$('#modalBox'); if(mb) mb.scrollTop=0;});
   const rf=$('#adminRefresh'); if(rf) rf.onclick=async()=>{ if(serverMode&&adminAuthed) await loadAdminState(); renderAdmin(); toast('Данные обновлены.'); };
-  const lo=$('#adminLogout'); if(lo) lo.onclick=()=>{adminAuthed=false;sessionStorage.removeItem('dk_admin_token');$('#adminApp').style.display='none';$('#adminLoginBox').style.display='block';toast('Вы вышли из админки.');};
+  const lo=$('#adminLogout'); if(lo) lo.onclick=()=>{adminAuthed=false;sessionStorage.removeItem('dk_admin_token');$('#adminApp').style.display='none';$('#adminLoginBox').style.display='block';syncLoginBox();toast('Вы вышли из кабинета.');};
 }
 async function loadAdminState(){
   const tok=sessionStorage.getItem('dk_admin_token')||'';
@@ -1774,7 +1803,7 @@ async function loadAdminState(){
   return false;
 }
 function renderAdmin(){
-  if(!adminAuthed){ $('#adminApp').style.display='none'; $('#adminLoginBox').style.display='block'; return; }
+  if(!adminAuthed){ $('#adminApp').style.display='none'; $('#adminLoginBox').style.display='block'; syncLoginBox(); return; }
   $('#adminLoginBox').style.display='none'; $('#adminApp').style.display='block';
   renderAdminTabs();
   const host=$('#adminBody');
@@ -1805,6 +1834,17 @@ function renderAdmin(){
   }
   else if(adminTab==='bookings'){
     host.innerHTML='<div class="panel light"><b style="font-family:var(--serif);font-size:20px;color:var(--green2)">Все записи</b><p class="hint" style="margin:6px 0 14px">Статус меняется сразу и сохраняется. Клиент получит уведомление, если включён push и настроен сервер.</p>'
+      +'<div class="btn-row" style="margin:2px 0 14px"><button class="btn" id="mmToggle">+ Поставить запись вручную</button></div>'
+      +'<div id="mmForm" class="mm-box" hidden>'
+      +'<div class="form-row"><div class="field"><label>Клиент из картотеки</label><select class="inp" id="mmClient"><option value="">Новый клиент…</option>'+(DB.clients||[]).map(c=>'<option value="'+c.id+'">'+esc(c.name||'Без имени')+' — '+esc(c.phone||'')+'</option>').join('')+'</select></div>'
+      +'<div class="field"><label>Услуга</label><select class="inp" id="mmSvc">'+DB.services.filter(x=>x.active!==false).map(x=>'<option value="'+x.id+'">'+esc(x.title)+' · '+x.durationMin+' мин · '+esc(priceLabel(x))+'</option>').join('')+'</select></div></div>'
+      +'<div class="form-row"><div class="field"><label>Имя клиента *</label><input class="inp" id="mmName" placeholder="Как обращаться"></div><div class="field"><label>Телефон *</label><input class="inp" id="mmPhone" inputmode="tel" placeholder="+7 ___ ___-__-__"></div></div>'
+      +'<div class="form-row"><div class="field"><label>Email</label><input class="inp" id="mmEmail" type="email" placeholder="Необязательно"></div><div class="field"><label>Telegram</label><input class="inp" id="mmTg" placeholder="@username"></div></div>'
+      +'<div class="form-row"><div class="field"><label>Дата</label><input class="inp" id="mmDate" type="date" min="'+dateKey(new Date())+'" value="'+dateKey(new Date())+'"></div><div class="field"><label>Комментарий</label><input class="inp" id="mmComment" placeholder="Необязательно"></div></div>'
+      +'<div class="field"><label>Свободное время</label><div class="slots" id="mmSlots"></div><p class="hint" id="mmSlotsHint"></p></div>'
+      +'<div class="warnbox" id="mmErr" hidden></div>'
+      +'<div class="btn-row"><button class="btn" id="mmSave">Записать клиента</button><button class="btn ghost" id="mmCancel" style="color:var(--green2);border-color:#b7a77f">Отмена</button></div>'
+      +'</div>'
       +'<div class="field" style="margin-top:6px"><label>Поиск по имени, телефону или коду записи</label><input class="inp" id="admBkSearch" placeholder="Имя, телефон или код…"></div>'
       +'<div class="admin-list">'
       +bookings.map(b=>'<article class="admin-card" data-search="'+esc(((b.clientName||'')+' '+(b.phone||'')+' '+(b.code||'')).toLowerCase())+'">'
@@ -1819,10 +1859,18 @@ function renderAdmin(){
       +'</div></div>';
   }
   else if(adminTab==='clients'){
-    const map=new Map();
-    bookings.forEach(b=>{const k=digits(b.phone)||b.email||b.clientName; if(!map.has(k)) map.set(k,{name:b.clientName,phone:b.phone,email:b.email,telegram:b.telegram,count:0,last:b.startsAt}); const c=map.get(k); c.count++; if(new Date(b.startsAt)>new Date(c.last)) c.last=b.startsAt;});
-    host.innerHTML='<div class="panel light"><b style="font-family:var(--serif);font-size:20px;color:var(--green2)">Клиенты</b><p class="hint" style="margin:6px 0 14px">Собираются из записей по телефону/email. Личный кабинет клиента необязателен для записи.</p>'
-      +(map.size?[...map.values()].map(c=>'<div class="booking-item" style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap"><div><b>'+esc(c.name)+'</b><div class="hint">'+esc(c.phone)+(c.email?' · '+esc(c.email):'')+(c.telegram?' · '+esc(c.telegram):'')+'</div></div><span class="tag dur">'+c.count+' зап. · посл.: '+esc(fmtDate(c.last))+'</span></div>').join(''):'<p class="hint">Клиентов пока нет.</p>')+'</div>';
+    const stored=DB.clients||[];
+    const seenPhones=new Set(stored.map(c=>digits(c.phone||'')));
+    const derived=[];
+    bookings.forEach(b=>{const k=digits(b.phone||''); if(k&&!seenPhones.has(k)){ seenPhones.add(k); derived.push({id:'derived-'+k,name:b.clientName||'',phone:b.phone||'',email:b.email||'',telegram:b.telegram||''}); }});
+    const clist=[...stored,...derived];
+    const cntByPhone={}; bookings.forEach(b=>{const k=digits(b.phone||''); if(k) cntByPhone[k]=(cntByPhone[k]||0)+1;});
+    host.innerHTML='<div class="panel light"><b style="font-family:var(--serif);font-size:20px;color:var(--green2)">Клиенты</b><p class="hint" style="margin:6px 0 14px">Картотека студии. Клиент добавляется вручную или автоматически после своей онлайн-записи. «Убрать» убирает только из картотеки — история записей сохраняется.</p>'
+      +'<div class="form-row"><div class="field"><label>Имя</label><input class="inp" id="clNewName" placeholder="Как обращаться"></div><div class="field"><label>Телефон *</label><input class="inp" id="clNewPhone" inputmode="tel" placeholder="+7 ___ ___-__-__"></div></div>'
+      +'<div class="form-row"><div class="field"><label>Email</label><input class="inp" id="clNewEmail" type="email" placeholder="Необязательно"></div><div class="field"><label>Telegram</label><input class="inp" id="clNewTg" placeholder="@username"></div></div>'
+      +'<div class="btn-row" style="margin-bottom:16px"><button class="btn small" id="clNewAdd">Добавить клиента</button></div>'
+      +(clist.length?clist.map(c=>'<div class="booking-item" style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center"><div><b>'+esc(c.name||'Без имени')+'</b><div class="hint">'+esc(c.phone||'')+(c.email?' · '+esc(c.email):'')+(c.telegram?' · '+esc(c.telegram):'')+'</div></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="tag dur">'+(cntByPhone[digits(c.phone||'')]||0)+' зап.</span>'+(String(c.id).startsWith('derived-')?'':'<button class="btn small ghost" data-cldel="'+c.id+'" style="color:var(--burgundy);border-color:#d8a7ad">Убрать</button>')+'</div></div>').join(''):'<p class="hint">Клиентов пока нет. Добавьте первого клиента вручную выше.</p>')
+      +'</div>';
   }
   else if(adminTab==='schedule'){
     const s=DB.settings; const h=s.hours||{start:10,end:20,step:30,buffer:15}; const sch=scheduleOf();
@@ -1897,7 +1945,10 @@ function renderAdmin(){
       +'<label class="toggle"><input type="checkbox" id="setRemind24" '+(s.remind24h!==false?'checked':'')+'><span>Первое напоминание включено</span></label>'
       +'<label class="toggle"><input type="checkbox" id="setRemind2" '+(s.remind2h!==false?'checked':'')+'><span>Второе напоминание включено</span></label>'
       +'<div class="field"><label>Публичный VAPID-ключ (для подписки браузера)</label><input class="inp" id="setVapid" value="'+esc(s.vapidPublicKey||'')+'" placeholder="BA…"><p class="hint">Приватный ключ хранится только на сервере в VAPID_PRIVATE_KEY и никогда не вводится в браузере.</p></div>'
-      +(!serverMode?'<div class="field"><label>PIN администратора (только демо-режим браузера)</label><input class="inp" id="setPin" value="'+esc(s.adminPin||'2026')+'"><p class="hint">На сервере доступ защищает ADMIN_TOKEN. Демо-PIN после деплоя лучше отключить, задав ADMIN_TOKEN.</p></div>':'<div class="okbox">Серверный режим: вход в админку — по ADMIN_TOKEN из переменных окружения Vercel.</div>')
+      +(!serverMode?'<div class="field"><label>Email для входа в кабинет</label><input class="inp" id="setAdminEmail" type="email" value="'+esc(s.adminEmail||'')+'" placeholder="studio@example.ru"></div>'
+        +'<div class="form-row"><div class="field"><label>Новый пароль</label><input class="inp" id="setAdminPass" type="password" autocomplete="new-password" placeholder="Пусто — не менять"></div><div class="field"><label>Повторите пароль</label><input class="inp" id="setAdminPass2" type="password" autocomplete="new-password"></div></div>'
+        +'<p class="hint">Пароль хранится в виде хеша и только в этом браузере (демо-режим). На боевом сервере вход задаётся ADMIN_EMAIL и ADMIN_PASSWORD.</p>'
+        :'<div class="okbox">Серверный режим: вход в кабинет — по email и паролю (ADMIN_EMAIL / ADMIN_PASSWORD в переменных окружения Vercel).</div>')
       +'<button class="btn" id="setSave">Сохранить настройки</button></div>';
   }
   bindAdmin(host);
@@ -1935,6 +1986,45 @@ function renderServiceEditor(){
 }
 async function bindAdmin(host){
   $$('#adminBody select.inp').forEach(s=>enhanceSelect(s,{}));
+  // картотека клиентов
+  const clAdd=$('#clNewAdd');
+  if(clAdd) clAdd.onclick=async()=>{ const nm=($('#clNewName')?.value||'').trim(), ph=($('#clNewPhone')?.value||'').trim();
+    if(nm.length<2){ toast('Укажите имя клиента.','err'); return; }
+    if(digits(ph).length<10){ toast('Укажите телефон полностью (10 цифр).','err'); return; }
+    upsertClient({name:nm,phone:ph,email:($('#clNewEmail')?.value||'').trim(),telegram:($('#clNewTg')?.value||'').trim()});
+    await saveDB('client-add'); renderAdmin(); toast('Клиент добавлен в картотеку.'); };
+  $$('#adminBody [data-cldel]').forEach(b=>b.onclick=()=>{ if(b.dataset.armed){ DB.clients=(DB.clients||[]).filter(x=>x.id!==b.dataset.cldel); saveDB('client-del'); renderAdmin(); toast('Клиент убран из картотеки. История записей сохранена.'); } else { b.dataset.armed='1'; b.textContent='Точно убрать?'; } });
+  // ручная запись Оксаны
+  let mmTime='';
+  const mmSvc=$('#mmSvc'), mmDate=$('#mmDate'), mmSlots=$('#mmSlots'), mmClient=$('#mmClient');
+  const mmRefreshSlots=()=>{ mmTime=''; if(!mmSlots) return; const svc=svcById((mmSvc&&mmSvc.value)||''); const slots=(svc&&mmDate&&mmDate.value)?genSlots(mmDate.value,'oksana',svc.durationMin):[];
+    mmSlots.innerHTML=slots.length?slots.map(t=>'<button type="button" class="slot" data-mm="'+t+'">'+t+'</button>').join(''):'<span class="hint">На эту дату свободного времени под выбранную услугу нет.</span>';
+    const mh=$('#mmSlotsHint'); if(mh) mh.textContent=slots.length?('Свободных часов: '+slots.length+' — нажмите время, чтобы выбрать.'):'Выберите другую дату или услугу.';
+    $$('#mmSlots .slot').forEach(x=>x.onclick=()=>{ mmTime=x.dataset.mm; $$('#mmSlots .slot').forEach(y=>y.classList.toggle('on',y===x)); }); };
+  if(mmSvc) mmSvc.onchange=mmRefreshSlots;
+  if(mmDate) mmDate.onchange=mmRefreshSlots;
+  if(mmClient) mmClient.onchange=()=>{ const c=(DB.clients||[]).find(x=>x.id===mmClient.value); if(c){ const nEl=$('#mmName'),pEl=$('#mmPhone'),eEl=$('#mmEmail'),tEl=$('#mmTg'); if(nEl)nEl.value=c.name||''; if(pEl)pEl.value=c.phone||''; if(eEl)eEl.value=c.email||''; if(tEl)tEl.value=c.telegram||''; } };
+  const mmToggle=$('#mmToggle'); if(mmToggle) mmToggle.onclick=()=>{ const f=$('#mmForm'); if(!f) return; f.hidden=!f.hidden; mmToggle.textContent=f.hidden?'+ Поставить запись вручную':'Скрыть форму'; if(!f.hidden) mmRefreshSlots(); };
+  const mmCancel=$('#mmCancel'); if(mmCancel) mmCancel.onclick=()=>{ const f=$('#mmForm'); if(f) f.hidden=true; const t=$('#mmToggle'); if(t) t.textContent='+ Поставить запись вручную'; };
+  const mmSave=$('#mmSave'); if(mmSave) mmSave.onclick=async()=>{
+    const showErr=(m)=>{ const e=$('#mmErr'); if(e){ e.hidden=false; e.textContent=m; } };
+    const svc=svcById((mmSvc&&mmSvc.value)||''); const name=($('#mmName')?.value||'').trim(); const phone=($('#mmPhone')?.value||'').trim();
+    const email=($('#mmEmail')?.value||'').trim(), telegram=($('#mmTg')?.value||'').trim(), comment=($('#mmComment')?.value||'').trim();
+    if(!svc) return showErr('Выберите услугу.');
+    if(name.length<2) return showErr('Укажите имя клиента.');
+    if(digits(phone).length<10) return showErr('Укажите телефон полностью (10 цифр).');
+    if(!mmDate||!mmDate.value) return showErr('Укажите дату.');
+    if(!mmTime) return showErr('Нажмите на свободное время в списке.');
+    const startsAt=new Date(mmDate.value+'T'+mmTime+':00');
+    if(hasConflict('oksana',startsAt.toISOString(),svc.durationMin)) return showErr('Это время только что заняли — выберите другое.');
+    let code='ДК-'+String(Math.floor(1000+Math.random()*9000)); while((DB.bookings||[]).some(x=>x.code===code)) code='ДК-'+String(Math.floor(1000+Math.random()*9000));
+    const booking={id:uid('bk'),code,serviceId:svc.id,serviceTitle:svc.title,directionId:svc.direction,masterId:'oksana',masterName:'Оксана',format:'studio',startsAt:startsAt.toISOString(),durationMin:svc.durationMin,priceNote:priceLabel(svc),kind:'service',clientName:name,phone,email,telegram,comment,status:'confirmed',manual:true,createdAt:new Date().toISOString(),reminded24:false,reminded2:false};
+    DB.bookings.push(booking);
+    upsertClient({name,phone,email,telegram});
+    await saveDB('manual-booking');
+    renderAdmin(); toast('Запись '+code+' добавлена: '+svc.title+' · '+fmtWhen(startsAt)+' · '+name+'. Это время теперь занято и для клиентов недоступно.');
+  };
+
   const bkSearch=$('#admBkSearch'); if(bkSearch) bkSearch.oninput=()=>{ const q=bkSearch.value.trim().toLowerCase(); const qd=q.replace(/\D/g,''); $$('#adminBody [data-search]').forEach(r=>{ const ds=r.dataset.search||''; const ok=!q||ds.includes(q)||(qd&&ds.replace(/\D/g,'').includes(qd)); r.style.display=ok?'':'none'; }); };
   // статусы записей
   $$('#adminBody [data-bstatus]').forEach(sel=>sel.onchange=async()=>{
@@ -2047,7 +2137,11 @@ async function bindAdmin(host){
     s.remindHours24=Number($('#setR24').value||24); s.remindHours2=Number($('#setR2').value||2);
     s.remind24h=$('#setRemind24').checked; s.remind2h=$('#setRemind2').checked;
     s.vapidPublicKey=$('#setVapid').value.trim();
-    const pin=$('#setPin'); if(pin) s.adminPin=pin.value.trim()||'2026';
+    if(!serverMode){
+      const emEl=$('#setAdminEmail'); if(emEl) s.adminEmail=emEl.value.trim().toLowerCase();
+      const np=$('#setAdminPass')?.value||'', np2=$('#setAdminPass2')?.value||'';
+      if(np){ if(np.length<6||np!==np2){ toast('Новый пароль: минимум 6 символов, и поля должны совпадать. Настройки не сохранены.','err'); return; } s.adminPassHash=await dkHash(np); }
+    }
     await saveDB('settings'); applySettings(); renderAdmin(); toast('Настройки сохранены.');
   };
 }
@@ -2102,25 +2196,41 @@ function bindStatic(){
   if(cbar&&!localStorage.getItem('dk_cookie_ok')) cbar.hidden=false;
   const cok=$('#cookieOk'); if(cok) cok.onclick=()=>{ localStorage.setItem('dk_cookie_ok','1'); if(cbar) cbar.hidden=true; };
   $('#adminLoginBtn').onclick=async()=>{
-    const val=$('#adminTokenInp').value.trim();
+    const email=($('#adminEmailInp')?.value||'').trim().toLowerCase();
+    const pass=$('#adminPassInp')?.value||'';
     if(serverMode){
-      sessionStorage.setItem('dk_admin_token',val);
-      const ok=await loadAdminState();
-      if(!ok){sessionStorage.removeItem('dk_admin_token');toast('Сервер отклонил токен. Проверьте ADMIN_TOKEN в переменных окружения.','err');return;}
+      const r=await apiPost({action:'adminAuth',email,password:pass}).catch(()=>null);
+      if(r&&r.ok&&r.token){
+        sessionStorage.setItem('dk_admin_token',r.token);
+        const okL=await loadAdminState();
+        if(!okL){ sessionStorage.removeItem('dk_admin_token'); toast('Сервер отклонил доступ. Проверьте ADMIN_EMAIL / ADMIN_PASSWORD.','err'); return; }
+      }else{
+        sessionStorage.setItem('dk_admin_token',pass);
+        const okL=await loadAdminState();
+        if(!okL){ sessionStorage.removeItem('dk_admin_token'); toast('Неверный email или пароль. Доступ задают ADMIN_EMAIL и ADMIN_PASSWORD в окружении Vercel.','err'); return; }
+      }
       adminAuthed=true;
+    }else if(dkSetupMode()){
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ toast('Укажите корректный email.','err'); return; }
+      if(pass.length<6){ toast('Пароль должен быть не короче 6 символов.','err'); return; }
+      if(pass!==($('#adminPass2Inp')?.value||'')){ toast('Пароли не совпадают.','err'); return; }
+      DB.settings.adminEmail=email; DB.settings.adminPassHash=await dkHash(pass);
+      await saveDB('admin-setup');
+      adminAuthed=true; toast('Доступ в кабинет создан. Запомните пароль: в демо-режиме восстановить его нельзя, только сбросом данных браузера.');
     }else{
-      if(val!==(DB.settings.adminPin||'2026')){toast('Неверный PIN. В демо-режиме PIN указан в README и в настройках студии.','err');return;}
+      const em=(DB.settings.adminEmail||'').toLowerCase();
+      if(email!==em||(await dkHash(pass))!==DB.settings.adminPassHash){ toast('Неверный email или пароль.','err'); return; }
       adminAuthed=true;
     }
-    $('#adminTokenInp').value=''; renderAdmin(); toast('Добро пожаловать в админку студии.');
+    const pi=$('#adminPassInp'); if(pi) pi.value=''; const p2=$('#adminPass2Inp'); if(p2) p2.value='';
+    renderAdmin(); toast('Добро пожаловать в кабинет студии.');
   };
 }
 (async function init(){
   DB=loadLocalDB(); normalizeStudioData();
   bindStatic();
   const serverOk=await initBackend(); normalizeStudioData();
-  const admHint=document.querySelector('#adminLoginBox .hint');
-  if(admHint) admHint.textContent=serverMode?'Введите токен администратора (ADMIN_TOKEN на сервере).':'Сервер не подключён: демо-режим браузера. PIN по умолчанию — 2026 (меняется в Настройках; после деплоя используйте ADMIN_TOKEN).';
+  syncLoginBox();
   applySettings(); renderCatalog(); renderGallery(); renderNews(); renderCabinet(); renderAdmin();
   if(('serviceWorker' in navigator)&&location.protocol.startsWith('http')){ ensureSW(); }
   if(prefs.pushSub){ if('Notification' in window) renderPushStatus(); }

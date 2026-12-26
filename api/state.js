@@ -3,6 +3,7 @@
 // POST /api/state {action:'init'}  -> первая инициализация состояния из сида фронтенда
 // POST /api/state {action:'book'}  -> создать запись (+ проверка конфликтов слотов, push админу/клиенту)
 // POST /api/state {action:'pushSubscribe'|'pushUnsubscribe'}
+// POST /api/state {action:'adminAuth', email, password} -> {ok, token} по ADMIN_EMAIL/ADMIN_PASSWORD
 // POST /api/state {action:'adminState'|'saveState'|'pushSend', adminToken} -> только с ADMIN_TOKEN
 // GET  /api/state?action=reminders -> cron: напоминания 24ч/2ч (CRON_SECRET)
 import { hasDb, loadState, saveState } from '../lib/store.js';
@@ -42,6 +43,7 @@ function ensureState(s) {
   st.pushSubs = Array.isArray(st.pushSubs) ? st.pushSubs : [];
   st.pushLog = Array.isArray(st.pushLog) ? st.pushLog : [];
   st.news = Array.isArray(st.news) ? st.news : [];
+  st.clients = Array.isArray(st.clients) ? st.clients : [];
   st.telegramBindings = st.telegramBindings && typeof st.telegramBindings === 'object' ? st.telegramBindings : {};
   return st;
 }
@@ -308,6 +310,17 @@ export default async function handler(req, res) {
       }, patch.status === 'cancelled' ? 'client_cancelled' : 'client_rescheduled');
       await saveState(state);
       return send(res, 200, { ok: true, booking: { id: b.id, code: b.code, status: b.status, startsAt: b.startsAt } });
+    }
+
+    if (action === 'adminAuth') {
+      const email = String((body && body.email) || '').trim().toLowerCase();
+      const pass = String((body && body.password) || '');
+      const aEmail = String(process.env.ADMIN_EMAIL || '').trim().toLowerCase();
+      const aPass = String(process.env.ADMIN_PASSWORD || '');
+      const token = String(process.env.ADMIN_TOKEN || '');
+      const ok = token && aEmail && aPass ? (email === aEmail && pass === aPass) : (token && pass === token);
+      if (!ok) return send(res, 401, { ok: false, error: 'invalid credentials' });
+      return send(res, 200, { ok: true, token });
     }
 
     if (action === 'adminState') {
