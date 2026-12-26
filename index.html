@@ -22,6 +22,7 @@
 <meta name="twitter:title" content="Дух Красоты — студия у метро Большевиков">
 <meta name="twitter:description" content="Стрижки, окрашивания, укладки, уход за волосами. Пятилеток 17/2. Онлайн-запись.">
 <meta name="twitter:image" content="https://duh-krasoty.vercel.app/assets/og-image.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HealthAndBeautyBusiness","name":"Дух Красоты","description":"Персональная студия у метро Большевиков: стрижки, окрашивания, биозавивка, укладки и уход за волосами. Запись — сразу к Оксане.","url":"https://duh-krasoty.vercel.app/","address":{"@type":"PostalAddress","addressLocality":"Санкт-Петербург","streetAddress":"Пятилеток, 17/2","addressCountry":"RU"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"10:00","closes":"20:00"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -474,6 +475,26 @@ footer b{font-family:var(--sans);color:var(--milk);font-size:15px}
   .topbar-in{padding:10px 14px}
   .hero h1{font-size:34px}
 }
+
+
+/* R13: лёгкое появление, состояния полей, согласия, галерея, чек-лист */
+@keyframes dkRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.view.on section .wrap,.view.on .hero-in{animation:dkRise .55s ease both}
+.stepcount{font-size:12.5px;color:var(--text2,#9AA69C);margin:-4px 0 14px}
+.fhint{font-size:13px;margin:6px 0 0;color:var(--text2,#9AA69C)}
+.fhint.ok{color:#7fc79a}
+.consent-row{display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;font-size:14px;line-height:1.45;color:var(--milk,#ECE9E1)}
+.consent-row input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--accent,#8E3542)}
+.pd-details{margin-top:8px;font-size:13px;color:var(--text2,#9AA69C)}
+.pd-details summary{cursor:pointer;color:var(--milk,#ECE9E1)}
+.pd-details p{margin:8px 0 0;line-height:1.55}
+.galnav{display:flex;align-items:center;gap:12px;margin-top:14px}
+.galnav .cnt{margin:0 auto;color:var(--text2,#9AA69C);font-size:14px}
+.checkrow{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line)}
+.checkrow .dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:6px;background:#c9a24b}
+.checkrow .dot.ok{background:#7fc79a}
+.checkrow small{display:block;color:var(--text2,#9AA69C);margin-top:2px;line-height:1.45}
+@media(prefers-reduced-motion:reduce){.view.on section .wrap,.view.on .hero-in{animation:none}}
 
 </style>
 </head>
@@ -977,7 +998,8 @@ function renderCatalog(){
   });
   const shownGroups=(window.innerWidth<=900&&catDir==='all'&&catSub==='all'&&!q)?groups.slice(0,1):groups;
   grid.innerHTML=shownGroups.map(g=>'<section class="svc-group" data-grp="'+esc(g.key)+'"><div class="svc-group-head"><h3>'+esc(dirById(g.dir).title)+' · '+esc(g.sub)+'</h3><span>'+g.items.length+' услуг</span></div><div class="svc-grid">'+g.items.map(cardHtml).join('')+'</div></section>').join('');
-  $('#svcEmpty').innerHTML=list.length?'':'<div class="empty">Ничего не нашлось. Попробуйте другой запрос или направление.</div>';
+  $('#svcEmpty').innerHTML=list.length?'':'<div class="empty">Ничего не нашлось. Попробуйте другой запрос или направление.<br><button class="btn small ghost" id="svcResetEmpty" style="margin-top:12px">Сбросить поиск и фильтр</button></div>';
+  const rB=$('#svcResetEmpty'); if(rB) rB.onclick=()=>{catDir='all';catSub='all'; const si=$('#svcSearch'); if(si) si.value=''; renderCatalog();};
   // боковая навигация по категориям
   const cats=$('#svcCats');
   if(cats){
@@ -1020,13 +1042,18 @@ function renderGallery(){
   ];
   (DB.settings.galleryExtraUrls||[]).forEach(u=>items.push({src:u,w:1200,h:800,cap:'Из галереи студии'}));
   $('#galGrid').innerHTML=items.map((i,idx)=>'<figure class="gal" data-gi="'+idx+'" style="cursor:zoom-in"><img src="'+esc(i.src)+'" width="'+i.w+'" height="'+i.h+'" alt="'+esc(i.cap)+'" loading="lazy"><figcaption>'+esc(i.cap)+'</figcaption></figure>').join('');
-  $$('#galGrid [data-gi]').forEach(f=>f.onclick=()=>{
-    const it=items[Number(f.dataset.gi)]; if(!it) return;
+  const showGal=(idx)=>{
+    const n=items.length; if(!n) return; idx=((idx%n)+n)%n; const it=items[idx]; if(!it) return;
     if(movedSection) restoreMoved();
     $('#modalBox').classList.remove('wide');
-    $('#modalBox').innerHTML='<h2>'+esc(it.cap)+'</h2><p class="sub">Студия «Дух Красоты» · Пятилеток 17/2 · метро Большевиков</p><img src="'+esc(it.src)+'" alt="'+esc(it.cap)+'" style="border-radius:16px;width:100%;max-height:72vh;object-fit:contain;background:#0c241e">'+'<div class="btn-row"><span class="sp"></span><button class="btn ghost" id="galClose" style="color:var(--green2);border-color:#b7a77f">Закрыть</button></div>';
+    $('#modalBox').innerHTML='<h2>'+esc(it.cap)+'</h2><p class="sub">Студия «Дух Красоты» · Пятилеток 17/2 · метро Большевиков</p><img src="'+esc(it.src)+'" alt="'+esc(it.cap)+'" style="border-radius:16px;width:100%;max-height:64vh;object-fit:contain;background:#0c241e">'
+      +'<div class="galnav"><button class="btn ghost" id="galPrev" aria-label="Предыдущее фото" style="color:var(--green2);border-color:#b7a77f">←</button><span class="cnt">'+(idx+1)+' / '+n+'</span><button class="btn ghost" id="galNext" aria-label="Следующее фото" style="color:var(--green2);border-color:#b7a77f">→</button></div>'
+      +'<div class="btn-row"><span class="sp"></span><button class="btn ghost" id="galClose" style="color:var(--green2);border-color:#b7a77f">Закрыть</button></div>';
     openModal(); const gc=$('#galClose'); if(gc) gc.onclick=closeModal;
-  });
+    const gp=$('#galPrev'); if(gp) gp.onclick=()=>showGal(idx-1);
+    const gn=$('#galNext'); if(gn) gn.onclick=()=>showGal(idx+1);
+  };
+  $$('#galGrid [data-gi]').forEach(f=>f.onclick=()=>showGal(Number(f.dataset.gi)));
 }
 function renderNews(){
   const news=(DB.news||[]).filter(n=>n.active!==false);
@@ -1093,7 +1120,7 @@ function openBooking(prefill={}){
     serviceId:prefill.serviceId||'', masterId:'oksana',
     format:'studio', consultFirst:null, date:dateKey(new Date()), time:'',
     name:prefs.client.name||'', phone:prefs.client.phone||'', email:prefs.client.email||'', telegram:prefs.client.telegram||'',
-    comment:'', errors:'',
+    comment:'', consent:false, errors:'',
   };
   if(svc){ bk.consultFirst=svc.needsConsult?true:false; }
   renderBooking(); openModal();
@@ -1145,8 +1172,8 @@ function openModal(){
   document.body.classList.add('modal-open');
   const c=$('#modalClose'); if(c) c.focus({preventScroll:true});
 }
-function modalHead(title,sub){
-  return '<h2>'+esc(title)+'</h2>'+(sub?'<p class="sub">'+esc(sub)+'</p>':'')
+function modalHead(title,sub,showStep){
+  return '<h2>'+esc(title)+'</h2>'+(sub?'<p class="sub">'+esc(sub)+'</p>':'')+(showStep&&bk&&bk.step<5?'<div class="stepcount">Шаг '+bk.step+' из 4</div>':'')
     +'<div class="steps">'+(window.innerWidth<540?['Услуга','Дата','Контакты','Итого']:['Услуга','Дата и время','Контакты','Подтверждение']).map((t,i)=>{
       const n=i+1; const cls=n===bk.step?'on':(n<bk.step?'done':''); return '<span class="'+cls+'">'+n+'. '+t+'</span>';}).join('')+'</div>';
 }
@@ -1189,14 +1216,17 @@ function renderBooking(){
     const today=dateKey(new Date()); const maxD=dateKey(new Date(Date.now()+30*86400000));
     const slots=genSlots(bk.date,'oksana',bkDuration(),bk.editId);
     body='<div class="form-row"><div class="field"><label>Дата</label><input class="inp" id="bkDate" type="date" min="'+today+'" max="'+maxD+'" value="'+bk.date+'"></div>'
-      +'<div class="field"><label>Услуга</label><input class="inp" disabled value="'+esc(bkTitle())+'"></div></div>'
-      +'<p class="hint" style="color:#7a857c">Свободные часы Оксаны для «'+esc(bkTitle())+'» · '+bkDuration()+' мин. Занятые интервалы скрыты, а не помечены фиктивно.</p>'
+      +'<div class="field"><label>Услуга</label><input class="inp" disabled value="'+esc(bkTitle()+' · '+bkDuration()+' мин · '+(bk.consultFirst&&s&&s.needsConsult?'стоимость после консультации':priceLabel(s)))+'"></div></div>'
+      +'<p class="hint" style="color:#7a857c">Свободные часы Оксаны для «'+esc(bkTitle())+'» · '+bkDuration()+' мин. Свободных часов на эту дату: '+slots.length+'. Занятые интервалы скрыты, а не помечены фиктивно.</p>'
       +(slots.length?'<div class="slots">'+slots.map(t=>'<button class="slot'+(bk.time===t?' on':'')+'" data-slot="'+t+'">'+t+'</button>').join('')+'</div>':'<div class="warnbox">На эту дату свободного времени нет. Выберите другой день.</div>');
   } else if(bk.step===3){
-    body='<div class="form-row"><div class="field"><label>Ваше имя *</label><input class="inp" id="bkName" value="'+esc(bk.name)+'" placeholder="Как обращаться"></div>'
-      +'<div class="field"><label>Телефон *</label><input class="inp" id="bkPhone" inputmode="tel" value="'+esc(bk.phone)+'" placeholder="+7 ___ ___-__-__"></div></div>'
+    body=(s?'<div class="sumbox"><b>Ваша запись:</b> '+esc(bkTitle())+'<br>'+esc(fmtWhen(new Date(bk.date+'T'+bk.time+':00').toISOString()))+' · '+bkDuration()+' мин · '+esc(bk.consultFirst&&s.needsConsult?'стоимость после консультации':priceLabel(s))+'</div>':'')
+      +'<div class="form-row"><div class="field"><label>Ваше имя *</label><input class="inp" id="bkName" value="'+esc(bk.name)+'" placeholder="Как обращаться"><p class="fhint" id="bkNameHint"></p></div>'
+      +'<div class="field"><label>Телефон *</label><input class="inp" id="bkPhone" inputmode="tel" value="'+esc(bk.phone)+'" placeholder="+7 ___ ___-__-__"><p class="fhint" id="bkPhoneHint"></p></div></div>'
       +(s&&s.prep?'<div class="sumbox"><b>Подготовка:</b> '+esc(s.prep)+'</div>':'')
-      +'<div class="field"><label>Комментарий <span style="color:#7a857c;font-weight:400">(необязательно)</span></label><textarea class="inp" id="bkComment" placeholder="Пожелания, история окрашиваний, вопросы…">'+esc(bk.comment)+'</textarea></div>';
+      +'<div class="field"><label>Комментарий <span style="color:#7a857c;font-weight:400">(необязательно)</span></label><textarea class="inp" id="bkComment" placeholder="Пожелания, история окрашиваний, вопросы…">'+esc(bk.comment)+'</textarea></div>'
+      +'<label class="consent-row"><input type="checkbox" id="bkConsent"'+(bk.consent?' checked':'')+'><span>Соглашаюсь с обработкой персональных данных, чтобы студия могла подтвердить запись и связаться со мной.</span></label>'
+      +'<details class="pd-details"><summary>Что будет с моими данными?</summary><p>Имя и телефон нужны только для записи: они хранятся в системе студии и используются, чтобы подтвердить запись и напомнить о визите. Push-уведомления и Telegram подключаются только по отдельному разрешению на следующих шагах. Без согласия оформить онлайн-запись нельзя — можно позвонить студии.</p></details>';
   } else if(bk.step===4){
     body='<div class="sumbox"><b>'+esc(bkTitle())+'</b><br>'
       +'Запись к Оксане лично<br>Формат: '+esc(FORMAT_LABEL[bk.format]||bk.format)+'<br>'
@@ -1208,14 +1238,14 @@ function renderBooking(){
       +(bk.errors?'<div class="warnbox" style="margin-top:14px">'+esc(bk.errors)+'</div>':'');
   } else if(bk.step===5){
     body='<div class="okbox"><b>Заявка '+esc(bk.doneCode||'')+' принята.</b><br>Оксана получила её и подтвердит запись сообщением; перед визитом напомнит за 24 часа и за 2 часа — если вы разрешите push-уведомления.</div>'
-      +'<div class="sumbox">'+esc(bkTitle())+'<br>'+esc(fmtWhen(new Date(bk.date+'T'+bk.time+':00').toISOString()))+' · '+esc(FORMAT_LABEL[bk.format]||'')+'</div>'
+      +'<div class="sumbox">'+esc(bkTitle())+'<br>'+esc(fmtWhen(new Date(bk.date+'T'+bk.time+':00').toISOString()))+' · '+bkDuration()+' мин · '+esc(FORMAT_LABEL[bk.format]||'')+'<br>Стоимость: '+esc(bk.consultFirst&&s&&s.needsConsult?'уточняется после консультации':priceLabel(s))+'</div>'
       +(!prefs.pushSub?'<p class="hint" style="color:#7a857c;margin-bottom:10px">Включённые push-уведомления напомнят о записи. Разрешение спросим только сейчас, после успешной записи.</p>':'');
   }
   const back=bk.step>1&&bk.step<5?'<button class="btn ghost" id="bkBack" style="color:var(--green2);border-color:#b7a77f">Назад</button>':'';
   const next=bk.step<4?'<button class="btn" id="bkNext">Далее</button>'
     : bk.step===4?'<button class="btn" id="bkSubmit">Подтвердить запись</button>'
     : '<button class="btn" id="bkToCabin">Мои записи</button><button class="btn ghost" id="bkTg" style="color:var(--green2);border-color:#b7a77f">✈ Привязать Telegram</button>'+(!prefs.pushSub?'<button class="btn ghost" id="bkPush" style="color:var(--green2);border-color:#b7a77f">Включить push-напоминания</button>':'')+'<button class="btn ghost" id="bkDone" style="color:var(--green2);border-color:#b7a77f">Закрыть</button>';
-  box.innerHTML=modalHead(bk.step===5?'Заявка принята':bkTitle(), bk.step===5?'Готово — ваша запись сохранена.':'Студия «Дух Красоты» · Пятилеток 17/2 · метро Большевиков')
+  box.innerHTML=modalHead(bk.step===5?'Заявка принята':bkTitle(), bk.step===5?'Готово — ваша запись сохранена.':'Студия «Дух Красоты» · Пятилеток 17/2 · метро Большевиков', bk.step<5)
     +(bk.errors&&bk.step<4?'<div class="warnbox">'+esc(bk.errors)+'</div>':'')
     +body+'<div class="btn-row">'+back+'<span class="sp"></span>'+next+'</div>';
   syncModalChrome(); box.scrollTop=0; bindBooking();
@@ -1229,7 +1259,7 @@ function readBookingStep(){
   if(bk.step===2){ bk.date=$('#bkDate')?.value||bk.date; }
   if(bk.step===3){
     bk.name=$('#bkName')?.value.trim()||''; bk.phone=$('#bkPhone')?.value.trim()||'';
-    bk.comment=$('#bkComment')?.value||'';
+    bk.comment=$('#bkComment')?.value||''; bk.consent=!!$('#bkConsent')?.checked;
   }
 }
 function validateStep(){
@@ -1239,6 +1269,7 @@ function validateStep(){
   if(bk.step===3){
     if(bk.name.length<2){bk.errors='Укажите имя.';return false;}
     if(digits(bk.phone).length<10){bk.errors='Укажите телефон полностью, иначе мы не сможем подтвердить запись.';return false;}
+    if(!bk.consent){bk.errors='Подтвердите согласие на обработку персональных данных — без него мы не сможем записать вас.';return false;}
   }
   return true;
 }
@@ -1251,6 +1282,12 @@ function bindBooking(){
   if(bk.step===2){
     $('#bkDate').onchange=()=>{bk.date=$('#bkDate').value;bk.time='';renderBooking();};
     $$('#modalBox [data-slot]').forEach(b=>b.onclick=()=>{bk.time=b.dataset.slot;renderBooking();});
+  }
+  if(bk.step===3){
+    const updHints=()=>{ const nH=$('#bkNameHint'), pH=$('#bkPhoneHint');
+      if(nH){ const okN=$('#bkName').value.trim().length>=2; nH.textContent=okN?'':'Укажите имя — так Оксана сможет к вам обратиться.'; nH.className='fhint'+(okN?' ok':''); }
+      if(pH){ const okP=digits($('#bkPhone').value).length>=10; pH.textContent=okP?'Телефон полный — сможем подтвердить запись.':'Нужно 10 цифр телефона.'; pH.className='fhint'+(okP?' ok':''); } };
+    $('#bkName').addEventListener('input',updHints); $('#bkPhone').addEventListener('input',updHints); updHints();
   }
   const back=$('#bkBack'); if(back) back.onclick=()=>{readBookingStep();bk.step=Math.max(1,bk.step-1);bk.errors='';renderBooking();};
   const next=$('#bkNext'); if(next) next.onclick=()=>{if(!validateStep()){renderBooking();return;} bk.step++; if(bk.step===2){bk.time='';} renderBooking();};
@@ -1455,7 +1492,7 @@ function renderCabinet(){
   const mine=clientBookings();
   const upcoming=mine.filter(b=>!['done','cancelled','no_show'].includes(b.status)&&new Date(b.startsAt)>=new Date(new Date().toDateString()));
   const past=mine.filter(b=>['done','no_show'].includes(b.status)||new Date(b.startsAt)<new Date());
-  $('#myBookings').innerHTML=(upcoming.length?upcoming.map(b=>bookingCard(b,{actions:true})).join(''):'<div class="panel light">Предстоящих записей пока нет.<br><button class="btn small" style="margin-top:12px" data-book="">Записаться</button></div>')
+  $('#myBookings').innerHTML=(upcoming.length?upcoming.map(b=>bookingCard(b,{actions:true})).join(''):'<div class="panel light">Предстоящих записей пока нет. Выберите услугу и свободное время — запись появится здесь.<br><button class="btn small" style="margin-top:12px" data-book="">Записаться</button></div>')
     +(past.length?'<h3 style="font-size:20px;margin:22px 0 12px;color:var(--milk)">История</h3>'+past.map(b=>bookingCard(b)).join(''):'');
   $$('#myBookings [data-book]').forEach(b=>b.onclick=()=>openBooking({}));
   $$('#myBookings [data-cancel]').forEach(b=>b.onclick=()=>clientCancelBooking(b.dataset.cancel));
@@ -1495,7 +1532,7 @@ function renderReschedule(){
   const slots=genSlots(bk.date,b.masterId,b.durationMin,b.id);
   $('#modalBox').classList.remove('wide');
   $('#modalBox').innerHTML='<h2>Перенос записи</h2><p class="sub">'+esc(b.serviceTitle)+' · сейчас: '+esc(fmtWhen(b.startsAt))+'</p>'
-    +'<div class="field"><label>Новая дата</label><input class="inp" id="rsDate" type="date" min="'+dateKey(new Date())+'" value="'+bk.date+'"></div>'
+    +'<p class="hint" style="color:#7a857c">Свободных часов на эту дату: '+slots.length+'.</p><div class="field"><label>Новая дата</label><input class="inp" id="rsDate" type="date" min="'+dateKey(new Date())+'" value="'+bk.date+'"></div>'
     +(slots.length?'<div class="slots">'+slots.map(t=>'<button class="slot'+(bk.time===t?' on':'')+'" data-rslot="'+t+'">'+t+'</button>').join('')+'</div>':'<div class="warnbox">Свободных слотов на эту дату нет.</div>')
     +'<div class="btn-row"><button class="btn ghost" id="rsCancel" style="color:var(--green2);border-color:#b7a77f">Назад</button><span class="sp"></span><button class="btn" id="rsGo" '+(bk.time?'':'disabled')+'>Перенести</button></div>';
   openModal();
@@ -1538,6 +1575,15 @@ function renderAdmin(){
     const today=bookings.filter(b=>dateKey(new Date(b.startsAt))===todayStr&&b.status!=='cancelled');
     const fresh=bookings.filter(b=>b.status==='new');
     const errs=(DB.pushLog||[]).filter(l=>['failed','invalid'].includes(l.status)).length;
+    const checks=[
+      [serverMode,'Сервер базы подключён','В демо-режиме данные хранятся только в этом браузере — для работы студии нужен серверный деплой.'],
+      [!!(DB.settings&&DB.settings.vapidPublicKey),'Push-ключи настроены (VAPID)','Без ключей напоминания не отправляются. Задаются в разделе «Push и журнал».'],
+      [!!(DB.settings&&DB.settings.phone&&String(DB.settings.phone).trim()),'Указан телефон студии','Заполняется в «Настройки» — нужен, чтобы подтверждать записи.'],
+      [!!(DB.settings&&DB.settings.hours&&DB.settings.hours.start!==undefined),'Часы работы заданы','От них строятся свободные слоты записи.'],
+      [DB.services.filter(x=>x.active!==false).length>0,'Есть активные услуги в каталоге','Без услуг онлайн-запись недоступна.'],
+    ];
+    const checkRows=checks.map(c=>'<div class="checkrow"><span class="dot'+(c[0]?' ok':'')+'"></span><div><b>'+esc(c[1])+'</b><small>'+esc(c[2])+'</small></div></div>').join('')
+      +'<div class="checkrow"><span class="dot ok"></span><div><b>Резервная копия базы</b><small>Скачайте JSON сейчас и храните в облаке студии. Делайте это перед обновлениями сайта и хотя бы раз в неделю.</small><div style="margin-top:8px"><button class="btn small ghost" id="admBackup" style="color:var(--green2);border-color:#b7a77f">Скачать резервную копию</button></div></div></div>';
     host.innerHTML='<div class="kpi-grid">'
       +'<div class="kpi"><b>'+today.length+'</b><span>записей сегодня</span></div>'
       +'<div class="kpi"><b>'+fresh.length+'</b><span>новых заявок без подтверждения</span></div>'
@@ -1545,7 +1591,8 @@ function renderAdmin(){
       +'<div class="kpi"><b>'+(DB.pushSubs||[]).filter(s=>s.active!==false).length+'</b><span>активных push-подписок</span></div>'
       +'<div class="kpi"><b>'+errs+'</b><span>ошибок отправки в журнале</span></div></div>'
       +'<div class="panel light" style="margin-top:18px"><b style="font-family:var(--serif);font-size:20px;color:var(--green2)">Ближайшие записи</b><div style="margin-top:14px">'
-      +(bookings.filter(b=>!['done','cancelled','no_show'].includes(b.status)).slice(0,6).map(b=>bookingCard(b,{actions:true})).join('')||'<p class="hint">Записей пока нет.</p>')+'</div></div>';
+      +(bookings.filter(b=>!['done','cancelled','no_show'].includes(b.status)).slice(0,6).map(b=>bookingCard(b,{actions:true})).join('')||'<p class="hint">Записей пока нет.</p>')+'</div></div>'
+      +'<div class="panel light" style="margin-top:18px"><b style="font-family:var(--serif);font-size:20px;color:var(--green2)">Проверки перед запуском</b><div style="margin-top:6px">'+checkRows+'</div></div>';
   }
   else if(adminTab==='bookings'){
     host.innerHTML='<div class="panel light"><b style="font-family:var(--serif);font-size:20px;color:var(--green2)">Все записи</b><p class="hint" style="margin:6px 0 14px">Статус меняется сразу и сохраняется. Клиент получит уведомление, если включён push и настроен сервер.</p>'
@@ -1755,6 +1802,7 @@ async function bindAdmin(host){
   });
   $$('#adminBody [data-ndel]').forEach(b=>b.onclick=async()=>{DB.news=DB.news.filter(x=>x.id!==b.dataset.ndel); await saveDB('news-del'); renderNews(); renderAdmin();});
   // push
+  const bkBtn=$('#admBackup'); if(bkBtn) bkBtn.onclick=()=>{ const blob=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='duh-krasoty-backup-'+dateKey(new Date())+'.json'; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),500); toast('Резервная копия скачана. Храните файл в облаке студии.'); };
   const pOn=$('#pushAdminOn'); if(pOn) pOn.onclick=async()=>{await subscribePush('admin'); renderAdmin();};
   const pTest=$('#pushTest'); if(pTest) pTest.onclick=async()=>{
     if(serverMode&&adminAuthed){
