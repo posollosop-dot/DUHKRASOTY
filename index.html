@@ -543,6 +543,57 @@ footer b{font-family:var(--sans);color:var(--milk);font-size:15px}
 @media(prefers-reduced-motion:reduce){.modal-close{transition:none}.modal-close:hover{transform:none}}
 /* R13.3: модалка записи по высоте контента (не во весь экран) */
 .modal-shell.fixh{height:auto;max-height:min(calc(100dvh - 92px),860px)}
+/* R13.4: читаемость согласий на светлой модалке + документы + cookie-плашка */
+.consent-row{color:#20261F}
+.consent-row a{color:var(--burgundy);text-decoration:underline;text-underline-offset:2px}
+.consent-row input{width:20px;height:20px;accent-color:var(--burgundy)}
+.pd-details{color:#6E7A70}
+.pd-details summary{color:#20261F;font-weight:600}
+.doc-body{color:#2c3833;font-size:14.5px;line-height:1.6}
+.doc-body h3{font-size:16px;margin:18px 0 6px;color:var(--ink)}
+.doc-body p{margin:0 0 10px}
+.doc-body ul{margin:0 0 10px 18px}
+.cookie-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:90;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;background:#fffdf7;color:#20261F;border:1px solid #d9cdb2;border-radius:16px;box-shadow:0 18px 40px rgba(10,25,18,.35);padding:14px 18px;font-size:14px;line-height:1.5;max-width:760px;margin:0 auto}
+.cookie-bar[hidden]{display:none}
+.cookie-bar a{color:var(--burgundy);text-decoration:underline}
+.cookie-txt{flex:1 1 320px}
+/* R14: редизайн админ-панели */
+.modal-shell.wide{height:auto;max-height:min(100%,940px)}
+.admin-sub{color:#6E7A70;font-size:14.5px;margin-top:8px;max-width:640px}
+.admin-top{display:flex;gap:14px;align-items:center;flex-wrap:nowrap;margin:20px 0 4px}
+#view-admin .admin-tabs{flex:1 1 auto;min-width:0;margin:0;display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+#view-admin .admin-tabs button{flex:none;white-space:nowrap;background:#fffdf7;border:1px solid #d9cdb2;color:#3d4a43;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:600;transition:background .15s,color .15s,border-color .15s}
+#view-admin .admin-tabs button:hover{border-color:#b7a77f}
+#view-admin .admin-tabs button.on{background:var(--green2);border-color:var(--green2);color:#fff}
+.admin-actions-top{display:flex;gap:8px;flex:none}
+.adm-util{background:transparent;border:1px solid #cfc09c;color:#3d4a43;border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s}
+.adm-util:hover{background:#fffdf7;border-color:#b7a77f}
+.adm-util.danger{color:var(--burgundy);border-color:#d8a7ad}
+.adm-util.danger:hover{background:#f9ecec}
+#adminBody{margin-top:14px}
+#adminBody .panel.light{background:#fffdf9;border:1px solid #e0d3b4;border-radius:18px;padding:24px;box-shadow:0 14px 36px rgba(25,40,32,.10);margin-bottom:18px}
+#adminBody .kpi-grid{margin:0 0 18px}
+#adminBody .kpi{background:#fffdf9;border:1px solid #e0d3b4;border-radius:16px;padding:18px 20px;box-shadow:0 8px 22px rgba(25,40,32,.07)}
+#adminBody .kpi b{font-size:34px}
+#adminBody .kpi span{font-size:13px}
+#adminBody .admin-card{background:#fff;border:1px solid #e6dcc4;border-radius:16px;padding:18px;box-shadow:0 8px 22px rgba(25,40,32,.06)}
+#adminBody .admin-card-top h4{font-size:16.5px;color:var(--ink)}
+#adminBody .admin-client{margin-top:10px;line-height:1.55;color:#33413a}
+#adminBody .admin-actions{margin-top:14px;align-items:center}
+#adminBody .admin-actions .dd{flex:0 1 280px;min-width:200px}
+#adminBody .booking-item{background:#fff;border:1px solid #e6dcc4;border-radius:14px;padding:15px 17px;box-shadow:0 6px 18px rgba(25,40,32,.05)}
+#adminBody .log-row{background:#fffdf9;border:1px solid #e6dcc4;border-radius:13px;padding:12px 15px;margin-bottom:9px}
+#adminBody .log-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}
+#adminBody .log-when{font-size:12.5px;color:#7a857c}
+#adminBody .toggle{background:#fff;border-color:#e0d3b4;border-radius:14px;padding:13px 16px;align-items:center}
+#adminBody input[type="checkbox"]{accent-color:var(--burgundy)}
+#adminBody .toggle input{width:20px;height:20px;flex:none;accent-color:#17614a}
+#adminBody .field label{font-weight:600;color:#33413a;font-size:13.5px}
+#adminBody .inp:focus{border-color:#b7a77f;box-shadow:0 0 0 3px rgba(176,137,104,.16);outline:none}
+#adminBody .status{font-size:12px;padding:5px 12px}
+#adminBody .st-cancelled{color:#9b2c1c}
+#adminLoginBox{max-width:440px!important;padding:26px;border-radius:18px;box-shadow:0 14px 36px rgba(25,40,32,.12)}
+@media(max-width:760px){#adminBody .panel.light{padding:18px}.admin-top{flex-wrap:wrap}.admin-actions-top{width:100%}}
 </style>
 </head>
 <body>
@@ -759,6 +810,7 @@ footer b{font-family:var(--sans);color:var(--milk);font-size:15px}
     <div class="wrap">
       <div class="kicker">Административная панель</div>
       <h2 class="sec">Управление студией</h2>
+      <p class="admin-sub">Записи клиентов, расписание Оксаны, каталог услуг, контент сайта и настройки уведомлений.</p>
       <div id="adminLoginBox" class="panel light" style="max-width:560px;margin-top:24px">
         <b style="font-family:var(--serif);font-size:21px;color:var(--green2)">Вход для администратора</b>
         <p class="hint" style="margin:8px 0 14px" id="adminLoginHint">Введите токен администратора (переменная ADMIN_TOKEN на сервере). В демо-режиме браузера используйте PIN студии.</p>
@@ -766,7 +818,10 @@ footer b{font-family:var(--sans);color:var(--milk);font-size:15px}
         <button class="btn" id="adminLoginBtn">Войти</button>
       </div>
       <div id="adminApp" style="display:none">
-        <div class="tabs" id="adminTabs"></div>
+        <div class="admin-top">
+          <div class="tabs admin-tabs" id="adminTabs"></div>
+          <div class="admin-actions-top" id="adminActions"></div>
+        </div>
         <div id="adminBody"></div>
       </div>
     </div>
@@ -778,12 +833,13 @@ footer b{font-family:var(--sans);color:var(--milk);font-size:15px}
     <b>Дух Красоты</b>
     <div style="margin-top:6px">Санкт-Петербург, Пятилеток 17/2 · метро Большевиков · <span data-set="hoursLine">Ежедневно 10:00–20:00</span></div>
     <nav style="margin-top:16px;display:flex;gap:20px;flex-wrap:wrap;align-items:center" aria-label="Разделы сайта">
-      <button class="flink" data-nav="directions">Направления</button><button class="flink" data-nav="services">Услуги</button><button class="flink" data-nav="about">Обо мне</button><button class="flink" data-nav="gallery">Работы</button><button class="flink" data-nav="contacts">Контакты</button>
+      <button class="flink" data-nav="directions">Направления</button><button class="flink" data-nav="services">Услуги</button><button class="flink" data-nav="about">Обо мне</button><button class="flink" data-nav="gallery">Работы</button><button class="flink" data-nav="contacts">Контакты</button><button class="flink" data-doc="privacy">Политика конфиденциальности</button><button class="flink" data-doc="offer">Публичная оферта</button>
     </nav>
     <div style="margin-top:18px"><button class="btn small ghost" data-open-admin>Вход для студии</button></div>
   </div>
 </footer>
 
+<div id="cookieBar" class="cookie-bar" hidden><span class="cookie-txt">Сайт использует cookies и локальное хранилище браузера, чтобы работали запись, кабинет и избранное. Подробнее — в <a href="#" data-doc="privacy">политике конфиденциальности</a>.</span><button type="button" class="btn small" id="cookieOk">Понятно</button></div>
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Окно"><div class="modal-shell" id="modalShell"><div class="modal-topbar"><button type="button" class="modal-close" id="modalClose" aria-label="Закрыть окно"><span class="x" aria-hidden="true">✕</span></button></div><div class="modal" id="modalBox"></div></div></div>
 <div id="toasts"></div>
 
@@ -1190,6 +1246,23 @@ function restoreMoved(){
   movedSection=null; movedPlaceholder=null;
   const b=$('#modalBox'); if(b) b.classList.remove('wide');
 }
+let docReturn=null;
+const DOCS={
+  privacy:{title:'Политика конфиденциальности',sub:'Как студия обращается с вашими персональными данными',html:`<h3>1. Кто обрабатывает данные</h3><p>Оператор персональных данных — студия «Дух Красоты» (г. Санкт-Петербург, ул. Пятилеток, 17/2, метро «Проспект Большевиков»). Политика действует на сайте студии при онлайн-записи и использовании личного кабинета.</p><h3>2. Какие данные мы собираем</h3><ul><li>имя и телефон — для подтверждения записи;</li><li>email и Telegram-имя — только если вы указали их сами;</li><li>комментарий к записи, который вы написали;</li><li>сведения о записях: услуга, дата и время, статус;</li><li>технические данные браузера: выбранные услуги в «Избранном», настройки уведомлений и push-подписка — только если вы включили уведомления.</li></ul><h3>3. Зачем это нужно</h3><p>Чтобы принять и подтвердить запись, напомнить о визите за 24 часа и за 2 часа, связаться с вами по записи. Рекламные сообщения отправляются только при отдельном согласии (галочка «Новости и специальные предложения»).</p><h3>4. Правовое основание</h3><p>Ваше согласие при оформлении записи и исполнение договора оказания услуг.</p><h3>5. Кому данные могут передаваться</h3><p>Мы не продаём персональные данные. Доступ к ним есть только у администратора студии. Данные технически хранятся у хостинг-провайдера сайта и базы данных студии. Если вы привязали Telegram или включили push, уведомления о вашей записи доставляются через эти сервисы.</p><h3>6. Cookies и локальное хранилище</h3><p>Сайт хранит в вашем браузере небольшие служебные записи: данные для личного кабинета, избранное и отметку о том, что вы увидели уведомление о cookies. Рекламных cookies и сторонних аналитических систем на сайте нет. Шрифты сайта загружаются с серверов Google Fonts, при загрузке ваш браузер передаёт им IP-адрес. Вы можете очистить хранилище браузера в его настройках — тогда кабинет придётся заполнить заново.</p><h3>7. Сколько хранятся данные</h3><p>Сведения о записях хранятся в журнале студии, пока это нужно для учёта визитов. Вы можете попросить исправить или удалить свои данные.</p><h3>8. Ваши права</h3><p>Вы вправе запросить доступ к своим данным, их исправление или удаление, а также отозвать согласие. Для этого обратитесь в студию — контакты указаны на странице «Контакты» этого сайта.</p><h3>9. Защита данных</h3><p>Доступ к панели студии защищён токеном администратора, соединения с сайтом идут по HTTPS.</p><h3>10. Изменения политики</h3><p>Новая редакция политики публикуется на этой странице и действует с момента публикации.</p>`},
+  offer:{title:'Публичная оферта',sub:'Условия записи и оказания услуг',html:`<h3>1. Общие положения</h3><p>Этот документ — публичная оферта студии «Дух Красоты» (г. Санкт-Петербург, ул. Пятилеток, 17/2, метро «Проспект Большевиков») на оказание услуг, запись на которые оформляется на сайте. Оформляя запись на сайте, вы принимаете условия оферты.</p><h3>2. Запись на услугу</h3><p>Онлайн-запись — это заявка. Свободные часы, которые показывает сайт, соответствуют реальному расписанию мастера Оксаны на данный момент. Запись считается принятой после подтверждения студией сообщением или звонком. Мастер один — Оксана, выбирать специалиста не нужно.</p><h3>3. Цены</h3><p>Цены на сайте актуальны на момент записи. Услуги с пометкой «от» зависят от объёма и длины волос, услуги с пометкой «после консультации» оцениваются после осмотра: финальную стоимость мастер называет до начала работы. Порядок и способы оплаты уточняются при подтверждении записи.</p><h3>4. Подготовка к визиту</h3><p>Рекомендации по подготовке к конкретной услуге указаны в её карточке и в сводке записи. Для сложных окрашиваний сначала проводится консультация и оценка состояния волос.</p><h3>5. Перенос и отмена</h3><p>Перенос и отмена — не позже чем за 3 часа до визита. Сложное окрашивание начинается с консультации и оценки состояния волос.</p><h3>6. Опоздание</h3><p>Если вы опаздываете, предупредите студию. При значительном опоздании мастер может предложить сокращённую услугу или перенести запись на другое время.</p><h3>7. Изменения оферты</h3><p>Студия может опубликовать новую редакцию оферты на этой странице. Записи, оформленные до изменения, обслуживаются на прежних условиях.</p>`}
+};
+function openDoc(kind){
+  const d=DOCS[kind]; if(!d) return;
+  const box=$('#modalBox'); if(!box) return;
+  const inBooking=!!(bk&&box.querySelector('.steps'));
+  if(inBooking) readBookingStep();
+  docReturn=inBooking?()=>renderBooking():null;
+  if(movedSection) restoreMoved();
+  box.classList.add('wide');
+  box.innerHTML='<h2>'+d.title+'</h2><p class="sub">'+esc(d.sub)+'</p><div class="doc-body">'+d.html+'</div><div class="btn-row"><span class="sp"></span><button class="btn" id="docBack">Понятно</button></div>';
+  syncModalChrome(); box.scrollTop=0; openModal();
+  const bb=$('#docBack'); if(bb) bb.onclick=()=>{ const r=docReturn; docReturn=null; closeModal(); if(r){ r(); openModal(); } };
+}
 function syncModalChrome(){
   const box=$('#modalBox'), shell=$('#modalShell'); if(!box||!shell) return;
   const wide=box.classList.contains('wide');
@@ -1355,7 +1428,7 @@ function renderBooking(){
       +'<div class="field"><label>Телефон *</label><input class="inp" id="bkPhone" inputmode="tel" value="'+esc(bk.phone)+'" placeholder="+7 ___ ___-__-__"><p class="fhint" id="bkPhoneHint"></p></div></div>'
       +(s&&s.prep?'<div class="sumbox"><b>Подготовка:</b> '+esc(s.prep)+'</div>':'')
       +'<div class="field"><label>Комментарий <span style="color:#7a857c;font-weight:400">(необязательно)</span></label><textarea class="inp" id="bkComment" placeholder="Пожелания, история окрашиваний, вопросы…">'+esc(bk.comment)+'</textarea></div>'
-      +'<label class="consent-row"><input type="checkbox" id="bkConsent"'+(bk.consent?' checked':'')+'><span>Соглашаюсь с обработкой персональных данных, чтобы студия могла подтвердить запись и связаться со мной.</span></label>'
+      +'<label class="consent-row"><input type="checkbox" id="bkConsent"'+(bk.consent?' checked':'')+'><span>Соглашаюсь с <a href="#" data-doc="privacy">политикой конфиденциальности</a> и обработкой персональных данных, чтобы студия могла подтвердить запись и связаться со мной. Условия записи — в <a href="#" data-doc="offer">публичной оферте</a>.</span></label>'
       +'<details class="pd-details"><summary>Что будет с моими данными?</summary><p>Имя и телефон нужны только для записи: они хранятся в системе студии и используются, чтобы подтвердить запись и напомнить о визите. Push-уведомления и Telegram подключаются только по отдельному разрешению на следующих шагах. Без согласия оформить онлайн-запись нельзя — можно позвонить студии.</p></details>';
   } else if(bk.step===4){
     body='<div class="sumbox"><b>'+esc(bkTitle())+'</b><br>'
@@ -1365,6 +1438,7 @@ function renderBooking(){
       +'Гость: '+esc(bk.name)+' · '+esc(bk.phone)+(bk.email?' · '+esc(bk.email):'')+'<br>'
       +'Адрес студии: '+(DB.settings.city?esc(DB.settings.city)+', ':'')+esc(DB.settings.address||'')+', метро '+esc(DB.settings.metro||'')+'</div>'
       +'<p class="hint" style="color:#7a857c">'+esc(DB.settings.bookingRules||'')+'</p>'
+      +'<p class="hint" style="color:#7a857c">Оформляя запись, вы принимаете <a href="#" data-doc="offer">публичную оферту</a> и <a href="#" data-doc="privacy">политику конфиденциальности</a>.</p>'
       +(bk.errors?'<div class="warnbox" style="margin-top:14px">'+esc(bk.errors)+'</div>':'');
   } else if(bk.step===5){
     body='<div class="okbox"><b>Заявка '+esc(bk.doneCode||'')+' принята.</b><br>Оксана получила её и подтвердит запись сообщением; перед визитом напомнит за 24 часа и за 2 часа — если вы разрешите push-уведомления.</div>'
@@ -1686,11 +1760,11 @@ function renderReschedule(){
 /* ---------- админка ---------- */
 const ADMIN_TABS=[['overview','Обзор'],['bookings','Записи'],['clients','Клиенты'],['schedule','Расписание'],['services','Услуги и каталог'],['content','Контент и галерея'],['push','Push и журнал'],['settings','Настройки']];
 function renderAdminTabs(){
-  $('#adminTabs').innerHTML=ADMIN_TABS.map(([id,t])=>'<button data-atab="'+id+'" class="'+(adminTab===id?'on':'')+'">'+t+'</button>').join('')
-    +'<button id="adminRefresh" style="margin-left:auto">⟳ Обновить</button><button id="adminCloseWindow">Закрыть окно</button><button id="adminLogout">Выйти</button>';
+  $('#adminTabs').innerHTML=ADMIN_TABS.map(([id,t])=>'<button data-atab="'+id+'" class="'+(adminTab===id?'on':'')+'">'+t+'</button>').join('');
+  const act=$('#adminActions');
+  if(act) act.innerHTML='<button id="adminRefresh" class="adm-util" title="Перечитать данные">⟳ Обновить</button><button id="adminLogout" class="adm-util danger">Выйти</button>';
   $$('#adminTabs [data-atab]').forEach(b=>b.onclick=()=>{adminTab=b.dataset.atab;renderAdmin(); const mb=$('#modalBox'); if(mb) mb.scrollTop=0;});
   const rf=$('#adminRefresh'); if(rf) rf.onclick=async()=>{ if(serverMode&&adminAuthed) await loadAdminState(); renderAdmin(); toast('Данные обновлены.'); };
-  const cw=$('#adminCloseWindow'); if(cw) cw.onclick=closeModal;
   const lo=$('#adminLogout'); if(lo) lo.onclick=()=>{adminAuthed=false;sessionStorage.removeItem('dk_admin_token');$('#adminApp').style.display='none';$('#adminLoginBox').style.display='block';toast('Вы вышли из админки.');};
 }
 async function loadAdminState(){
@@ -1739,7 +1813,7 @@ function renderAdmin(){
         +'<div class="admin-client"><b>'+esc(b.clientName)+'</b><br>'+esc(b.phone)+(b.email?'<br>'+esc(b.email):'')+(b.telegram?'<br>'+esc(b.telegram):'')
         +'</div>'
         +(b.comment?'<p class="hint" style="margin-top:8px">Комментарий: '+esc(b.comment)+'</p>':'')
-        +'<div class="admin-actions"><select class="inp" data-bstatus="'+b.id+'" aria-label="Статус записи">'+['new','confirmed','arrived','in_progress','done','cancelled','no_show'].map(s2=>'<option value="'+s2+'"'+(b.status===s2?' selected':'')+'>'+statusLabel(s2)+'</option>').join('')+'</select><button class="btn small ghost" data-bresched="'+b.id+'" style="color:var(--green2);border-color:#b7a77f">Перенести</button></div>'
+        +'<div class="admin-actions"><select class="inp" id="bs-'+b.id+'" data-bstatus="'+b.id+'" aria-label="Статус записи">'+['new','confirmed','arrived','in_progress','done','cancelled','no_show'].map(s2=>'<option value="'+s2+'"'+(b.status===s2?' selected':'')+'>'+statusLabel(s2)+'</option>').join('')+'</select><button class="btn small ghost" data-bresched="'+b.id+'" style="color:var(--green2);border-color:#b7a77f">Перенести</button></div>'
         +'</article>').join('')
       +(bookings.length?'':'<p class="hint">Записей пока нет.</p>')
       +'</div></div>';
@@ -1794,7 +1868,7 @@ function renderAdmin(){
       +'<div class="form-row"><div class="field"><input class="inp" id="galUrl" placeholder="https://…/photo.jpg"></div><button class="btn" id="galAdd">Добавить</button></div>'
       +'<div id="galList" class="hint">'+((s.galleryExtraUrls||[]).map((u,i)=>esc(u)+' <button class="btn small ghost" style="color:var(--burgundy);border-color:#d8a7ad" data-galdel="'+i+'">удалить</button>').join('<br>')||'Дополнительных фото пока нет.')+'</div>'
       +'<hr style="border:0;border-top:1px solid #e7dcc2;margin:22px 0"><b style="font-family:var(--serif);font-size:19px;color:var(--green2)">Новости на сайте</b><div id="newsAdmin" style="margin-top:12px">'
-      +(DB.news||[]).map(n=>'<div class="booking-item"><div class="form-row"><div class="field"><label>Заголовок</label><input class="inp" data-nf="title" data-nid="'+n.id+'" value="'+esc(n.title)+'"></div><div class="field"><label>Показывать</label><select class="inp" data-nf="active" data-nid="'+n.id+'"><option value="1"'+(n.active!==false?' selected':'')+'>Да</option><option value="0"'+(n.active===false?' selected':'')+'>Нет</option></select></div></div><div class="field"><label>Текст</label><textarea class="inp" data-nf="text" data-nid="'+n.id+'">'+esc(n.text)+'</textarea></div><div class="btn-row"><button class="btn small" data-nsave="'+n.id+'">Сохранить новость</button><button class="btn small ghost" style="color:var(--burgundy);border-color:#d8a7ad" data-ndel="'+n.id+'">Удалить</button></div></div>').join('')
+      +(DB.news||[]).map(n=>'<div class="booking-item"><div class="form-row"><div class="field"><label>Заголовок</label><input class="inp" data-nf="title" data-nid="'+n.id+'" value="'+esc(n.title)+'"></div><div class="field"><label>Показывать</label><select class="inp" id="nfact-'+n.id+'" data-nf="active" data-nid="'+n.id+'"><option value="1"'+(n.active!==false?' selected':'')+'>Да</option><option value="0"'+(n.active===false?' selected':'')+'>Нет</option></select></div></div><div class="field"><label>Текст</label><textarea class="inp" data-nf="text" data-nid="'+n.id+'">'+esc(n.text)+'</textarea></div><div class="btn-row"><button class="btn small" data-nsave="'+n.id+'">Сохранить новость</button><button class="btn small ghost" style="color:var(--burgundy);border-color:#d8a7ad" data-ndel="'+n.id+'">Удалить</button></div></div>').join('')
       +'</div><button class="btn ghost" style="color:var(--green2);border-color:#b7a77f" id="newsAdd">+ Новость</button></div>';
   }
   else if(adminTab==='push'){
@@ -1819,7 +1893,7 @@ function renderAdmin(){
   else if(adminTab==='settings'){
     const s=DB.settings; const h=s.hours||{start:10,end:20,step:30,buffer:15};
     host.innerHTML='<div class="panel light"><b style="font-family:var(--serif);font-size:20px;color:var(--green2)">Настройки студии</b>'
-      +'<div class="form-row"><div class="field"><label>Напоминание 1, часов</label><input class="inp" id="setR24" type="number" min="1" max="72" value="'+(s.remindHours24||24)+'"></div><div class="field"><label>Напоминание 2, часов</label><input class="inp" id="setR2" type="number" min="1" max="12" value="'+(s.remindHours2||2)+'"></div></div>'
+      +'<div class="form-row"><div class="field"><label>Первое напоминание за, часов</label><input class="inp" id="setR24" type="number" min="1" max="72" value="'+(s.remindHours24||24)+'"></div><div class="field"><label>Второе напоминание за, часов</label><input class="inp" id="setR2" type="number" min="1" max="12" value="'+(s.remindHours2||2)+'"></div></div>'
       +'<label class="toggle"><input type="checkbox" id="setRemind24" '+(s.remind24h!==false?'checked':'')+'><span>Первое напоминание включено</span></label>'
       +'<label class="toggle"><input type="checkbox" id="setRemind2" '+(s.remind2h!==false?'checked':'')+'><span>Второе напоминание включено</span></label>'
       +'<div class="field"><label>Публичный VAPID-ключ (для подписки браузера)</label><input class="inp" id="setVapid" value="'+esc(s.vapidPublicKey||'')+'" placeholder="BA…"><p class="hint">Приватный ключ хранится только на сервере в VAPID_PRIVATE_KEY и никогда не вводится в браузере.</p></div>'
@@ -1844,6 +1918,7 @@ function renderServiceEditor(){
     +'<label class="toggle"><input type="checkbox" id="seActive" '+(s.active!==false?'checked':'')+'><span>Услуга активна и видна клиентам</span></label>'
     +'<label class="toggle"><input type="checkbox" id="seConsult" '+(s.needsConsult?'checked':'')+'><span>Нужна предварительная консультация</span></label>'
     +'<div class="btn-row"><button class="btn" id="seSave">Сохранить услугу</button><button class="btn ghost" style="color:var(--burgundy);border-color:#d8a7ad" id="seDel">Удалить услугу</button></div>';
+  enhanceSelect($('#seDir'),{}); enhanceSelect($('#sePtype'),{});
   $('#seSave').onclick=async()=>{
     s.title=$('#seTitle').value.trim()||s.title; s.subcategory=$('#seSub').value.trim()||s.subcategory;
     s.direction=$('#seDir').value; s.description=$('#seDesc').value; s.priceFrom=Number($('#sePrice').value||0);
@@ -1859,6 +1934,7 @@ function renderServiceEditor(){
   };
 }
 async function bindAdmin(host){
+  $$('#adminBody select.inp').forEach(s=>enhanceSelect(s,{}));
   const bkSearch=$('#admBkSearch'); if(bkSearch) bkSearch.oninput=()=>{ const q=bkSearch.value.trim().toLowerCase(); const qd=q.replace(/\D/g,''); $$('#adminBody [data-search]').forEach(r=>{ const ds=r.dataset.search||''; const ok=!q||ds.includes(q)||(qd&&ds.replace(/\D/g,'').includes(qd)); r.style.display=ok?'':'none'; }); };
   // статусы записей
   $$('#adminBody [data-bstatus]').forEach(sel=>sel.onchange=async()=>{
@@ -2021,6 +2097,10 @@ function bindStatic(){
     }
     toast('Настройки уведомлений сохранены. Рекламные push включены только если стоит отдельная галочка.');
   };
+  document.addEventListener('click',e=>{ const a=e.target.closest?e.target.closest('[data-doc]'):null; if(a){ e.preventDefault(); openDoc(a.dataset.doc); } });
+  const cbar=$('#cookieBar');
+  if(cbar&&!localStorage.getItem('dk_cookie_ok')) cbar.hidden=false;
+  const cok=$('#cookieOk'); if(cok) cok.onclick=()=>{ localStorage.setItem('dk_cookie_ok','1'); if(cbar) cbar.hidden=true; };
   $('#adminLoginBtn').onclick=async()=>{
     const val=$('#adminTokenInp').value.trim();
     if(serverMode){
