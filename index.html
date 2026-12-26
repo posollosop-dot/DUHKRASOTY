@@ -22,7 +22,7 @@
 <meta name="twitter:title" content="Дух Красоты — студия у метро Большевиков">
 <meta name="twitter:description" content="Стрижки, окрашивания, укладки, уход за волосами. Пятилеток 17/2. Онлайн-запись.">
 <meta name="twitter:image" content="https://duh-krasoty.vercel.app/assets/og-image.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HealthAndBeautyBusiness","name":"Дух Красоты","description":"Персональная студия у метро Большевиков: стрижки, окрашивания, биозавивка, укладки и уход за волосами. Запись — сразу к Оксане.","url":"https://duh-krasoty.vercel.app/","address":{"@type":"PostalAddress","addressLocality":"Санкт-Петербург","streetAddress":"Пятилеток, 17/2","addressCountry":"RU"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"10:00","closes":"20:00"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HealthAndBeautyBusiness","name":"Дух Красоты","description":"Персональная студия у метро Большевиков: стрижки, окрашивания, биозавивка, укладки и уход за волосами. Запись — сразу к Оксане.","url":"https://duh-krasoty.vercel.app/","image":"https://duh-krasoty.vercel.app/assets/og-image.jpg","address":{"@type":"PostalAddress","addressLocality":"Санкт-Петербург","streetAddress":"Пятилеток, 17/2","addressCountry":"RU"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"10:00","closes":"20:00"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -530,7 +530,17 @@ footer b{font-family:var(--sans);color:var(--milk);font-size:15px}
 .svc-main .dd.open .dd-btn{box-shadow:0 0 0 3px rgba(236,233,225,.12)}
 @media(max-width:900px){.dd-wrap-svcSub{display:none}}
 @media(prefers-reduced-motion:reduce){.dd-panel{animation:none}.dd-chev{transition:none}}
-
+/* R13.2: крестик в углу модалки + ссылка «в каталог» в preselected-записи */
+.modal-shell{position:relative}
+.modal-topbar{position:absolute;top:-10px;right:-10px;z-index:6}
+.modal-close{width:40px;height:40px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fffdf7;border:1px solid #d9cdb2;color:var(--ink);font-size:17px;line-height:1;box-shadow:0 8px 22px rgba(20,35,28,.28);transition:transform .25s ease,background .18s ease,color .18s ease,border-color .18s ease}
+.modal-close:hover{background:var(--burgundy);color:#fff;border-color:var(--burgundy);transform:rotate(90deg)}
+.modal-close .x{font-size:17px}
+.modal h2{padding-right:46px}
+.bk-change-link{background:none;border:0;color:#8a938a;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:2px 0;font-family:inherit}
+.bk-change-link:hover{color:var(--burgundy)}
+@media(max-width:640px){.modal h2{padding-right:42px}.modal-close{width:36px;height:36px}}
+@media(prefers-reduced-motion:reduce){.modal-close{transition:none}.modal-close:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -772,7 +782,7 @@ footer b{font-family:var(--sans);color:var(--milk);font-size:15px}
   </div>
 </footer>
 
-<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Окно"><div class="modal-shell" id="modalShell"><div class="modal-topbar"><button type="button" class="modal-close" id="modalClose" aria-label="Закрыть окно"><span class="x" aria-hidden="true">✕</span>Закрыть</button></div><div class="modal" id="modalBox"></div></div></div>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Окно"><div class="modal-shell" id="modalShell"><div class="modal-topbar"><button type="button" class="modal-close" id="modalClose" aria-label="Закрыть окно"><span class="x" aria-hidden="true">✕</span></button></div><div class="modal" id="modalBox"></div></div></div>
 <div id="toasts"></div>
 
 <script>
@@ -1154,7 +1164,7 @@ function openBooking(prefill={}){
   bk={
     step:1, directionId:prefill.directionId||(svc?svc.direction:'cuts'),
     serviceId:prefill.serviceId||'', masterId:'oksana',
-    format:'studio', consultFirst:null, date:dateKey(new Date()), time:'',
+    format:'studio', consultFirst:null, preselected:!!svc, date:dateKey(new Date()), time:'',
     name:prefs.client.name||'', phone:prefs.client.phone||'', email:prefs.client.email||'', telegram:prefs.client.telegram||'',
     comment:'', consent:false, errors:'',
   };
@@ -1314,14 +1324,22 @@ function renderBooking(){
   let body='';
   if(bk.step===1){
     const services=DB.services.filter(x=>x.active!==false&&x.direction===bk.directionId);
-    body='<div class="field"><label>Направление</label><select class="inp" id="bkDir">'
-      +DIRECTIONS.map(d=>'<option value="'+d.id+'" data-count="'+DB.services.filter(x=>x.active!==false&&x.direction===d.id).length+'"'+(d.id===bk.directionId?' selected':'')+'>'+esc(d.title)+'</option>').join('')+'</select></div>'
-      +'<div class="field"><label>Услуга</label><select class="inp" id="bkSvc"><option value="">Выберите услугу…</option>'
-      +services.map(x=>'<option value="'+x.id+'" data-sub="'+esc(x.subcategory)+'" data-title="'+esc(x.title)+'" data-dur="'+x.durationMin+' мин" data-price="'+esc(priceLabel(x))+'" data-consult="'+(x.needsConsult?1:0)+'"'+(x.id===bk.serviceId?' selected':'')+'>'+esc(x.subcategory)+' — '+esc(x.title)+' · '+x.durationMin+' мин · '+esc(priceLabel(x))+(x.needsConsult?' · сначала консультация':'')+'</option>').join('')+'</select></div>'
-      +(s?'<div class="sumbox"><b>'+esc(s.title)+'</b><br>'+esc(s.description||'')+'<br>'+esc(priceLabel(s))+' · '+s.durationMin+' мин'+(s.prep?'<br><span class="hint" style="color:#7a857c">'+esc(s.prep)+'</span>':'')+'</div>':'<div class="sumbox">Сначала выберите направление и услугу. Для сложных окрашиваний стоимость уточняется после консультации и оценки состояния волос.</div>')
-      +(s&&s.needsConsult?'<div class="field"><label>Как начнём?</label><div class="radio-row">'
+    const consultBlock=(s&&s.needsConsult?'<div class="field"><label>Как начнём?</label><div class="radio-row">'
         +'<label><input type="radio" name="bkConsult" value="1"'+(bk.consultFirst?' checked':'')+'><span><b>Сначала консультация</b><small>Оценка состояния волос и подбор точной стоимости/техники — 30 минут.</small></span></label>'
         +'<label><input type="radio" name="bkConsult" value="0"'+(!bk.consultFirst?' checked':'')+'><span><b>Сразу к услуге</b><small>Если состояние волос уже оценено.</small></span></label></div></div>':'');
+    if(bk.preselected&&s){
+      body='<div class="sumbox"><b>'+esc(s.title)+'</b><br>'+esc(s.description||'')+'<br>'+esc(priceLabel(s))+' · '+s.durationMin+' мин'+(s.prep?'<br><span class="hint" style="color:#7a857c">'+esc(s.prep)+'</span>':'')+'</div>'
+        +'<p class="hint" style="color:#7a857c">Запись — именно на эту услугу, сразу к Оксане лично. Менять услугу внутри записи не нужно: если ошиблись, вернитесь в каталог.</p>'
+        +'<button type="button" class="bk-change-link" id="bkToCatalog">Не та услуга? Вернуться в каталог</button>'
+        +consultBlock;
+    } else {
+      body='<div class="field"><label>Направление</label><select class="inp" id="bkDir">'
+        +DIRECTIONS.map(d=>'<option value="'+d.id+'" data-count="'+DB.services.filter(x=>x.active!==false&&x.direction===d.id).length+'"'+(d.id===bk.directionId?' selected':'')+'>'+esc(d.title)+'</option>').join('')+'</select></div>'
+        +'<div class="field"><label>Услуга</label><select class="inp" id="bkSvc"><option value="">Выберите услугу…</option>'
+        +services.map(x=>'<option value="'+x.id+'" data-sub="'+esc(x.subcategory)+'" data-title="'+esc(x.title)+'" data-dur="'+x.durationMin+' мин" data-price="'+esc(priceLabel(x))+'" data-consult="'+(x.needsConsult?1:0)+'"'+(x.id===bk.serviceId?' selected':'')+'>'+esc(x.subcategory)+' — '+esc(x.title)+' · '+x.durationMin+' мин · '+esc(priceLabel(x))+(x.needsConsult?' · сначала консультация':'')+'</option>').join('')+'</select></div>'
+        +(s?'<div class="sumbox"><b>'+esc(s.title)+'</b><br>'+esc(s.description||'')+'<br>'+esc(priceLabel(s))+' · '+s.durationMin+' мин'+(s.prep?'<br><span class="hint" style="color:#7a857c">'+esc(s.prep)+'</span>':'')+'</div>':'<div class="sumbox">Сначала выберите направление и услугу. Для сложных окрашиваний стоимость уточняется после консультации и оценки состояния волос.</div>')
+        +consultBlock;
+    }
   } else if(bk.step===2){
     const today=dateKey(new Date()); const maxD=dateKey(new Date(Date.now()+30*86400000));
     const slots=genSlots(bk.date,'oksana',bkDuration(),bk.editId);
@@ -1363,7 +1381,7 @@ function renderBooking(){
 function readBookingStep(){
   if(!bk) return;
   if(bk.step===1){
-    bk.directionId=$('#bkDir')?.value||bk.directionId; bk.serviceId=$('#bkSvc')?.value||'';
+    const ddEl=$('#bkDir'),dsEl=$('#bkSvc'); if(ddEl) bk.directionId=ddEl.value; if(dsEl) bk.serviceId=dsEl.value;
     const c=document.querySelector('input[name="bkConsult"]:checked'); if(c) bk.consultFirst=c.value==='1';
   }
   if(bk.step===2){ bk.date=$('#bkDate')?.value||bk.date; }
@@ -1385,8 +1403,9 @@ function validateStep(){
 }
 function bindBooking(){
   if(bk.step===1){
-    $('#bkDir').onchange=()=>{bk.directionId=$('#bkDir').value;bk.serviceId='';bk.format='studio';bk.consultFirst=null;renderBooking();};
-    $('#bkSvc').onchange=()=>{const s=bkService(); bk.serviceId=$('#bkSvc').value; bk.masterId='oksana'; bk.format='studio'; bk.consultFirst=s?s.needsConsult:false; renderBooking();};
+    if($('#bkDir')) $('#bkDir').onchange=()=>{bk.directionId=$('#bkDir').value;bk.serviceId='';bk.format='studio';bk.consultFirst=null;renderBooking();};
+    if($('#bkSvc')) $('#bkSvc').onchange=()=>{const s=bkService(); bk.serviceId=$('#bkSvc').value; bk.masterId='oksana'; bk.format='studio'; bk.consultFirst=s?s.needsConsult:false; renderBooking();};
+    const bkc=$('#bkToCatalog'); if(bkc) bkc.onclick=()=>{closeModal();showView('services');};
     $$('input[name="bkConsult"]').forEach(i=>i.onchange=readBookingStep);
     enhanceSelect($('#bkDir'),{formatOption:o=>'<span class="dd-opt-main"><span class="dd-opt-title">'+esc(o.textContent)+'</span></span><span class="dd-opt-meta">'+esc(o.dataset.count||'0')+' услуг</span>'});
     enhanceSelect($('#bkSvc'),{search:true,searchPlaceholder:'Поиск услуги: каскад, укладка, airtouch…',
