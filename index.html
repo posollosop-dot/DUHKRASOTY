@@ -102,7 +102,7 @@ h2.sec{font-size:clamp(30px,4.4vw,44px);margin-bottom:12px}
 .dir-meta{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--wood);font-weight:700}
 .toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:26px 0 8px}
 .search{flex:1;min-width:220px}
-.inp,select.inp,textarea.inp{width:100%;background:#fffdf7;border:1px solid #d9cdb2;border-radius:12px;padding:12px 14px;font-size:15px;color:var(--ink);font-family:inherit}
+.inp,select.inp,textarea.inp{width:100%;min-width:0;background:#fffdf7;border:1px solid #d9cdb2;border-radius:12px;padding:12px 14px;font-size:15px;color:var(--ink);font-family:inherit}
 textarea.inp{resize:vertical;min-height:84px}
 .inp:focus{border-color:var(--emerald);outline:none;box-shadow:0 0 0 3px rgba(23,97,74,.18)}
 .fchip{background:transparent;border:1px solid rgba(246,239,227,.4);color:var(--milk);border-radius:999px;padding:8px 16px;font-size:13.5px}
@@ -145,9 +145,9 @@ textarea.inp{resize:vertical;min-height:84px}
 .news-card p{font-size:14px;color:#55645b}
 
 /* ---------- forms / cabinet / admin ---------- */
-.field{margin-bottom:14px}
+.field{margin-bottom:14px;min-width:0}
 .field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:inherit}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .toggle{display:flex;gap:12px;align-items:flex-start;background:rgba(246,239,227,.07);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;cursor:pointer;font-size:14px}
 .toggle input{width:20px;height:20px;accent-color:var(--emerald);flex:none;margin-top:2px}
 .toggle small{display:block;color:#b9c9bf;font-size:12.5px;margin-top:2px}
@@ -188,7 +188,7 @@ body.modal-open{overflow:hidden;padding-right:var(--sbw,0px)}
 .modal-close{display:inline-flex;align-items:center;gap:8px;background:var(--milk);color:var(--green2);border:1px solid #d9cdb2;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:var(--shadow)}
 .modal-close:hover{background:var(--burgundy);color:#fff;border-color:var(--burgundy)}
 .modal-close .x{font-size:16px;line-height:1}
-.modal{background:var(--milk);color:var(--ink);width:100%;max-width:none;max-height:calc(100dvh - 110px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;border-radius:24px;padding:28px;box-shadow:var(--shadow)}
+.modal{background:var(--milk);color:var(--ink);width:100%;max-width:none;max-height:calc(100dvh - 110px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-gutter:stable;border-radius:24px;padding:28px;box-shadow:var(--shadow)}
 .modal-shell.wide .modal,.modal-shell.fixh .modal{flex:1;min-height:0;max-height:none}
 .modal.wide{max-width:none}
 .modal.wide section{padding:8px 0 0}
@@ -347,7 +347,7 @@ footer b{font-family:var(--serif);color:var(--milk);font-size:17px}
   .topbar-in{gap:10px}
   .nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}
   .nav button{white-space:nowrap}
-  .form-row{grid-template-columns:1fr}
+  .form-row{grid-template-columns:minmax(0,1fr)}
   .kv{grid-template-columns:1fr;gap:2px}
   .hero-photo img{height:400px}
   .overlay{padding:12px 8px}
@@ -497,7 +497,7 @@ footer b{font-family:var(--sans);color:var(--milk);font-size:15px}
 @media(prefers-reduced-motion:reduce){.view.on section .wrap,.view.on .hero-in{animation:none}}
 
 /* R13.1: кастомные dropdown вместо нативных select (Windows-стиль убран) */
-.dd{position:relative}
+.dd{position:relative;max-width:100%;min-width:0}
 .dd-native{position:absolute!important;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
 .dd-btn{width:100%;display:flex;align-items:center;gap:10px;background:#fffdf7;border:1px solid #d9cdb2;border-radius:12px;padding:12px 14px;font-size:15px;color:var(--ink);font-family:inherit;text-align:left;transition:border-color .18s,box-shadow .18s}
 .dd-btn:hover{border-color:#b7a77f}
@@ -594,7 +594,7 @@ footer b{font-family:var(--sans);color:var(--milk);font-size:15px}
 #adminBody .status{font-size:12px;padding:5px 12px}
 #adminBody .st-cancelled{color:#9b2c1c}
 #adminLoginBox{max-width:440px!important;padding:26px;border-radius:18px;box-shadow:0 14px 36px rgba(25,40,32,.12)}
-@media(max-width:760px){#adminBody .panel.light{padding:18px}.admin-top{flex-wrap:wrap}.admin-actions-top{width:100%}}
+@media(max-width:760px){#adminBody .panel.light{padding:18px}.admin-top{flex-wrap:wrap}.admin-actions-top{width:100%}#adminBody .admin-actions .dd{flex:none;width:100%;min-width:0}.mm-box{padding:14px}}
 /* R16: кабинет клиента по логину, мобильная вёрстка */
 .cabinet-sec .wrap{max-width:600px}
 .cab-auth{background:#fffdf9;border:1px solid #e0d3b4;border-radius:20px;padding:20px;box-shadow:0 14px 36px rgba(25,40,32,.10);margin-top:20px}
@@ -800,6 +800,47 @@ footer b{font-family:var(--sans);color:var(--milk);font-size:15px}
 .uni-login .uni-demo{margin-top:14px;background:#fdf6e3;border:1px solid #e3d3a3;color:#6b5a1f;border-radius:12px;padding:11px 13px;font-size:13px;line-height:1.55}
 #hdrLoginBtn{border:1px solid rgba(236,233,225,.45);font-weight:600}
 #hdrLoginBtn:hover{background:rgba(246,239,227,.14)}
+
+/* R21: мобильная админка — календарь расписания, форма клиента, шрифт полей 16px против зума iOS */
+@media(max-width:760px){.modal .inp{font-size:16px}}
+.cl-newbox{position:relative}
+.cl-form-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.cl-form-head b{font-family:var(--serif);font-size:17px;color:var(--green2)}
+.cl-x{width:40px;height:40px;flex:none;border:1px solid #d9cdb2;background:#fffdf7;border-radius:50%;font-size:15px;color:var(--green2);cursor:pointer;line-height:1}
+.cl-x:hover{background:#f3ead9}
+.sch-cal-box{background:#fffdf7;border:1px solid #e6dcc4;border-radius:16px;padding:16px;margin:0 0 18px}
+.sch-cal-seg{display:flex;background:#f1e9d8;border-radius:999px;padding:4px;margin-bottom:12px}
+.sch-cal-seg button{flex:1;border:0;background:transparent;color:#5a6a61;font-weight:700;font-size:13.5px;padding:10px;border-radius:999px;cursor:pointer;min-height:42px}
+.sch-cal-seg button.on{background:var(--green2);color:#fff}
+.sch-cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.sch-cal-head b{font-family:var(--serif);color:var(--green2);font-size:16px}
+.sch-cal-nav{width:42px;height:42px;flex:none;border:1px solid #d9cdb2;background:#fffdf7;border-radius:50%;font-size:20px;line-height:1;color:var(--green2);cursor:pointer}
+.sch-cal-nav:hover{background:#f3ead9}
+.sch-cal-dow,.sch-cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.sch-cal-dow span{text-align:center;font-size:11px;font-weight:700;color:#8a938a;padding:2px 0;text-transform:uppercase}
+.sch-cal-day{position:relative;border:1px solid transparent;background:transparent;border-radius:10px;min-height:42px;font-size:14px;font-weight:600;color:#33413a;cursor:pointer;padding:2px;font-family:inherit}
+.sch-cal-day:hover{border-color:#cfc09c;background:#fdf6e3}
+.sch-cal-day.is-today{border-color:var(--burgundy);color:var(--burgundy)}
+.sch-cal-day.is-sel{background:var(--green2);color:#fff;border-color:var(--green2)}
+.sch-cal-day.is-closed{background:#fbe9e9;color:#8d2432;text-decoration:line-through}
+.sch-cal-day.is-closed.is-sel{background:var(--burgundy);color:#fff;text-decoration:none}
+.sch-cal-day.has-custom i{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:var(--wood)}
+.sch-cal-day.in-range{background:#e2f4e7}
+.sch-cal-day.is-past{opacity:.38}
+.sch-cal-day:disabled{cursor:default}
+.sch-cal-empty{min-height:42px}
+.sch-cal-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#7a857c;margin-top:10px}
+.sch-cal-legend .lg{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.sch-cal-legend .lg.closed{background:#f3c2c2}
+.sch-cal-legend .lg.custom{background:var(--wood);border-radius:50%}
+.sch-cal-legend .lg.today{border:2px solid var(--burgundy);background:#fff}
+.sch-cal-hint{margin:10px 2px 0;min-height:18px}
+.sch-cal-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sch-cal-actions .btn{flex:1 1 auto}
+@media(max-width:640px){.sch-cal-actions .btn{flex:1 1 100%}}
+.sch-daychip{display:inline-flex;align-items:center;gap:7px;border:1px solid #d9cdb2;background:#fffdf7;border-radius:999px;padding:9px 13px;font-size:13.5px;font-weight:600;color:#5a6a61;cursor:pointer}
+.sch-daychip input{width:18px;height:18px;accent-color:var(--green2);margin:0;flex:none}
+.sch-daychip:has(input:checked){background:var(--green2);border-color:var(--green2);color:#fff}
 </style>
 </head>
 <body>
@@ -1350,6 +1391,7 @@ function seedState(){
 /* ---------- хранилище: сервер (если настроен) или демо-локально ---------- */
 const LS_DB='duh_krasoty_db_v1', LS_PREFS='duh_krasoty_prefs_v1';
 let DB=null, serverMode=false, serverPublic=null, adminAuthed=false, adminTab='overview';
+let schCalCursor=null, schCalSel='', schCalMode='date', schVacPending=false;
 let prefs={client:{name:'',phone:'',email:'',telegram:'',birthDate:'',avatarDataUrl:'',pendingPhone:'',emailVerified:false,phoneVerified:false}, favorites:[], notify:{inApp:true,email:true,push:true,telegram:true,remind24h:true,remind2h:true,marketing:false,channel:'push'}, cabinetSessions:[], cabinetLoginHistory:[], cabinetOAuth:{}, pushSub:null, telegramBind:{status:'none',username:'',code:'',notify:true,chatId:null}};
 try{ const p=JSON.parse(localStorage.getItem(LS_PREFS)||'null'); if(p) prefs={...prefs,...p,client:{...prefs.client,...(p.client||{})},notify:{...prefs.notify,...(p.notify||{})}}; }catch{}
 function savePrefs(){ try{localStorage.setItem(LS_PREFS,JSON.stringify(prefs));}catch{} }
@@ -1842,7 +1884,7 @@ async function uniLoginSubmit(){
 
 function openModal(){
   syncModalChrome();
-  const b=$('#modalBox'); if(b) b.scrollTop=0;
+  const b=$('#modalBox'); if(b){ b.scrollTop=0; b.scrollLeft=0; }
   $('#overlay').classList.add('on');
   document.documentElement.style.setProperty('--sbw',(window.innerWidth-document.documentElement.clientWidth)+'px');
   document.body.classList.add('modal-open');
@@ -3162,6 +3204,59 @@ async function dkHash(s){
   let x=5381; const str='dk:'+s; for(let i=0;i<str.length;i++) x=((x<<5)+x+str.charCodeAt(i))>>>0; return 'f'+x.toString(16);
 }
 function dkSetupMode(){ return !serverMode && !(DB.settings&&DB.settings.adminEmail&&DB.settings.adminPassHash); }
+function renderSchCal(){
+  const host=$('#schCal'); if(!host||!DB) return;
+  if(!schCalCursor){ const n=new Date(); schCalCursor=dateKey(new Date(n.getFullYear(),n.getMonth(),1)); }
+  const sch=scheduleOf();
+  const cur=new Date(schCalCursor+'T00:00:00'); const y=cur.getFullYear(), m=cur.getMonth();
+  const monthName=cur.toLocaleString('ru-RU',{month:'long',year:'numeric'});
+  const firstDow=(new Date(y,m,1).getDay()+6)%7;
+  const dim=new Date(y,m+1,0).getDate();
+  const todayKey=dateKey(new Date());
+  const vf=($('#schVacFrom')&&$('#schVacFrom').value)||'', vt=($('#schVacTo')&&$('#schVacTo').value)||'';
+  let cells='';
+  for(let i=0;i<firstDow;i++) cells+='<span class="sch-cal-empty"></span>';
+  for(let d=1;d<=dim;d++){
+    const key=dateKey(new Date(y,m,d));
+    const closed=!!sch.daysOff[key]; const custom=!!sch.customHours[key];
+    const past=key<todayKey;
+    const inRange=!!(vf&&vt&&key>=vf&&key<=vt);
+    const cls=['sch-cal-day',closed?'is-closed':'',custom?'has-custom':'',past?'is-past':'',key===todayKey?'is-today':'',inRange?'in-range':'',key===schCalSel?'is-sel':''].filter(Boolean).join(' ');
+    cells+='<button type="button" class="'+cls+'" data-schcaldate="'+key+'"'+(past?' disabled':'')+' aria-label="'+esc(fmtDate(key))+(closed?', закрыто':'')+(custom?', свои часы':'')+'">'+d+(custom?'<i></i>':'')+'</button>';
+  }
+  host.innerHTML='<div class="sch-cal-head"><button type="button" class="sch-cal-nav" data-schnav="-1" aria-label="Предыдущий месяц">‹</button><b>'+esc(monthName)+'</b><button type="button" class="sch-cal-nav" data-schnav="1" aria-label="Следующий месяц">›</button></div>'
+    +'<div class="sch-cal-dow">'+['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>'<span>'+x+'</span>').join('')+'</div>'
+    +'<div class="sch-cal-grid">'+cells+'</div>'
+    +'<div class="sch-cal-legend"><span><i class="lg closed"></i>закрыто</span><span><i class="lg custom"></i>свои часы</span><span><i class="lg today"></i>сегодня</span></div>';
+  $$('#adminBody [data-schmode]').forEach(x=>x.classList.toggle('on',x.dataset.schmode===schCalMode));
+  host.querySelectorAll('[data-schnav]').forEach(b=>b.onclick=()=>{ const c=new Date(schCalCursor+'T00:00:00'); c.setMonth(c.getMonth()+Number(b.dataset.schnav)); schCalCursor=dateKey(new Date(c.getFullYear(),c.getMonth(),1)); renderSchCal(); });
+  host.querySelectorAll('[data-schcaldate]').forEach(b=>b.onclick=()=>schCalPick(b.dataset.schcaldate));
+}
+function schCalPick(key){
+  schCalSel=key;
+  const off=$('#schOffDate'), cust=$('#schCustDate'), vfEl=$('#schVacFrom'), vtEl=$('#schVacTo');
+  if(schCalMode==='vacation'){
+    if(!schVacPending||!vfEl||!vfEl.value||(vtEl&&vtEl.value&&key<vfEl.value)){ if(vfEl) vfEl.value=key; if(vtEl) vtEl.value=''; schVacPending=true; }
+    else{ if(vtEl) vtEl.value=key; schVacPending=false; }
+  }else{
+    if(off) off.value=key; if(cust) cust.value=key;
+  }
+  renderSchCal(); syncSchCalAction();
+}
+function syncSchCalAction(){
+  const btn=$('#schCalAction'); if(!btn||!DB) return;
+  const hint=$('#schCalHint'); const sch=scheduleOf();
+  if(schCalMode==='vacation'){
+    const vf=($('#schVacFrom')&&$('#schVacFrom').value)||'', vt=($('#schVacTo')&&$('#schVacTo').value)||'';
+    btn.textContent='Закрыть отпуск'+(vf&&vt?(' · '+fmtDate(vf)+' — '+fmtDate(vt)):'');
+    if(hint) hint.textContent=!vf?'Нажмите на дату начала отпуска в календаре.':(!vt?'Теперь нажмите на дату конца отпуска.':'Диапазон выбран. Нажмите «Закрыть отпуск» — все даты закроются для записи.');
+  }else{
+    const closed=!!(schCalSel&&sch.daysOff[schCalSel]);
+    btn.textContent=closed?('Открыть дату · '+fmtDate(schCalSel)):('Закрыть дату'+(schCalSel?(' · '+fmtDate(schCalSel)):''));
+    if(hint) hint.textContent=schCalSel?('Выбрана дата: '+fmtDate(schCalSel)+(closed?' — сейчас закрыта для записи.':' — нажмите кнопку ниже, чтобы закрыть её. Свои часы для этой даты задаются в форме ниже.')):'Нажмите на день в календаре, чтобы выбрать дату.';
+  }
+}
+
 function syncLoginBox(){
   const setup=dkSetupMode();
   const t=$('#adminLoginTitle'); if(t) t.textContent=setup?'Создайте доступ в кабинет':'Вход в кабинет студии';
@@ -3248,9 +3343,9 @@ function renderAdmin(){
     const clist=[...stored,...derived];
     const cntByPhone={}; bookings.forEach(b=>{const k=digits(b.phone||''); if(k) cntByPhone[k]=(cntByPhone[k]||0)+1;});
     host.innerHTML='<div class="panel light"><b style="font-family:var(--serif);font-size:20px;color:var(--green2)">Клиенты</b><p class="hint" style="margin:6px 0 14px">Картотека студии. Клиент добавляется вручную или автоматически после своей онлайн-записи. «Убрать» убирает только из картотеки — история записей сохраняется.</p>'
-      +'<div class="form-row"><div class="field"><label>Имя</label><input class="inp" id="clNewName" placeholder="Как обращаться"></div><div class="field"><label>Телефон *</label><input class="inp" id="clNewPhone" inputmode="tel" placeholder="+7 ___ ___-__-__"></div></div>'
+      +'<div class="btn-row" style="margin:2px 0 14px"><button class="btn" id="clNewToggle">+ Добавить клиента</button></div><div id="clNewForm" class="mm-box cl-newbox" hidden><div class="cl-form-head"><b>Новый клиент</b><button type="button" class="cl-x" id="clNewClose" aria-label="Закрыть форму">✕</button></div><div class="form-row"><div class="field"><label>Имя</label><input class="inp" id="clNewName" placeholder="Как обращаться"></div><div class="field"><label>Телефон *</label><input class="inp" id="clNewPhone" inputmode="tel" placeholder="+7 ___ ___-__-__"></div></div>'
       +'<div class="form-row"><div class="field"><label>Email</label><input class="inp" id="clNewEmail" type="email" placeholder="Необязательно"></div><div class="field"><label>Telegram</label><input class="inp" id="clNewTg" placeholder="@username"></div></div>'
-      +'<div class="btn-row" style="margin-bottom:16px"><button class="btn small" id="clNewAdd">Добавить клиента</button></div>'
+      +'<div class="btn-row"><button class="btn small" id="clNewAdd">Добавить клиента</button><button class="btn small ghost" id="clNewCancel" style="color:var(--green2);border-color:#b7a77f">Отмена</button></div></div>'
       +(clist.length?clist.map(c=>'<div class="booking-item" style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center"><div><b>'+esc(c.name||'Без имени')+'</b><div class="hint">'+esc(c.phone||'')+(c.email?' · '+esc(c.email):'')+(c.telegram?' · '+esc(c.telegram):'')+'</div></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="tag dur">'+(cntByPhone[digits(c.phone||'')]||0)+' зап.</span>'+(String(c.id).startsWith('derived-')?'':'<button class="btn small ghost" data-cldel="'+c.id+'" style="color:var(--burgundy);border-color:#d8a7ad">Убрать</button>')+'</div></div>').join(''):'<p class="hint">Клиентов пока нет. Добавьте первого клиента вручную выше.</p>')
       +'</div>';
   }
@@ -3260,8 +3355,9 @@ function renderAdmin(){
     const offList=Object.keys(sch.daysOff).sort();
     const custList=Object.entries(sch.customHours).map(([d,v])=>d+' · '+v.start+':00–'+v.end+':00');
     host.innerHTML='<div class="panel light"><b style="font-family:var(--serif);font-size:20px;color:var(--green2)">Расписание Оксаны</b><p class="hint" style="margin:6px 0 16px">Эти часы видит клиент при записи: недоступные дни и интервалы не показываются как свободные. Изменения применяются сразу после сохранения.</p>'
+      +'<div class="sch-cal-box"><div class="sch-cal-seg"><button type="button" data-schmode="date" class="on">Одна дата</button><button type="button" data-schmode="vacation">Отпуск</button></div><div id="schCal"></div><p class="hint sch-cal-hint" id="schCalHint"></p><div class="sch-cal-actions"><button type="button" class="btn small" id="schCalAction">Закрыть дату</button><button type="button" class="btn small ghost" data-schquick="today" style="color:var(--green2);border-color:#b7a77f">'+(sch.daysOff[dateKey(new Date())]?'Открыть сегодня':'Закрыть сегодня')+'</button><button type="button" class="btn small ghost" data-schquick="tomorrow" style="color:var(--green2);border-color:#b7a77f">'+(sch.daysOff[dateKey(new Date(Date.now()+86400000))]?'Открыть завтра':'Закрыть завтра')+'</button></div></div>'
       +'<b style="font-family:var(--serif);font-size:17px;color:var(--green2)">Рабочие дни и часы</b><div style="display:flex;flex-wrap:wrap;gap:10px;margin:12px 0">'
-      +dayNames.map(([d,t])=>'<label style="font-size:13.5px"><input type="checkbox" data-sch-day="'+d+'"'+(sch.workDays.includes(d)?' checked':'')+'> '+t+'</label>').join('')+'</div>'
+      +dayNames.map(([d,t])=>'<label class="sch-daychip"><input type="checkbox" data-sch-day="'+d+'"'+(sch.workDays.includes(d)?' checked':'')+'> '+t+'</label>').join('')+'</div>'
       +'<div class="form-row"><div class="field"><label>Открытие (час)</label><input class="inp" id="schStart" type="number" min="0" max="23" value="'+h.start+'"></div><div class="field"><label>Закрытие (час)</label><input class="inp" id="schEnd" type="number" min="1" max="24" value="'+h.end+'"></div></div>'
       +'<div class="form-row"><div class="field"><label>Шаг слотов, мин</label><input class="inp" id="schStep" type="number" min="10" step="10" value="'+(h.step||30)+'"></div><div class="field"><label>Буфер между записями, мин</label><input class="inp" id="schBuffer" type="number" min="0" step="5" value="'+(h.buffer||15)+'"></div></div>'
       +'<label class="toggle"><input type="checkbox" id="schBrkOn" '+(sch.brk?'checked':'')+'><span>Перерыв в рабочем дне</span></label>'
@@ -3272,8 +3368,8 @@ function renderAdmin(){
       +'<div class="form-row"><div class="field"><label>Отпуск: по</label><input class="inp" id="schVacTo" type="date"></div><div class="field"><label>Свои часы на дату: открытие (час)</label><input class="inp" id="schCustStart" type="number" min="0" max="23" placeholder="Например, 12"></div></div>'
       +'<div class="form-row"><div class="field"><label>Свои часы: закрытие (час)</label><input class="inp" id="schCustEnd" type="number" min="1" max="24" placeholder="Например, 18"></div><div class="field"><label>Свои часы для даты</label><input class="inp" id="schCustDate" type="date"></div></div>'
       +'<div class="btn-row"><button class="btn small" id="schOffAdd">Закрыть дату / отпуск</button><button class="btn small ghost" id="schCustAdd" style="color:var(--green2);border-color:#b7a77f">Добавить свои часы на дату</button></div>'
-      +(offList.length?'<div class="hint" style="margin:12px 0">Закрыто для записи: '+offList.map(d=>esc(d)+' <button class="btn small ghost" data-schoffdel="'+d+'" style="color:var(--burgundy);border-color:#d8a7ad">открыть</button>').join(' · ')+'</div>':'<p class="hint" style="margin-top:12px">Закрытых дат пока нет.</p>')
-      +(custList.length?'<div class="hint">Свои часы: '+custList.map(x=>esc(x)).join(' · ')+'</div>':'')
+      +(offList.length?'<div class="hint" style="margin:12px 0">Закрыто для записи: '+offList.map(d=>esc(fmtDate(d))+' <button class="btn small ghost" data-schoffdel="'+d+'" style="color:var(--burgundy);border-color:#d8a7ad">открыть</button>').join(' · ')+'</div>':'<p class="hint" style="margin-top:12px">Закрытых дат пока нет.</p>')
+      +(Object.keys(sch.customHours).length?'<div class="hint" style="margin-top:10px">Свои часы: '+Object.entries(sch.customHours).map(([d,v])=>esc(fmtDate(d))+' · '+v.start+':00–'+v.end+':00 <button class="btn small ghost" data-schcustdel="'+esc(d)+'" style="color:var(--burgundy);border-color:#d8a7ad;padding:4px 10px">убрать</button>').join(' · ')+'</div>':'')
       +'</div>';
   }
   else if(adminTab==='services'){
@@ -3369,6 +3465,11 @@ function renderServiceEditor(){
 async function bindAdmin(host){
   $$('#adminBody select.inp').forEach(s=>enhanceSelect(s,{}));
   // картотека клиентов
+  const clToggle=$('#clNewToggle'); const clForm=$('#clNewForm');
+  const clFormClose=()=>{ if(clForm) clForm.hidden=true; if(clToggle) clToggle.textContent='+ Добавить клиента'; };
+  if(clToggle) clToggle.onclick=()=>{ if(!clForm) return; clForm.hidden=!clForm.hidden; clToggle.textContent=clForm.hidden?'+ Добавить клиента':'Скрыть форму'; if(!clForm.hidden){ const nEl=$('#clNewName'); if(nEl) nEl.focus(); } };
+  const clCloseBtn=$('#clNewClose'); if(clCloseBtn) clCloseBtn.onclick=clFormClose;
+  const clCancelBtn=$('#clNewCancel'); if(clCancelBtn) clCancelBtn.onclick=clFormClose;
   const clAdd=$('#clNewAdd');
   if(clAdd) clAdd.onclick=async()=>{ const nm=($('#clNewName')?.value||'').trim(), ph=($('#clNewPhone')?.value||'').trim();
     if(nm.length<2){ toast('Укажите имя клиента.','err'); return; }
@@ -3423,6 +3524,25 @@ async function bindAdmin(host){
     renderReschedule();
   });
   // расписание
+  renderSchCal(); syncSchCalAction();
+  $$('#adminBody [data-schmode]').forEach(b=>b.onclick=()=>{ schCalMode=b.dataset.schmode; schVacPending=false; $$('#adminBody [data-schmode]').forEach(x=>x.classList.toggle('on',x===b)); syncSchCalAction(); });
+  const schCalAct=$('#schCalAction'); if(schCalAct) schCalAct.onclick=async()=>{
+    const s=DB.settings; if(!s.schedule) return; s.schedule.daysOff=s.schedule.daysOff||{};
+    if(schCalMode==='date'){
+      if(!schCalSel){ toast('Сначала нажмите на дату в календаре.','err'); return; }
+      if(s.schedule.daysOff[schCalSel]){ delete s.schedule.daysOff[schCalSel]; await saveDB('schedule-cal-open'); applySettings(); renderAdmin(); toast('Дата '+fmtDate(schCalSel)+' снова открыта для записи.'); }
+      else{ const offEl=$('#schOffDate'); if(offEl) offEl.value=schCalSel; const b2=$('#schOffAdd'); if(b2) b2.click(); }
+    }else{ const b2=$('#schOffAdd'); if(b2) b2.click(); }
+  };
+  $$('#adminBody [data-schquick]').forEach(b=>b.onclick=async()=>{
+    const s=DB.settings; if(!s.schedule) s.schedule={workDays:[0,1,2,3,4,5,6],brk:{enabled:false,start:'13:00',end:'13:30'},daysOff:{},customHours:{}};
+    s.schedule.daysOff=s.schedule.daysOff||{};
+    const dd=new Date(); if(b.dataset.schquick==='tomorrow') dd.setDate(dd.getDate()+1);
+    const key=dateKey(dd);
+    if(s.schedule.daysOff[key]){ delete s.schedule.daysOff[key]; await saveDB('schedule-quick-open'); applySettings(); renderAdmin(); toast('Дата '+fmtDate(key)+' снова открыта для записи.'); }
+    else{ const offEl=$('#schOffDate'); if(offEl) offEl.value=key; const b2=$('#schOffAdd'); if(b2) b2.click(); }
+  });
+  $$('#adminBody [data-schcustdel]').forEach(b=>b.onclick=async()=>{ const s=DB.settings; if(s.schedule&&s.schedule.customHours) delete s.schedule.customHours[b.dataset.schcustdel]; await saveDB('schedule-custom-del'); applySettings(); renderAdmin(); toast('Свои часы на эту дату убраны.'); });
   const schSave=$('#schSave'); if(schSave) schSave.onclick=async()=>{
     const s=DB.settings; if(!s.schedule) s.schedule={workDays:[0,1,2,3,4,5,6],brk:{enabled:false,start:'13:00',end:'13:30'},daysOff:{},customHours:{}};
     s.schedule.workDays=$$('#adminBody [data-sch-day]:checked').map(x=>Number(x.dataset.schDay));
