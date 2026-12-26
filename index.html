@@ -595,6 +595,28 @@ footer b{font-family:var(--sans);color:var(--milk);font-size:15px}
 #adminBody .st-cancelled{color:#9b2c1c}
 #adminLoginBox{max-width:440px!important;padding:26px;border-radius:18px;box-shadow:0 14px 36px rgba(25,40,32,.12)}
 @media(max-width:760px){#adminBody .panel.light{padding:18px}.admin-top{flex-wrap:wrap}.admin-actions-top{width:100%}}
+/* R16: кабинет клиента по логину, мобильная вёрстка */
+#view-cabinet .wrap{max-width:640px}
+.cab-auth{background:#fffdf9;border:1px solid #e0d3b4;border-radius:20px;padding:20px;box-shadow:0 14px 36px rgba(25,40,32,.10);margin-top:20px}
+.cab-seg{display:flex;background:#f1e9d8;border-radius:999px;padding:4px;margin-bottom:18px}
+.cab-seg button{flex:1;border:0;background:transparent;color:#5a6a61;font-weight:700;font-size:15px;padding:12px;border-radius:999px;cursor:pointer;min-height:44px}
+.cab-seg button.on{background:var(--green2);color:#fff}
+#view-cabinet .inp{font-size:16px;padding:14px 15px;min-height:50px;border-radius:14px}
+#view-cabinet .field label{font-size:14px;font-weight:600}
+.cab-big{width:100%;min-height:52px;font-size:16px;border-radius:14px;margin-top:4px}
+.cab-auth-hint{margin-top:12px;text-align:center}
+.cab-user{display:flex;align-items:center;gap:12px;background:#fffdf9;border:1px solid #e0d3b4;border-radius:18px;padding:14px 16px;margin-top:18px;box-shadow:0 10px 26px rgba(25,40,32,.08)}
+.cab-avatar{flex:none;width:48px;height:48px;border-radius:50%;background:var(--burgundy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700}
+.cab-user-meta{flex:1;min-width:0;display:flex;flex-direction:column}
+.cab-user-meta b{font-size:16.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cab-user-meta span{font-size:13.5px;color:#6E7A70;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cab-logout{flex:none;min-height:44px}
+#view-cabinet .btn{min-height:48px}
+#view-cabinet .btn.small{min-height:44px}
+#view-cabinet .toggle{min-height:52px;align-items:center}
+#view-cabinet .toggle input{width:22px;height:22px;flex:none;accent-color:#17614a}
+#view-cabinet .about-grid{grid-template-columns:1fr}
+#view-cabinet .booking-item{padding:16px;border-radius:16px}
 </style>
 </head>
 <body>
@@ -765,8 +787,35 @@ footer b{font-family:var(--sans);color:var(--milk);font-size:15px}
     <div class="wrap">
       <div class="kicker">Личный кабинет</div>
       <h2 class="sec">Кабинет клиента</h2>
-      <p class="lead">Регистрация необязательная: заявки можно смотреть и переносить по номеру телефона, указанному при записи.</p>
-      <div class="about-grid" style="margin-top:26px">
+      <p class="lead">Вход по email и паролю: здесь ваши записи, переносы, избранное и настройки напоминаний.</p>
+      <div id="cabAuth" class="cab-auth">
+        <div class="cab-seg" role="tablist" aria-label="Вход или регистрация">
+          <button type="button" id="cabTabLogin" class="on">Вход</button>
+          <button type="button" id="cabTabReg">Регистрация</button>
+        </div>
+        <div id="cabLoginForm">
+          <div class="field"><label>Email</label><input class="inp" id="cabLoginEmail" type="email" autocomplete="username" placeholder="you@example.com"></div>
+          <div class="field"><label>Пароль</label><input class="inp" id="cabPassInp" type="password" autocomplete="current-password" placeholder="••••••••"></div>
+          <button class="btn cab-big" id="cabLoginBtn">Войти</button>
+          <p class="hint cab-auth-hint">Нет аккаунта? Нажмите «Регистрация» выше — это займёт минуту.</p>
+        </div>
+        <div id="cabRegForm" hidden>
+          <div class="field"><label>Имя</label><input class="inp" id="cabRegName" placeholder="Как обращаться"></div>
+          <div class="field"><label>Email *</label><input class="inp" id="cabRegEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+          <div class="field"><label>Телефон *</label><input class="inp" id="cabRegPhone" inputmode="tel" placeholder="+7 ___ ___-__-__"></div>
+          <div class="field"><label>Пароль *</label><input class="inp" id="cabRegPass" type="password" autocomplete="new-password" placeholder="Не короче 6 символов"></div>
+          <div class="field"><label>Повторите пароль</label><input class="inp" id="cabRegPass2" type="password" autocomplete="new-password" placeholder="••••••••"></div>
+          <button class="btn cab-big" id="cabRegBtn">Создать аккаунт</button>
+          <p class="hint cab-auth-hint">Регистрируясь, вы соглашаетесь с <a href="#" data-doc="privacy">политикой конфиденциальности</a>.</p>
+        </div>
+      </div>
+      <div id="cabApp" hidden>
+      <div class="cab-user">
+        <div class="cab-avatar" id="cabAvatar">?</div>
+        <div class="cab-user-meta"><b id="cabUserName">Мой кабинет</b><span id="cabUserEmail"></span></div>
+        <button type="button" class="btn small ghost cab-logout" id="cabLogout">Выйти</button>
+      </div>
+      <div class="about-grid" style="margin-top:18px">
         <div class="panel light">
           <b style="font-family:var(--serif);font-size:20px;color:var(--green2)">Мои данные</b>
           <div style="margin-top:14px">
@@ -800,6 +849,7 @@ footer b{font-family:var(--sans);color:var(--milk);font-size:15px}
           <h3 style="font-size:24px;margin:26px 0 14px">Избранные услуги</h3>
           <div id="myFavs"></div>
         </div>
+      </div>
       </div>
     </div>
   </section>
@@ -1150,8 +1200,6 @@ function renderGallery(){
     {src:'assets/studio-chair.jpg?v=2',w:1024,h:1280,cap:'Рабочее место мастера: бордовое кресло у зеркала с тёплой подсветкой'},
     {src:'assets/studio-wallpaper.jpg?v=2',w:1280,h:853,cap:'Детали пространства: ботанические обои и тёплые лампы у зеркала'},
     {src:'assets/studio-chair-detail.jpg?v=2',w:1254,h:1254,cap:'Детали: бордовая кожа кресла крупным планом'},
-    {src:'assets/hero-salon.jpg?v=2',w:960,h:1280,cap:'Зал студии: зеркало с тёплой подсветкой и кресло у окна'},
-    {src:'assets/mood-botanical.jpg?v=2',w:1200,h:1412,cap:'Настроение пространства: глубокая зелень и ботаника'},
   ];
   (DB.settings.galleryExtraUrls||[]).forEach(u=>items.push({src:u,w:1200,h:800,cap:'Из галереи студии'}));
   $('#galGrid').innerHTML=items.map((i,idx)=>'<figure class="gal" data-gi="'+idx+'" style="cursor:zoom-in"><img src="'+esc(i.src)+'" width="'+i.w+'" height="'+i.h+'" alt="'+esc(i.cap)+'" loading="lazy"><figcaption>'+esc(i.cap)+'</figcaption></figure>').join('');
@@ -1707,7 +1755,40 @@ function bookingCard(b,opts={}){
     +(opts.actions&&(canCancel||canReschedule)?'<div class="btn-row">'+(canReschedule?'<button class="btn small ghost" style="color:var(--green2);border-color:#b7a77f" data-resched="'+b.id+'">Перенести</button>':'')+(canCancel?'<button class="btn small ghost" style="color:var(--burgundy);border-color:#d8a7ad" data-cancel="'+b.id+'">Отменить</button>':'')+'</div>':'')
     +'</article>';
 }
+function cabAccount(){ try{ return JSON.parse(localStorage.getItem('dk_client_auth_v1')||'null'); }catch(e){ return null; } }
+function cabToken(){ return localStorage.getItem('dk_client_token')||''; }
+function clientAuthed(){ return serverMode?!!cabToken():(!!cabAccount()&&sessionStorage.getItem('dk_client_on')==='1'); }
+function cabApplyProfile(p){ prefs.client={name:p.name||'',phone:p.phone||'',email:p.email||'',telegram:p.telegram||''}; savePrefs(); }
+async function cabLoginReq(email,password){
+  if(serverMode){ const r=await apiPost({action:'clientLogin',email,password}).catch(()=>null); if(r&&r.ok){ localStorage.setItem('dk_client_token',r.token); return {ok:true,profile:r.profile}; } return {ok:false,error:(r&&r.error)||'Неверный email или пароль.'}; }
+  const acc=cabAccount();
+  if(!acc||acc.email!==email) return {ok:false,error:'Аккаунта с таким email на этом устройстве нет. Зарегистрируйтесь.'};
+  if((await dkHash(password))!==acc.passHash) return {ok:false,error:'Неверный пароль.'};
+  sessionStorage.setItem('dk_client_on','1');
+  return {ok:true,profile:{name:acc.name,phone:acc.phone,email:acc.email,telegram:acc.telegram}};
+}
+async function cabRegisterReq(d){
+  if(serverMode){ const r=await apiPost({action:'clientRegister',name:d.name,email:d.email,phone:d.phone,telegram:d.telegram||'',password:d.password}).catch(()=>null); if(r&&r.ok){ localStorage.setItem('dk_client_token',r.token); return {ok:true,profile:r.profile}; } return {ok:false,error:(r&&r.error)||'Не удалось создать аккаунт.'}; }
+  const acc={email:d.email,name:d.name,phone:d.phone,telegram:d.telegram||'',passHash:await dkHash(d.password),createdAt:new Date().toISOString()};
+  localStorage.setItem('dk_client_auth_v1',JSON.stringify(acc)); sessionStorage.setItem('dk_client_on','1');
+  return {ok:true,profile:{name:d.name,phone:d.phone,email:d.email,telegram:d.telegram||''}};
+}
+function cabLogout(){
+  if(serverMode&&cabToken()) apiPost({action:'clientLogout',token:cabToken()}).catch(()=>{});
+  localStorage.removeItem('dk_client_token'); sessionStorage.removeItem('dk_client_on');
+  renderCabinet(); const tl=document.querySelector('#cabTabLogin'); if(tl) tl.click();
+  toast('Вы вышли из кабинета.');
+}
 function renderCabinet(){
+  const authed=clientAuthed();
+  const authEl=$('#cabAuth'), appEl=$('#cabApp');
+  if(authEl) authEl.hidden=authed;
+  if(appEl) appEl.hidden=!authed;
+  if(!authed) return;
+  const avEl=$('#cabAvatar'); if(avEl) avEl.textContent=((prefs.client.name||'?').trim().charAt(0)||'?').toUpperCase();
+  const unEl=$('#cabUserName'); if(unEl) unEl.textContent=prefs.client.name||'Мой кабинет';
+  const ueEl=$('#cabUserEmail'); if(ueEl) ueEl.textContent=prefs.client.email||'';
+  const ceEl=$('#clEmail'); if(ceEl) ceEl.readOnly=true;
   $('#clName').value=prefs.client.name||''; $('#clPhone').value=prefs.client.phone||'';
   $('#clEmail').value=prefs.client.email||''; $('#clTg').value=prefs.client.telegram||'';
   $('#ntRemind24').checked=prefs.notify.remind24h!==false;
@@ -2176,9 +2257,40 @@ function bindStatic(){
   $$('[data-dirbook]').forEach(b=>b.onclick=()=>openBooking({directionId:b.dataset.dirbook}));
   $('#svcSearch').addEventListener('input',renderCatalog);
   $('#svcSub').addEventListener('change',e=>{catSub=e.target.value;renderCatalog();});
-  $('#clSave').onclick=()=>{
-    prefs.client={name:$('#clName').value.trim(),phone:$('#clPhone').value.trim(),email:$('#clEmail').value.trim(),telegram:$('#clTg').value.trim()};
-    savePrefs(); renderCabinet(); toast('Данные кабинета сохранены на этом устройстве.');
+  const cabSetTab=(reg)=>{
+    const l=$('#cabTabLogin'),r=$('#cabTabReg'),lf=$('#cabLoginForm'),rf=$('#cabRegForm');
+    if(l) l.classList.toggle('on',!reg); if(r) r.classList.toggle('on',reg);
+    if(lf) lf.hidden=reg; if(rf) rf.hidden=!reg;
+  };
+  const cabTL=$('#cabTabLogin'); if(cabTL) cabTL.onclick=()=>cabSetTab(false);
+  const cabTR=$('#cabTabReg'); if(cabTR) cabTR.onclick=()=>cabSetTab(true);
+  const cabLb=$('#cabLoginBtn'); if(cabLb) cabLb.onclick=async()=>{
+    const em=($('#cabLoginEmail')?.value||'').trim().toLowerCase(), pw=$('#cabPassInp')?.value||'';
+    if(!em||!pw){ toast('Введите email и пароль.','err'); return; }
+    const r=await cabLoginReq(em,pw);
+    if(!r.ok){ toast(r.error||'Не удалось войти.','err'); return; }
+    cabApplyProfile(r.profile); renderCabinet(); toast('С возвращением'+(r.profile.name?', '+r.profile.name:'')+'!');
+  };
+  const cabRb=$('#cabRegBtn'); if(cabRb) cabRb.onclick=async()=>{
+    const d={name:($('#cabRegName')?.value||'').trim(),email:($('#cabRegEmail')?.value||'').trim().toLowerCase(),phone:($('#cabRegPhone')?.value||'').trim(),password:$('#cabRegPass')?.value||''};
+    if(d.name.length<2){ toast('Укажите имя.','err'); return; }
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){ toast('Укажите корректный email.','err'); return; }
+    if(digits(d.phone).length<10){ toast('Укажите телефон полностью (10 цифр).','err'); return; }
+    if(d.password.length<6){ toast('Пароль должен быть не короче 6 символов.','err'); return; }
+    if(d.password!==($('#cabRegPass2')?.value||'')){ toast('Пароли не совпадают.','err'); return; }
+    const r=await cabRegisterReq(d);
+    if(!r.ok){ toast(r.error||'Не удалось создать аккаунт.','err'); return; }
+    cabApplyProfile(r.profile); renderCabinet(); toast('Аккаунт создан. Добро пожаловать, '+d.name+'!');
+  };
+  const cabLo=$('#cabLogout'); if(cabLo) cabLo.onclick=cabLogout;
+  $('#clSave').onclick=async()=>{
+    const prof={name:$('#clName').value.trim(),phone:$('#clPhone').value.trim(),email:$('#clEmail').value.trim(),telegram:$('#clTg').value.trim()};
+    if(prof.name.length<2){ toast('Укажите имя.','err'); return; }
+    if(digits(prof.phone).length<10){ toast('Укажите телефон полностью (10 цифр) — по нему связаны ваши записи.','err'); return; }
+    prefs.client=prof; savePrefs();
+    if(serverMode&&cabToken()){ const r=await apiPost({action:'clientUpdateProfile',token:cabToken(),patch:prof}).catch(()=>null); if(!r||!r.ok) toast('Профиль на сервере не обновился, проверьте соединение.','err'); }
+    else if(cabAccount()){ const acc=cabAccount(); acc.name=prof.name; acc.phone=prof.phone; acc.telegram=prof.telegram; localStorage.setItem('dk_client_auth_v1',JSON.stringify(acc)); }
+    renderCabinet(); toast('Данные кабинета сохранены.');
   };
   $('#pushOnBtn').onclick=async()=>{await subscribePush('client'); renderPushStatus();};
   $('#pushOffBtn').onclick=async()=>{await unsubscribePush();};

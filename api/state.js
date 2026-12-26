@@ -6,6 +6,7 @@
 // POST /api/state {action:'adminAuth', email, password} -> {ok, token} по ADMIN_EMAIL/ADMIN_PASSWORD
 // POST /api/state {action:'adminState'|'saveState'|'pushSend', adminToken} -> только с ADMIN_TOKEN
 // GET  /api/state?action=reminders -> cron: напоминания 24ч/2ч (CRON_SECRET)
+import { createHash, randomBytes } from 'node:crypto';
 import { hasDb, loadState, saveState } from '../lib/store.js';
 import { sendPush, publicPushConfig } from '../lib/push.js';
 
@@ -29,6 +30,12 @@ function readBody(req) {
     req.on('error', reject);
   });
 }
+function passHashOf(salt, pass) { return createHash('sha256').update(String(salt) + ':' + String(pass)).digest('hex'); }
+function clientProfile(rec) { return { name: rec.name || '', phone: rec.phone || '', email: rec.email || '', telegram: rec.telegram || '' }; }
+function findClientByToken(state, token) {
+  if (!token) return null;
+  return Object.values(state.clientAuth || {}).find((r) => r.sessionToken && r.sessionToken === token) || null;
+}
 function isAdmin(req, body) {
   const token = process.env.ADMIN_TOKEN;
   if (!token) return false;
@@ -44,6 +51,7 @@ function ensureState(s) {
   st.pushLog = Array.isArray(st.pushLog) ? st.pushLog : [];
   st.news = Array.isArray(st.news) ? st.news : [];
   st.clients = Array.isArray(st.clients) ? st.clients : [];
+  st.clientAuth = st.clientAuth && typeof st.clientAuth === 'object' ? st.clientAuth : {};
   st.telegramBindings = st.telegramBindings && typeof st.telegramBindings === 'object' ? st.telegramBindings : {};
   return st;
 }
@@ -310,6 +318,50 @@ export default async function handler(req, res) {
       }, patch.status === 'cancelled' ? 'client_cancelled' : 'client_rescheduled');
       await saveState(state);
       return send(res, 200, { ok: true, booking: { id: b.id, code: b.code, status: b.status, startsAt: b.startsAt } });
+    }
+
+    if (action === 'clientRegister') {
+      const email = String(body.email || '').trim().toLowerCase();
+      const password = String(body.password || '');
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return send(res, 400, { ok: false, error: 'Некорректный email.' });
+      if (password.length < 6) return send(res, 400, { ok: false, error: 'Пароль должен быть не короче 6 символов.' });
+      const state = ensureState(await loadState());
+      if (state.clientAuth[email]) return send(res, 409, { ok: false, error: 'Аккаунт с таким email уже есть. Войдите.' });
+      const salt = randomBytes(16).toString('hex');
+      const token = randomBytes(24).toString('hex');
+      state.clientAuth[email] = { email, name: String(body.name || '').slice(0, 80), phone: String(body.phone || '').slice(0, 40), telegram: String(body.telegram || '').slice(0, 60), salt, passHash: passHashOf(salt, password), sessionToken: token, createdAt: new Date().toISOString() };
+      await saveState(state);
+      return send(res, 200, { ok: true, token, profile: clientProfile(state.clientAuth[email]) });
+    }
+
+    if (action === 'clientLogin') {
+      const email = String(body.email || '').trim().toLowerCase();
+      const password = String(body.password || '');
+      const state = ensureState(await loadState());
+      const rec = state.clientAuth[email];
+      if (!rec || rec.passHash !== passHashOf(rec.salt, password)) return send(res, 401, { ok: false, error: 'Неверный email или пароль.' });
+      rec.sessionToken = randomBytes(24).toString('hex');
+      await saveState(state);
+      return send(res, 200, { ok: true, token: rec.sessionToken, profile: clientProfile(rec) });
+    }
+
+    if (action === 'clientLogout') {
+      const state = ensureState(await loadState());
+      const rec = findClientByToken(state, body.token);
+      if (rec) { rec.sessionToken = ''; await saveState(state); }
+      return send(res, 200, { ok: true });
+    }
+
+    if (action === 'clientUpdateProfile') {
+      const state = ensureState(await loadState());
+      const rec = findClientByToken(state, body.token);
+      if (!rec) return send(res, 401, { ok: false, error: 'Сессия истекла. Войдите снова.' });
+      const p = body.patch || {};
+      if (p.name) rec.name = String(p.name).slice(0, 80);
+      if (p.phone) rec.phone = String(p.phone).slice(0, 40);
+      if (p.telegram !== undefined) rec.telegram = String(p.telegram).slice(0, 60);
+      await saveState(state);
+      return send(res, 200, { ok: true, profile: clientProfile(rec) });
     }
 
     if (action === 'adminAuth') {
