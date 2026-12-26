@@ -541,6 +541,8 @@ footer b{font-family:var(--sans);color:var(--milk);font-size:15px}
 .bk-change-link:hover{color:var(--burgundy)}
 @media(max-width:640px){.modal h2{padding-right:42px}.modal-close{width:36px;height:36px}}
 @media(prefers-reduced-motion:reduce){.modal-close{transition:none}.modal-close:hover{transform:none}}
+/* R13.3: модалка записи по высоте контента (не во весь экран) */
+.modal-shell.fixh{height:auto;max-height:min(calc(100dvh - 92px),860px)}
 </style>
 </head>
 <body>
