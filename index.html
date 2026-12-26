@@ -617,6 +617,14 @@ footer b{font-family:var(--sans);color:var(--milk);font-size:15px}
 #view-cabinet .toggle input{width:22px;height:22px;flex:none;accent-color:#17614a}
 #view-cabinet .about-grid{grid-template-columns:1fr}
 #view-cabinet .booking-item{padding:16px;border-radius:16px}
+/* R17: сворачиваемые подгруппы внутри выбора услуги */
+.dd-grp{display:flex;flex-direction:column;gap:2px}
+.dd-group{display:flex;align-items:center;gap:8px;width:100%;background:#f7f0df;border:1px solid #eadfc6;border-radius:10px;padding:10px 12px;font-family:inherit;font-weight:700;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:#5a6a61;cursor:pointer;position:sticky;top:0;z-index:2;text-align:left}
+.dd-group-meta{margin-left:auto;font-weight:600;color:#98a29a;text-transform:none;letter-spacing:0;font-size:12.5px}
+.dd-gchev{flex:none;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+.dd-group.closed .dd-gchev{transform:rotate(-45deg)}
+.dd-group-items{display:flex;flex-direction:column;gap:2px;padding:3px 0 6px 12px}
+.dd-group-items .dd-opt-sub{display:none}
 </style>
 </head>
 <body>
@@ -1396,16 +1404,40 @@ function openDropdown(wrap,focusList){
   btn.setAttribute('aria-expanded','true');
   const search=p.querySelector('.dd-search');
   if(search){ search.focus(); }
-  else if(focusList){ const f=p.querySelector('.dd-opt.sel')||p.querySelector('.dd-opt'); if(f) f.focus(); }
+  else if(focusList){ const all=[...p.querySelectorAll('.dd-opt')]; const f=all.find(x=>x.classList.contains('sel')&&x.offsetParent!==null)||all.find(x=>x.offsetParent!==null)||p.querySelector('.dd-group'); if(f) f.focus(); }
 }
 function syncDropdown(sel){
   const wrap=sel.parentElement; if(!wrap||!wrap.classList.contains('dd')) return;
   const opts=DD_FMT[sel.id]||{}; const list=wrap.querySelector('.dd-list'); if(!list) return;
   const cur=sel.value;
-  list.innerHTML=[...sel.options].filter(o=>o.value!=='').map(o=>{
+  const optBtn=(o)=>{
     const inner=opts.formatOption?opts.formatOption(o):'<span class="dd-opt-main"><span class="dd-opt-title">'+esc(o.textContent)+'</span></span>';
     return '<button type="button" class="dd-opt'+(o.value===cur?' sel':'')+'" role="option" aria-selected="'+(o.value===cur)+'" data-ddval="'+esc(o.value)+'"><span class="tick" aria-hidden="true">✓</span>'+inner+'</button>';
-  }).join('');
+  };
+  const allOpts=[...sel.options].filter(o=>o.value!=='');
+  if(opts.groupBy){
+    const groups=[]; const byKey=new Map();
+    allOpts.forEach(o=>{ const k=opts.groupBy(o)||'Другое'; if(!byKey.has(k)){ const g={key:k,items:[]}; byKey.set(k,g); groups.push(g); } byKey.get(k).items.push(o); });
+    const so=sel.options[sel.selectedIndex];
+    const selKey=(so&&so.value)?opts.groupBy(so):null;
+    if(!wrap._ddClosed){ wrap._ddClosed=new Set(); groups.forEach((g,idx)=>{ const isOpen=selKey?(g.key===selKey):(idx===0); if(!isOpen) wrap._ddClosed.add(g.key); }); }
+    list.innerHTML=groups.map(g=>{
+      const closed=wrap._ddClosed.has(g.key);
+      const cnt=g.items.length; const wlabel=cnt+(cnt===1?' услуга':(cnt>=2&&cnt<=4)?' услуги':' услуг');
+      return '<div class="dd-grp"><button type="button" class="dd-group'+(closed?' closed':'')+'" data-grp="'+esc(g.key)+'"><span>'+esc(g.key)+'</span><span class="dd-group-meta">'+wlabel+'</span><span class="dd-gchev" aria-hidden="true"></span></button>'
+        +'<div class="dd-group-items"'+(closed?' hidden':'')+'>'+g.items.map(optBtn).join('')+'</div></div>';
+    }).join('');
+    list.querySelectorAll('.dd-group').forEach(hd=>hd.onclick=()=>{
+      const key=hd.dataset.grp; const itemsEl=hd.nextElementSibling;
+      const nowClosed=!hd.classList.contains('closed');
+      hd.classList.toggle('closed',nowClosed);
+      if(nowClosed) wrap._ddClosed.add(key); else wrap._ddClosed.delete(key);
+      const q=((wrap.querySelector('.dd-search')||{}).value||'').trim();
+      if(itemsEl) itemsEl.hidden=nowClosed&&!q;
+    });
+  }else{
+    list.innerHTML=allOpts.map(optBtn).join('');
+  }
   list.querySelectorAll('.dd-opt').forEach(b=>b.onclick=()=>pickDropdown(sel,b.dataset.ddval));
   const oSel=sel.options[sel.selectedIndex]; const btn=wrap.querySelector('.dd-btn');
   btn.querySelector('.dd-label').textContent=oSel?(opts.formatLabel?opts.formatLabel(oSel):oSel.textContent):'';
@@ -1434,7 +1466,7 @@ function enhanceSelect(sel,opts){
     btn.onclick=()=>{ if(wrap.classList.contains('open')) ddCloseOne(wrap); else openDropdown(wrap,false); };
     btn.onkeydown=e=>{ if(e.key==='ArrowDown'){ e.preventDefault(); openDropdown(wrap,true); } };
     panel.addEventListener('keydown',e=>{
-      const items=[...panel.querySelectorAll('.dd-opt')].filter(x=>x.style.display!=='none');
+      const items=[...panel.querySelectorAll('.dd-opt')].filter(x=>x.style.display!=='none'&&x.offsetParent!==null);
       const idx=items.indexOf(document.activeElement);
       if(e.key==='Escape'){ e.stopPropagation(); ddCloseOne(wrap); btn.focus(); }
       else if(e.key==='ArrowDown'){ e.preventDefault(); const n=items[Math.min(items.length-1,idx+1)]; if(n) n.focus(); }
@@ -1445,6 +1477,10 @@ function enhanceSelect(sel,opts){
     const sInp=panel.querySelector('.dd-search');
     if(sInp) sInp.oninput=()=>{ const q=sInp.value.trim().toLowerCase(); let vis=0;
       panel.querySelectorAll('.dd-opt').forEach(b=>{ const show=!q||b.textContent.toLowerCase().includes(q); b.style.display=show?'':'none'; if(show) vis++; });
+      panel.querySelectorAll('.dd-grp').forEach(g=>{ const hd=g.querySelector('.dd-group'), it=g.querySelector('.dd-group-items'); if(!hd||!it) return;
+        const any=[...it.querySelectorAll('.dd-opt')].some(x=>x.style.display!=='none');
+        hd.style.display=any?'':'none';
+        it.hidden=q?false:hd.classList.contains('closed'); });
       const em=panel.querySelector('.dd-empty'); if(em) em.hidden=vis>0; };
   }
   syncDropdown(sel);
@@ -1548,7 +1584,7 @@ function bindBooking(){
     const bkc=$('#bkToCatalog'); if(bkc) bkc.onclick=()=>{closeModal();showView('services');};
     $$('input[name="bkConsult"]').forEach(i=>i.onchange=readBookingStep);
     enhanceSelect($('#bkDir'),{formatOption:o=>'<span class="dd-opt-main"><span class="dd-opt-title">'+esc(o.textContent)+'</span></span><span class="dd-opt-meta">'+esc(o.dataset.count||'0')+' услуг</span>'});
-    enhanceSelect($('#bkSvc'),{search:true,searchPlaceholder:'Поиск услуги: каскад, укладка, airtouch…',
+    enhanceSelect($('#bkSvc'),{search:true,searchPlaceholder:'Поиск услуги: каскад, укладка, airtouch…',groupBy:o=>o.dataset.sub||'Другое',
       formatOption:o=>'<span class="dd-opt-main"><span class="dd-opt-sub">'+esc(o.dataset.sub||'')+'</span><span class="dd-opt-title">'+esc(o.dataset.title||o.textContent)+'</span></span><span class="dd-opt-meta">'+esc(o.dataset.dur||'')+' · '+esc(o.dataset.price||'')+(o.dataset.consult==='1'?'<br>сначала консультация':'')+'</span>',
       formatLabel:o=>o.dataset.title?(o.dataset.title+' · '+(o.dataset.dur||'')+' · '+(o.dataset.price||'')):o.textContent});
   }
