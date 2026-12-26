@@ -776,6 +776,29 @@ footer b{font-family:var(--sans);color:var(--milk);font-size:15px}
   .cab-next h3{font-size:22px}
 }
 
+
+/* R20: общий вход «Вход» — клиент и студия одной формой */
+.uni-login{max-width:440px;margin:2px auto 0}
+.uni-login h2{font-family:var(--serif);font-size:28px;color:var(--green2)}
+.uni-login .uni-sub{color:var(--text2);font-size:14.5px;line-height:1.55;margin:8px 0 18px}
+.uni-login .field label{font-weight:600;color:#33413a;font-size:14px}
+.uni-login .inp{min-height:50px;font-size:16px;border-radius:14px}
+.uni-login .pass-wrap{position:relative}
+.uni-login .pass-wrap .inp{padding-right:56px}
+.uni-login .cab-err{display:none;background:#fbe9e9;border:1px solid #e8b4b4;color:#8d2432;border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.5;margin:10px 0}
+.uni-login .cab-err.on{display:block}
+.uni-login .uni-remember{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--text2);line-height:1.45;margin:4px 0 14px;cursor:pointer}
+.uni-login .uni-remember input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--burgundy)}
+.uni-login .uni-big{width:100%;min-height:52px;font-size:16px}
+.uni-login .uni-links{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;margin-top:12px}
+.uni-login .uni-link{background:none;border:0;color:var(--burgundy);font-weight:600;font-size:14px;padding:8px 2px;min-height:44px}
+.uni-login .uni-link:hover{text-decoration:underline}
+.uni-login .uni-note{font-size:12.5px;color:var(--text2);line-height:1.55;margin-top:12px}
+.uni-login .uni-reset{margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
+.uni-login .uni-reset b{color:var(--green2)}
+.uni-login .uni-demo{margin-top:14px;background:#fdf6e3;border:1px solid #e3d3a3;color:#6b5a1f;border-radius:12px;padding:11px 13px;font-size:13px;line-height:1.55}
+#hdrLoginBtn{border:1px solid rgba(236,233,225,.45);font-weight:600}
+#hdrLoginBtn:hover{background:rgba(246,239,227,.14)}
 </style>
 </head>
 <body>
@@ -792,7 +815,7 @@ footer b{font-family:var(--sans);color:var(--milk);font-size:15px}
       <button data-nav="about">Обо мне</button>
       <button data-nav="gallery">Работы</button>
       <button data-nav="contacts">Контакты</button>
-      <button data-nav="cabinet">Кабинет</button>
+      <button type="button" data-nav="cabinet" data-unified-login id="hdrLoginBtn">Вход</button>
     </nav>
     <button class="btn small" id="hdrBook">Записаться</button>
     <button id="menuBtn" aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
@@ -809,6 +832,7 @@ footer b{font-family:var(--sans);color:var(--milk);font-size:15px}
         <div style="display:flex;gap:12px;flex-wrap:wrap">
           <button class="btn" data-book="">Записаться</button>
           <button class="btn ghost" data-nav="services">Посмотреть услуги</button>
+          <button type="button" class="btn ghost" data-unified-login>Вход</button>
         </div>
       </div>
       <figure class="hero-photo">
@@ -1218,7 +1242,7 @@ footer b{font-family:var(--sans);color:var(--milk);font-size:15px}
     <nav style="margin-top:16px;display:flex;gap:20px;flex-wrap:wrap;align-items:center" aria-label="Разделы сайта">
       <button class="flink" data-nav="directions">Направления</button><button class="flink" data-nav="services">Услуги</button><button class="flink" data-nav="about">Обо мне</button><button class="flink" data-nav="gallery">Работы</button><button class="flink" data-nav="contacts">Контакты</button><button class="flink" data-doc="privacy">Политика конфиденциальности</button><button class="flink" data-doc="offer">Публичная оферта</button>
     </nav>
-    <div style="margin-top:18px"><button class="btn small ghost" data-open-admin>Кабинет Оксаны</button></div>
+    <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button type="button" class="btn small ghost" data-open-admin data-unified-login>Вход</button><span class="hint" style="color:#b9c9bf">Один вход — для клиента и для студии (Оксаны)</span></div>
   </div>
 </footer>
 
@@ -1675,6 +1699,146 @@ function openSectionModal(viewId){
 }
 function openCabinetModal(){ if(movedSection) restoreMoved(); renderCabinet(); openSectionModal('view-cabinet'); }
 function openAdminModal(){ if(movedSection) restoreMoved(); renderAdmin(); openSectionModal('view-admin'); }
+function syncEntryLoginButtons(){
+  try{
+    const label=adminAuthed?'Студия':(clientAuthed()?'Кабинет':'Вход');
+    $$('[data-unified-login]').forEach(b=>{ if(b.textContent!==label) b.textContent=label; });
+  }catch(e){}
+}
+function openEntryLogin(){
+  const nav=$('#mainNav'); if(nav){ nav.classList.remove('open'); const mb=$('#menuBtn'); if(mb) mb.setAttribute('aria-expanded','false'); }
+  if(adminAuthed){ openAdminModal(); return; }
+  if(clientAuthed()){ openCabinetModal(); return; }
+  openUnifiedLogin();
+}
+function uniEye(btnId,inpId){
+  const b=document.getElementById(btnId), inp=document.getElementById(inpId); if(!b||!inp) return;
+  b.onclick=()=>{ const show=inp.type==='password'; inp.type=show?'text':'password'; b.textContent=show?'◎':'◉'; b.setAttribute('aria-label',show?'Скрыть пароль':'Показать пароль'); };
+}
+function openUnifiedLogin(){
+  if(movedSection) restoreMoved();
+  const box=$('#modalBox'); if(!box) return;
+  box.classList.remove('wide');
+  const setupDemo=dkSetupMode();
+  const sub=setupDemo
+    ?'Первый вход в демо-режиме: придумайте email и пароль Оксаны (студии). Пароль — не короче 6 символов, повторите его ниже.'
+    :'Один вход — для клиента и для студии. Укажите email или телефон и пароль: система сама откроет нужный кабинет.';
+  box.innerHTML='<div class="uni-login">'
+    +'<h2>Вход</h2>'
+    +'<p class="uni-sub" id="uniSub">'+esc(sub)+'</p>'
+    +'<div class="field"><label for="uniId">Email или телефон</label><input class="inp" id="uniId" type="text" autocomplete="username" inputmode="email" placeholder="you@example.com или +7..."></div>'
+    +'<div class="field"><label for="uniPass">Пароль</label><div class="pass-wrap"><input class="inp" id="uniPass" type="password" autocomplete="current-password" placeholder="••••••••"><button type="button" class="pass-eye" id="uniEyeBtn" aria-label="Показать пароль">◉</button></div></div>'
+    +'<div class="field" id="uniPass2Wrap"'+(setupDemo?'':' hidden')+'><label for="uniPass2">Повторите пароль</label><input class="inp" id="uniPass2" type="password" autocomplete="new-password" placeholder="••••••••"></div>'
+    +'<div id="uniErr" class="cab-err" role="alert"></div>'
+    +'<label class="uni-remember"><input type="checkbox" id="uniRemember" checked><span>Запомнить меня на этом устройстве (для клиента)</span></label>'
+    +'<button type="button" class="btn uni-big" id="uniLoginBtn">'+(setupDemo?'Создать доступ и войти':'Войти')+'</button>'
+    +(setupDemo?'<div class="uni-demo">Демо-режим этого браузера: доступ студии создаётся здесь и хранится только в этом браузере. На боевом сервере вход Оксаны задаётся переменными ADMIN_EMAIL и ADMIN_PASSWORD в Vercel.</div>':'')
+    +'<div class="uni-links"><button type="button" class="uni-link" id="uniToReg">Нет аккаунта? Регистрация</button><button type="button" class="uni-link" id="uniForgotBtn">Забыли пароль?</button></div>'
+    +'<div class="uni-reset" id="uniResetBox" hidden>'
+    +'<b>Восстановление пароля клиента</b>'
+    +'<p class="hint" style="margin:6px 0 12px">Код придёт тем способом доставки, который настроит студия. Пароль Оксаны (студии) на сервере меняется сменой ADMIN_PASSWORD в Vercel.</p>'
+    +'<div class="field"><label for="uniResetId">Email или телефон</label><input class="inp" id="uniResetId" type="text" autocomplete="username" placeholder="you@example.com"></div>'
+    +'<button type="button" class="btn small" id="uniResetReqBtn">Получить код</button>'
+    +'<div class="field" style="margin-top:12px"><label for="uniResetCode">Код из письма</label><input class="inp" id="uniResetCode" inputmode="numeric" autocomplete="one-time-code" placeholder="6 цифр"></div>'
+    +'<div class="field"><label for="uniResetPass">Новый пароль</label><div class="pass-wrap"><input class="inp" id="uniResetPass" type="password" autocomplete="new-password" placeholder="Не короче 8 символов"><button type="button" class="pass-eye" id="uniResetEyeBtn" aria-label="Показать пароль">◉</button></div></div>'
+    +'<div class="field"><label for="uniResetPass2">Повторите пароль</label><input class="inp" id="uniResetPass2" type="password" autocomplete="new-password" placeholder="••••••••"></div>'
+    +'<div id="uniResetMsg" class="cab-err" role="alert"></div>'
+    +'<button type="button" class="btn small" id="uniResetConfirmBtn">Установить новый пароль</button>'
+    +'</div>'
+    +(setupDemo?'':'<p class="uni-note">Выбирать роль не нужно: если email и пароль совпадут с доступом студии — откроется кабинет Оксаны; если с аккаунтом клиента — ваш кабинет. Доступ студии на сервере задаётся ADMIN_EMAIL / ADMIN_PASSWORD в Vercel.</p>')
+    +'</div>';
+  syncModalChrome(); openModal();
+  uniEye('uniEyeBtn','uniPass'); uniEye('uniResetEyeBtn','uniResetPass');
+  const lb=$('#uniLoginBtn'); if(lb) lb.onclick=()=>uniLoginSubmit();
+  ['uniId','uniPass','uniPass2'].forEach(fid=>{ const el=document.getElementById(fid); if(el) el.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); uniLoginSubmit(); } }); });
+  const trg=$('#uniToReg'); if(trg) trg.onclick=()=>{ openCabinetModal(); const rt=document.querySelector('#cabTabReg'); if(rt) rt.click(); const nm=$('#cabRegName'); if(nm) setTimeout(()=>nm.focus({preventScroll:true}),40); };
+  const fg=$('#uniForgotBtn'); if(fg) fg.onclick=()=>{ const b=$('#uniResetBox'); if(!b) return; b.hidden=!b.hidden; const idEl=$('#uniResetId'); if(idEl&&!b.hidden&&!idEl.value) idEl.value=$('#uniId')?.value||''; if(idEl&&!b.hidden) idEl.focus(); };
+  const showR=(m)=>{ const el=$('#uniResetMsg'); if(el){ el.textContent=m||''; el.classList.toggle('on',!!m); } };
+  const rq=$('#uniResetReqBtn'); if(rq) rq.onclick=async()=>{
+    const id=($('#uniResetId')?.value||'').trim();
+    if(!id){ showR('Укажите email или телефон аккаунта.'); return; }
+    rq.disabled=true;
+    const r=await cabResetRequest(id); rq.disabled=false;
+    if(!r.ok){ showR(r.error||'Не удалось запросить код.'); return; }
+    let msg=r.message||'Код восстановления запрошен.';
+    if(r.demoCode) msg+=' Код для демо: '+r.demoCode;
+    else if(r.delivery&&r.delivery.delivered===false) msg+=' Доставка кодов сейчас не настроена на сервере, поэтому письмо могло не прийти. Обратитесь в студию.';
+    showR(msg); toast(msg);
+  };
+  const rcB=$('#uniResetConfirmBtn'); if(rcB) rcB.onclick=async()=>{
+    const id=($('#uniResetId')?.value||'').trim(), code=$('#uniResetCode')?.value||'';
+    const p1=$('#uniResetPass')?.value||'', p2=$('#uniResetPass2')?.value||'';
+    if(!id||!code){ showR('Укажите аккаунт и код из письма.'); return; }
+    if(p1.length<8){ showR('Новый пароль должен быть не короче 8 символов.'); return; }
+    if(p1!==p2){ showR('Новые пароли не совпадают.'); return; }
+    rcB.disabled=true;
+    const r=await cabResetConfirm(id,code,p1); rcB.disabled=false;
+    if(!r.ok){ showR(r.error||'Не удалось восстановить пароль.'); return; }
+    showR(''); const rb=$('#uniResetBox'); if(rb) rb.hidden=true;
+    const pwEl=$('#uniPass'); if(pwEl) pwEl.value=p1;
+    const idEl=$('#uniId'); if(idEl) idEl.value=id;
+    toast('Пароль изменён. Войдите с новым паролем.');
+  };
+  setTimeout(()=>{ const el=$('#uniId'); if(el) el.focus({preventScroll:true}); },40);
+}
+async function uniLoginSubmit(){
+  const errEl=$('#uniErr');
+  const show=(m)=>{ if(errEl){ errEl.textContent=m||''; errEl.classList.toggle('on',!!m); } };
+  const id=($('#uniId')?.value||'').trim(), pw=$('#uniPass')?.value||'';
+  const remember=!$('#uniRemember')||$('#uniRemember').checked;
+  if(!id||!pw){ show('Введите email или телефон и пароль.'); return; }
+  if(id.includes('@')&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(id)){ show('Проверьте формат email.'); return; }
+  if(!id.includes('@')&&digits(id).length<10){ show('Введите телефон полностью или email.'); return; }
+  const btn=$('#uniLoginBtn'); if(btn){ btn.disabled=true; btn.textContent='Входим…'; }
+  const done=()=>{ const b=$('#uniLoginBtn'); if(b){ b.disabled=false; b.textContent=dkSetupMode()?'Создать доступ и войти':'Войти'; } };
+  const prevAdminToken=sessionStorage.getItem('dk_admin_token')||'';
+  try{
+    if(dkSetupMode()){
+      if(!id.includes('@')){ show('В демо-режиме доступ студии ещё не создан. Для входа студии укажите email и придумайте пароль; для клиентского аккаунта воспользуйтесь регистрацией ниже.'); done(); return; }
+      const pw2=$('#uniPass2')?.value||'';
+      if(pw.length<6){ show('Пароль студии: не короче 6 символов.'); done(); return; }
+      if(pw!==pw2){ show('Пароли не совпадают. Повторите пароль в поле ниже.'); done(); return; }
+      DB.settings.adminEmail=id.toLowerCase(); DB.settings.adminPassHash=await dkHash(pw);
+      await saveDB('admin-setup-unified');
+      adminAuthed=true; syncEntryLoginButtons();
+      openAdminModal(); toast('Доступ в кабинет создан. Добро пожаловать в кабинет студии.'); return;
+    }
+    if(serverMode){
+      if(id.includes('@')){
+        const ra=await apiPost({action:'adminAuth',email:id.toLowerCase(),password:pw}).catch(()=>null);
+        if(ra&&ra.ok&&ra.token){
+          sessionStorage.setItem('dk_admin_token',ra.token);
+          const okL=await loadAdminState();
+          if(okL){ adminAuthed=true; syncEntryLoginButtons(); openAdminModal(); toast('Добро пожаловать в кабинет студии.'); return; }
+          sessionStorage.removeItem('dk_admin_token');
+        }
+      }
+      const rc=await cabLoginReq(id,pw,remember);
+      if(rc.ok){ cabApplyProfile(rc.profile); cabTab='home'; syncEntryLoginButtons(); openCabinetModal(); toast('С возвращением'+(rc.profile.name?', '+rc.profile.name:'')+'!'); return; }
+      if(id.includes('@')){
+        sessionStorage.setItem('dk_admin_token',pw);
+        const okL2=await loadAdminState();
+        if(okL2){ adminAuthed=true; syncEntryLoginButtons(); openAdminModal(); toast('Добро пожаловать в кабинет студии.'); return; }
+        sessionStorage.removeItem('dk_admin_token');
+      }
+      if(prevAdminToken) sessionStorage.setItem('dk_admin_token',prevAdminToken);
+      let msg=(rc.error||'Неверный email/телефон или пароль.');
+      if(id.includes('@')) msg+=' Если это вход Оксаны: доступ студии на сервере задаётся переменными ADMIN_EMAIL и ADMIN_PASSWORD в Vercel — если они не заданы или пароль другой, вход студии не сработает.';
+      show(msg); toast(msg,'err'); done(); return;
+    }
+    if(id.includes('@')){
+      const em=(DB.settings.adminEmail||'').toLowerCase();
+      if(em&&id.toLowerCase()===em&&(await dkHash(pw))===DB.settings.adminPassHash){
+        adminAuthed=true; syncEntryLoginButtons(); openAdminModal(); toast('Добро пожаловать в кабинет студии.'); return;
+      }
+    }
+    const rc2=await cabLoginReq(id,pw,remember);
+    if(rc2.ok){ cabApplyProfile(rc2.profile); cabTab='home'; syncEntryLoginButtons(); openCabinetModal(); toast('С возвращением'+(rc2.profile.name?', '+rc2.profile.name:'')+'!'); return; }
+    show(rc2.error||'Неверный email/телефон или пароль.');
+  }catch(e){ show('Не удалось войти. Попробуйте ещё раз.'); }
+  done();
+}
+
 function openModal(){
   syncModalChrome();
   const b=$('#modalBox'); if(b) b.scrollTop=0;
@@ -2761,6 +2925,7 @@ function renderCabinetNow(){
   if(mb&&document.activeElement!==mb) mb.value=cabSvcQuery;
 }
 function renderCabinet(){
+  syncEntryLoginButtons();
   renderCabinetNow();
   if(serverMode&&clientAuthed()) refreshCabinetFromServer(false).then(changed=>{ if(changed) renderCabinetNow(); });
 }
@@ -3009,7 +3174,7 @@ function renderAdminTabs(){
   if(act) act.innerHTML='<button id="adminRefresh" class="adm-util" title="Перечитать данные">⟳ Обновить</button><button id="adminLogout" class="adm-util danger">Выйти</button>';
   $$('#adminTabs [data-atab]').forEach(b=>b.onclick=()=>{adminTab=b.dataset.atab;renderAdmin(); const mb=$('#modalBox'); if(mb) mb.scrollTop=0;});
   const rf=$('#adminRefresh'); if(rf) rf.onclick=async()=>{ if(serverMode&&adminAuthed) await loadAdminState(); renderAdmin(); toast('Данные обновлены.'); };
-  const lo=$('#adminLogout'); if(lo) lo.onclick=()=>{adminAuthed=false;sessionStorage.removeItem('dk_admin_token');$('#adminApp').style.display='none';$('#adminLoginBox').style.display='block';syncLoginBox();toast('Вы вышли из кабинета.');};
+  const lo=$('#adminLogout'); if(lo) lo.onclick=()=>{adminAuthed=false;sessionStorage.removeItem('dk_admin_token');$('#adminApp').style.display='none';$('#adminLoginBox').style.display='block';syncLoginBox();syncEntryLoginButtons();toast('Вы вышли из кабинета.');};
 }
 async function loadAdminState(){
   const tok=sessionStorage.getItem('dk_admin_token')||'';
@@ -3018,6 +3183,7 @@ async function loadAdminState(){
   return false;
 }
 function renderAdmin(){
+  syncEntryLoginButtons();
   if(!adminAuthed){ $('#adminApp').style.display='none'; $('#adminLoginBox').style.display='block'; syncLoginBox(); return; }
   $('#adminLoginBox').style.display='none'; $('#adminApp').style.display='block';
   renderAdminTabs();
@@ -3381,7 +3547,7 @@ $('#overlay').addEventListener('click',e=>{if(e.target.id==='overlay') closeModa
 /* ---------- init ---------- */
 function bindStatic(){
   const mc=$('#modalClose'); if(mc) mc.onclick=closeModal;
-  $$('[data-nav]').forEach(b=>b.onclick=()=>{ if(b.dataset.nav==='cabinet') openCabinetModal(); else if(b.dataset.nav==='admin') openAdminModal(); else showView(b.dataset.nav); });
+  $$('[data-nav]').forEach(b=>b.onclick=()=>{ if(b.dataset.nav==='cabinet') openEntryLogin(); else if(b.dataset.nav==='admin') openAdminModal(); else showView(b.dataset.nav); });
   $$('.brand[data-nav]').forEach(b=>b.onclick=(e)=>{e.preventDefault();showView('home');});
   $$('[data-goto]').forEach(b=>b.onclick=()=>{showView('home'); setTimeout(()=>document.getElementById(b.dataset.goto)?.scrollIntoView({behavior:'smooth'}),60);});
   $('#hdrBook').onclick=()=>openBooking({});
@@ -3389,6 +3555,7 @@ function bindStatic(){
   const cabTg=$('#cabTgBtn'); if(cabTg) cabTg.onclick=()=>openTelegramBind();
   const ctgBtn=$('#contactTg'); if(ctgBtn) ctgBtn.onclick=()=>openTelegramBind();
   const fa=$('[data-open-admin]'); if(fa) fa.onclick=()=>openAdminModal();
+  $$('[data-unified-login]').forEach(b=>b.onclick=()=>openEntryLogin());
   $$('[data-book]').forEach(b=>b.onclick=()=>openBooking({serviceId:b.dataset.book||undefined}));
   $$('[data-dirbook]').forEach(b=>b.onclick=()=>openBooking({directionId:b.dataset.dirbook}));
   $('#svcSearch').addEventListener('input',renderCatalog);
