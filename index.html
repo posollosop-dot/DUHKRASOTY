@@ -637,6 +637,145 @@ footer b{font-family:var(--sans);color:var(--milk);font-size:15px}
 #cabLogout:hover{background:#f9ecec}
 .cab-logout:hover{background:#f9ecec}
 .cabinet-sec .booking-item h4,.cabinet-sec .booking-item p{overflow-wrap:break-word}
+/* R19: премиальный кабинет клиента */
+.cabinet-sec .wrap{max-width:800px}
+.cab-auth2{background:#fffdf9;border:1px solid #e0d3b4;border-radius:22px;overflow:hidden;box-shadow:0 18px 44px rgba(16,51,41,.13);margin-top:22px}
+.cab-auth-top{background:linear-gradient(135deg,var(--green2),#174434 58%,#2a5b45);color:var(--milk);padding:26px 24px 22px}
+.cab-brandrow{display:flex;align-items:center;gap:14px}
+.cab-mono{width:52px;height:52px;flex:none;border-radius:16px;background:rgba(246,239,227,.12);border:1px solid rgba(246,239,227,.35);display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:.06em;color:var(--milk)}
+.cab-auth-top h3{font-size:26px;line-height:1.15;color:var(--milk)}
+.cab-auth-top p{color:#cfe0d4;font-size:14px;margin-top:4px}
+.cab-auth-body{padding:22px 24px 24px}
+.cabinet-sec .pass-wrap{position:relative}
+.cabinet-sec .pass-wrap .inp{padding-right:56px}
+.pass-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:12px;background:#f3ecdb;color:var(--green2);font-size:18px;line-height:1}
+.pass-eye:hover{background:#eadfc6}
+.cab-check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45;color:#42544b;margin:12px 0;cursor:pointer}
+.cab-check input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--emerald)}
+.cab-check a{color:var(--burgundy);text-decoration:underline;text-underline-offset:2px}
+.cab-err{display:none;background:#fbe9e9;border:1px solid #e8b4b4;color:#8d2432;border-radius:12px;padding:11px 13px;font-size:13.5px;margin:10px 0}
+.cab-err.on{display:block}
+.cab-forgot{background:none;border:0;color:var(--burgundy);font-weight:700;font-size:13.5px;padding:8px 4px;min-height:36px}
+.cab-resetbox{background:#f7f0df;border:1px solid #e0d3b4;border-radius:16px;padding:16px;margin-top:14px}
+.cab-socials{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.cab-social{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;border-radius:14px;border:1px solid #d9cdb2;background:#fff;color:var(--green2);font-weight:800;font-size:14.5px}
+.cab-social .cab-soon{font-size:10.5px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;background:#efe5cf;color:#7c5a36;border-radius:999px;padding:3px 8px}
+.cab-social:hover{border-color:#b7a77f;background:#fffdf7}
+.cab-or{display:flex;align-items:center;gap:12px;color:#8a968d;font-size:12px;text-transform:uppercase;letter-spacing:.08em;margin:18px 0 2px}
+.cab-or:before,.cab-or:after{content:'';height:1px;background:#e3d5b8;flex:1}
+.cab-shell{margin-top:18px}
+.cab-head{background:linear-gradient(135deg,var(--green2),#174434 60%,#275946);color:var(--milk);border-radius:22px;padding:20px;display:flex;gap:14px;align-items:center;box-shadow:0 16px 38px rgba(16,51,41,.22)}
+.cab-head .cab-avatar{width:56px;height:56px;border-radius:18px;background:var(--burgundy);color:#fff;font-size:24px;border:2px solid rgba(246,239,227,.4);background-size:cover;background-position:center;overflow:hidden}
+.cab-head-meta{flex:1;min-width:0}
+.cab-head-meta .cab-greet{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#b9c9bf;font-weight:800}
+.cab-head-meta b{display:block;font-size:21px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cab-head-meta span{display:block;font-size:13.5px;color:#cfe0d4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cab-iconbtn{position:relative;flex:none;width:48px;height:48px;border-radius:14px;border:1px solid rgba(246,239,227,.35);background:rgba(246,239,227,.1);color:var(--milk);font-size:20px}
+.cab-iconbtn:hover{background:rgba(246,239,227,.2)}
+.cab-unread{position:absolute;top:-6px;right:-6px;min-width:21px;height:21px;border-radius:999px;background:#c0392b;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 5px;border:2px solid var(--green2)}
+.cab-head .cab-logout{flex:none;color:#ffd9de;border-color:rgba(255,217,222,.45);background:rgba(255,255,255,.06)}
+.cab-head .cab-logout:hover{background:rgba(255,255,255,.14)}
+.cab-nav{position:sticky;top:10px;z-index:20;display:flex;gap:6px;background:rgba(255,253,249,.96);border:1px solid #e0d3b4;border-radius:18px;padding:6px;margin-top:14px;box-shadow:0 10px 26px rgba(25,40,32,.08);overflow-x:auto;scrollbar-width:none}
+.cab-nav::-webkit-scrollbar{display:none}
+.cab-nav button{flex:1 0 auto;border:0;background:transparent;color:#5a6a61;font-weight:700;font-size:13.5px;border-radius:13px;padding:10px 14px;min-height:46px;white-space:nowrap;position:relative}
+.cab-nav button.on{background:var(--green2);color:#fff}
+.cab-nav .cab-navbadge{display:inline-flex;min-width:20px;height:20px;border-radius:999px;background:#c0392b;color:#fff;font-size:11px;align-items:center;justify-content:center;margin-left:5px;padding:0 5px;vertical-align:2px}
+.cab-page{padding-top:6px;animation:cabFade .18s ease-out}
+@keyframes cabFade{from{opacity:.4;transform:translateY(3px)}to{opacity:1;transform:none}}
+.cab-h3{font-size:20px;margin:24px 0 12px;color:var(--green2)}
+.cab-h3:first-child{margin-top:18px}
+.cab-next{background:#fffdf9;border:1px solid #e0d3b4;border-left:6px solid var(--burgundy);border-radius:20px;padding:22px;box-shadow:0 14px 34px rgba(25,40,32,.10)}
+.cab-next .cab-next-kicker{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--burgundy);font-weight:800}
+.cab-next h3{font-size:25px;line-height:1.15;color:var(--green2);margin:6px 0 4px}
+.cab-next-when{font-size:18px;font-weight:800;color:var(--ink)}
+.cab-sectioncard{background:#fffdf9;border:1px solid #e0d3b4;border-radius:20px;padding:20px;box-shadow:0 10px 26px rgba(25,40,32,.07)}
+.cab-empty{background:#fffdf9;border:1px dashed #cbbd97;border-radius:20px;overflow:hidden}
+.cab-empty img{width:100%;height:150px;object-fit:cover;object-position:center 35%}
+.cab-empty-in{padding:20px}
+.cab-empty-in h3{font-size:21px;color:var(--green2);margin-bottom:6px}
+.cab-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.cab-stat{background:#fffdf9;border:1px solid #e0d3b4;border-radius:16px;padding:15px 14px}
+.cab-stat b{display:block;font-size:27px;line-height:1;color:var(--green2)}
+.cab-stat span{font-size:12px;color:#7a857c;line-height:1.3;display:block;margin-top:5px}
+.cab-cardbtn{width:100%;text-align:left;background:#fffdf9;border:1px solid #e0d3b4;border-radius:18px;padding:17px 18px;margin-bottom:12px;color:var(--ink);box-shadow:0 8px 20px rgba(25,40,32,.05)}
+.cab-cardbtn:hover{border-color:#b7a77f}
+.cab-cardbtn h4{font-size:17px;color:var(--green2);margin-bottom:3px}
+.cab-seg2{display:flex;background:#f1e9d8;border-radius:999px;padding:4px;margin:16px 0 16px;max-width:420px}
+.cab-seg2 button{flex:1;border:0;background:transparent;color:#5a6a61;font-weight:700;font-size:14.5px;padding:11px;border-radius:999px;min-height:44px}
+.cab-seg2 button.on{background:var(--green2);color:#fff}
+.cabinet-sec .booking-item{border-radius:18px}
+.cab-booking-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+.cab-cal-head{display:flex;align-items:center;gap:8px;margin:16px 0 12px}
+.cab-cal-head h3{flex:1;text-align:center;font-size:19px;color:var(--green2)}
+.cab-cal-btn{width:46px;height:46px;border-radius:13px;border:1px solid #d9cdb2;background:#fffdf9;color:var(--green2);font-size:19px;font-weight:800}
+.cab-cal{min-width:0}
+.cab-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cab-cal-dow{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#8a968d;text-align:center;padding:6px 0}
+.cab-cal-cell{position:relative;min-height:56px;border:1px solid #e3d5b8;background:#fffdf9;border-radius:13px;color:var(--ink);font-size:15px;font-weight:700;padding:7px 4px 16px}
+.cab-cal-cell:hover{border-color:#b7a77f}
+.cab-cal-cell.out{opacity:.35}
+.cab-cal-cell.today{outline:2px solid var(--wood);outline-offset:-2px}
+.cab-cal-cell.sel{background:var(--green2);color:#fff;border-color:var(--green2)}
+.cab-cal-dots{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center;gap:3px}
+.cab-cal-dots i{width:7px;height:7px;border-radius:50%;background:var(--burgundy)}
+.cab-cal-dots i.ok{background:var(--emerald2)}
+.cab-cal-dots i.wait{background:#d99a16}
+.cab-cal-dots i.bad{background:#9b2c1c}
+.cab-week{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.cab-week .cab-cal-cell{min-height:76px}
+.cab-notif{display:flex;gap:12px;width:100%;text-align:left;background:#fffdf9;border:1px solid #e0d3b4;border-left:5px solid #d8c9a4;border-radius:16px;padding:15px 16px;margin-bottom:10px;color:var(--ink);min-height:56px}
+.cab-notif.unread{border-left-color:var(--burgundy);background:#fffaf0}
+.cab-notif-ic{flex:none;width:40px;height:40px;border-radius:12px;background:#f1e9d8;display:flex;align-items:center;justify-content:center;font-size:18px}
+.cab-notif b{color:var(--green2);font-size:15px}
+.cab-notif p{font-size:13.5px;color:#55645b;line-height:1.45;margin-top:2px}
+.cab-notif time{font-size:12px;color:#98a29a;display:block;margin-top:5px}
+.cab-svcrow{display:flex;gap:14px;align-items:flex-start;background:#fffdf9;border:1px solid #e0d3b4;border-radius:18px;padding:17px;margin-bottom:11px}
+.cab-svcrow-main{flex:1;min-width:0}
+.cab-svcrow h4{font-size:17px;color:var(--green2)}
+.cab-svcrow p{font-size:13.5px;color:#68766d;line-height:1.45;margin-top:3px}
+.cab-fav{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid #d9cdb2;background:#fff;color:#a08b5f;font-size:19px}
+.cab-fav.on{color:var(--burgundy);border-color:#d8a7ad;background:#f9ecec}
+.cab-verified{color:#145c2e;background:#e2f4e7}
+.cab-pending{color:#71450e;background:#fbecd9}
+.cab-session{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#fff;border:1px solid #e6dcc4;border-radius:14px;padding:12px 14px;margin-bottom:9px}
+.cab-session small{color:#7a857c;display:block;line-height:1.4}
+.cab-danger{background:#fff7f7;border:1px solid #e5b8bc;border-radius:18px;padding:18px}
+.cab-sheetwrap{position:fixed;inset:0;z-index:130;background:rgba(5,18,14,.62);display:flex;align-items:flex-end;justify-content:center;padding:14px}
+.cab-sheetwrap[hidden]{display:none!important}
+.cab-sheet{background:#fffdf9;color:var(--ink);width:min(620px,100%);max-height:calc(100dvh - 28px);overflow-y:auto;border-radius:22px;padding:24px;box-shadow:var(--shadow);animation:cabSheetIn .18s ease-out}
+@keyframes cabSheetIn{from{opacity:.5;transform:translateY(10px)}to{opacity:1;transform:none}}
+.cab-sheet h2{font-size:24px;color:var(--green2)}
+.cab-sheet .sub{color:#68766d;font-size:14px;margin-bottom:16px}
+.cab-reason{display:flex;gap:11px;align-items:flex-start;border:1px solid #e0d3b4;background:#fff;border-radius:14px;padding:13px 14px;margin-bottom:9px;cursor:pointer;font-size:14.5px;min-height:50px}
+.cab-reason input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--burgundy)}
+.cab-reason:has(input:checked){border-color:var(--burgundy);background:#fdf1f1}
+.cab-unread[hidden],.cab-navbadge[hidden]{display:none!important}
+.cab-navlabel-short{display:none}
+@media(max-width:760px){.cab-navlabel{display:none}.cab-navlabel-short{display:inline}.cab-head-meta b{font-size:17px}}
+.cab-timeline{border-left:2px solid #e3d5b8;margin:14px 0 4px 6px;padding-left:18px}
+.cab-timeline div{position:relative;padding-bottom:13px;font-size:13.5px;color:#42544b}
+.cab-timeline div:before{content:'';position:absolute;left:-24px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--emerald2);border:2px solid #fffdf9;box-shadow:0 0 0 1px #cfe0d4}
+.cab-docs-item{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid #e6dcc4;background:#fff;border-radius:14px;padding:13px 15px;margin-bottom:9px}
+@media(max-width:760px){
+  .cabinet-sec .wrap{max-width:none}
+  .cab-auth-body{padding:18px 16px 20px}
+  .cab-auth-top{padding:22px 18px 18px}
+  .cab-head{padding:16px;border-radius:18px}
+  .cab-head .cab-logout{display:none}
+  .cab-nav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));top:auto;margin:0;border-radius:20px;padding:6px;z-index:40;box-shadow:0 16px 38px rgba(16,51,41,.28)}
+  .cab-nav button{flex:1 1 0;padding:8px 3px;min-height:58px;font-size:10px;line-height:1.15;min-width:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+  .cab-nav .cab-navic{font-size:19px;line-height:1}
+  .cab-nav .cab-navbadge{position:absolute;top:4px;right:calc(50% - 24px);margin:0}
+  .cab-page{padding-bottom:96px}
+  .cab-stats{grid-template-columns:1fr 1fr}
+  .cab-cal-cell{min-height:52px;font-size:14px}
+  .cab-week{grid-template-columns:repeat(7,minmax(44px,1fr));overflow-x:auto;padding-bottom:4px}
+  .cab-socials{grid-template-columns:1fr}
+  .cab-sheetwrap{padding:0;align-items:flex-end}
+  .cab-sheet{width:100%;max-height:calc(100dvh - 12px);border-radius:22px 22px 0 0;padding:22px 18px calc(20px + env(safe-area-inset-bottom))}
+  .cab-next h3{font-size:22px}
+}
+
 </style>
 </head>
 <body>
@@ -808,70 +947,240 @@ footer b{font-family:var(--sans);color:var(--milk);font-size:15px}
       <div class="kicker">Личный кабинет</div>
       <h2 class="sec">Кабинет клиента</h2>
       <p class="lead">Вход по email и паролю: здесь ваши записи, переносы, избранное и настройки напоминаний.</p>
-      <div id="cabAuth" class="cab-auth">
-        <div class="cab-seg" role="tablist" aria-label="Вход или регистрация">
-          <button type="button" id="cabTabLogin" class="on">Вход</button>
-          <button type="button" id="cabTabReg">Регистрация</button>
+      <div id="cabAuth" class="cab-auth2">
+        <div class="cab-auth-top">
+          <div class="cab-brandrow">
+            <div class="cab-mono" aria-hidden="true">ДК</div>
+            <div><h3>Ваш кабинет</h3><p>Записи, история, уведомления и повторная запись — всё в одном месте.</p></div>
+          </div>
         </div>
-        <div id="cabLoginForm">
-          <div class="field"><label>Email</label><input class="inp" id="cabLoginEmail" type="email" autocomplete="username" placeholder="you@example.com"></div>
-          <div class="field"><label>Пароль</label><input class="inp" id="cabPassInp" type="password" autocomplete="current-password" placeholder="••••••••"></div>
-          <button class="btn cab-big" id="cabLoginBtn">Войти</button>
-          <p class="hint cab-auth-hint">Нет аккаунта? Нажмите «Регистрация» выше — это займёт минуту.</p>
-        </div>
-        <div id="cabRegForm" hidden>
-          <div class="field"><label>Имя</label><input class="inp" id="cabRegName" placeholder="Как обращаться"></div>
-          <div class="field"><label>Email *</label><input class="inp" id="cabRegEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
-          <div class="field"><label>Телефон *</label><input class="inp" id="cabRegPhone" inputmode="tel" placeholder="+7 ___ ___-__-__"></div>
-          <div class="field"><label>Пароль *</label><input class="inp" id="cabRegPass" type="password" autocomplete="new-password" placeholder="Не короче 6 символов"></div>
-          <div class="field"><label>Повторите пароль</label><input class="inp" id="cabRegPass2" type="password" autocomplete="new-password" placeholder="••••••••"></div>
-          <button class="btn cab-big" id="cabRegBtn">Создать аккаунт</button>
-          <p class="hint cab-auth-hint">Регистрируясь, вы соглашаетесь с <a href="#" data-doc="privacy">политикой конфиденциальности</a>.</p>
+        <div class="cab-auth-body">
+          <div class="cab-seg" role="tablist" aria-label="Вход или регистрация">
+            <button type="button" id="cabTabLogin" class="on">Вход</button>
+            <button type="button" id="cabTabReg">Регистрация</button>
+          </div>
+          <div id="cabLoginForm">
+            <div class="field"><label for="cabLoginEmail">Email или телефон</label><input class="inp" id="cabLoginEmail" type="text" autocomplete="username" inputmode="email" placeholder="you@example.com или +7..."></div>
+            <div class="field"><label for="cabPassInp">Пароль</label><div class="pass-wrap"><input class="inp" id="cabPassInp" type="password" autocomplete="current-password" placeholder="••••••••"><button type="button" class="pass-eye" data-pass-toggle="cabPassInp" aria-label="Показать пароль">◉</button></div></div>
+            <div id="cabLoginErr" class="cab-err" role="alert"></div>
+            <label class="cab-check"><input type="checkbox" id="cabRemember" checked><span>Запомнить меня на этом устройстве</span></label>
+            <button type="button" class="btn cab-big" id="cabLoginBtn">Войти</button>
+            <div><button type="button" class="cab-forgot" id="cabForgotBtn">Забыли пароль?</button></div>
+            <div class="cab-resetbox" id="cabResetBox" hidden>
+              <b style="color:var(--green2)">Восстановление пароля</b>
+              <p class="hint" style="margin:6px 0 12px">Укажите email или телефон аккаунта. Код придёт тем способом доставки, который настроит студия.</p>
+              <div class="field"><label for="cabResetId">Email или телефон</label><input class="inp" id="cabResetId" type="text" autocomplete="username" placeholder="you@example.com"></div>
+              <button type="button" class="btn small" id="cabResetReqBtn">Получить код</button>
+              <div class="field" style="margin-top:12px"><label for="cabResetCode">Код из письма</label><input class="inp" id="cabResetCode" inputmode="numeric" autocomplete="one-time-code" placeholder="6 цифр"></div>
+              <div class="field"><label for="cabResetPass">Новый пароль</label><div class="pass-wrap"><input class="inp" id="cabResetPass" type="password" autocomplete="new-password" placeholder="Не короче 8 символов"><button type="button" class="pass-eye" data-pass-toggle="cabResetPass" aria-label="Показать пароль">◉</button></div></div>
+              <div class="field"><label for="cabResetPass2">Повторите пароль</label><input class="inp" id="cabResetPass2" type="password" autocomplete="new-password" placeholder="••••••••"></div>
+              <div id="cabResetMsg" class="cab-err" role="alert"></div>
+              <button type="button" class="btn small" id="cabResetConfirmBtn">Установить новый пароль</button>
+            </div>
+            <div class="cab-or">или продолжить</div>
+            <div class="cab-socials">
+              <button type="button" class="cab-social" id="cabVkBtn"><span>VK</span> VK ID <span class="cab-soon" id="cabVkSoon">не подключено</span></button>
+              <button type="button" class="cab-social" id="cabYandexBtn"><span style="color:#c0392b">Я</span> Яндекс ID <span class="cab-soon" id="cabYandexSoon">не подключено</span></button>
+            </div>
+            <p class="hint cab-auth-hint">Нет аккаунта? Нажмите «Регистрация» выше — это займёт минуту.</p>
+          </div>
+          <div id="cabRegForm" hidden>
+            <div id="cabRegErr" class="cab-err" role="alert"></div>
+            <div class="field"><label for="cabRegName">Имя и фамилия</label><input class="inp" id="cabRegName" autocomplete="name" placeholder="Как к вам обращаться"></div>
+            <div class="field"><label for="cabRegEmail">Email *</label><input class="inp" id="cabRegEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+            <div class="field"><label for="cabRegPhone">Телефон *</label><input class="inp" id="cabRegPhone" inputmode="tel" autocomplete="tel" placeholder="+7 ___ ___-__-__"></div>
+            <div class="field"><label for="cabRegPass">Пароль *</label><div class="pass-wrap"><input class="inp" id="cabRegPass" type="password" autocomplete="new-password" placeholder="Не короче 8 символов"><button type="button" class="pass-eye" data-pass-toggle="cabRegPass" aria-label="Показать пароль">◉</button></div></div>
+            <div class="field"><label for="cabRegPass2">Повторите пароль</label><input class="inp" id="cabRegPass2" type="password" autocomplete="new-password" placeholder="••••••••"></div>
+            <label class="cab-check"><input type="checkbox" id="cabRegConsent"><span>Соглашаюсь с <a href="#" data-doc="privacy">политикой обработки персональных данных</a> и публичной офертой. Подробнее — в <a href="#" data-doc="offer">оферте</a>.</span></label>
+            <button type="button" class="btn cab-big" id="cabRegBtn">Создать аккаунт</button>
+            <div class="cab-or">или продолжить</div>
+            <div class="cab-socials">
+              <button type="button" class="cab-social" id="cabVkBtn2"><span>VK</span> VK ID <span class="cab-soon">не подключено</span></button>
+              <button type="button" class="cab-social" id="cabYandexBtn2"><span style="color:#c0392b">Я</span> Яндекс ID <span class="cab-soon">не подключено</span></button>
+            </div>
+          </div>
         </div>
       </div>
       <div id="cabApp" hidden>
-      <div class="cab-user">
-        <div class="cab-avatar" id="cabAvatar">?</div>
-        <div class="cab-user-meta"><b id="cabUserName">Мой кабинет</b><span id="cabUserEmail"></span></div>
-        <button type="button" class="btn small ghost cab-logout" id="cabLogout">Выйти</button>
-      </div>
-      <div class="cab-bookings">
-        <h3 class="cab-h3">Мои записи</h3>
-        <div id="myBookings"></div>
-        <h3 class="cab-h3">Избранное</h3>
-        <div id="myFavs"></div>
-      </div>
-      <details class="cab-det">
-        <summary>Мои данные и уведомления</summary>
-        <div class="panel light cab-panel">
-          <b style="font-family:var(--serif);font-size:20px;color:var(--green2)">Мои данные</b>
-          <div style="margin-top:14px">
-            <div class="field"><label>Имя</label><input class="inp" id="clName" placeholder="Как обращаться"></div>
-            <div class="form-row">
-              <div class="field"><label>Телефон</label><input class="inp" id="clPhone" inputmode="tel" placeholder="+7 ___ ___-__-__"></div>
-              <div class="field"><label>Email</label><input class="inp" id="clEmail" type="email" placeholder="you@example.com"></div>
+        <div class="cab-shell">
+          <div class="cab-head">
+            <div class="cab-avatar" id="cabAvatar">?</div>
+            <div class="cab-head-meta">
+              <span class="cab-greet" id="cabGreet">Здравствуйте</span>
+              <b id="cabUserName">Мой кабинет</b>
+              <span id="cabUserEmail"></span>
             </div>
-            <div class="field"><label>Telegram</label><input class="inp" id="clTg" placeholder="@username"></div>
-            <button class="btn small" id="clSave">Сохранить</button>
+            <button type="button" class="cab-iconbtn" id="cabBellBtn" aria-label="Уведомления">♢<span class="cab-unread" id="cabUnreadBadge" hidden>0</span></button>
+            <button type="button" class="btn small ghost cab-logout" id="cabLogout">Выйти</button>
           </div>
-          <hr style="border:0;border-top:1px solid #e7dcc2;margin:22px 0">
-          <b style="font-family:var(--serif);font-size:20px;color:var(--green2)">Уведомления</b>
-          <p class="hint" id="pushStatus" style="margin:8px 0 14px">Push пока не включён на этом устройстве.</p>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
-            <button class="btn small" id="pushOnBtn">Включить push</button>
-            <button class="btn small ghost" id="pushOffBtn" style="color:var(--green2);border-color:#b7a77f">Выключить push</button>
-            <button class="btn small ghost" id="cabTgBtn" style="color:var(--green2);border-color:#b7a77f">✈ Привязать Telegram</button>
-          </div>
-          <label class="toggle"><input type="checkbox" id="ntRemind24" checked><span>Напоминание за 24 часа<small>О записи и предстоящем визите.</small></span></label>
-          <label class="toggle"><input type="checkbox" id="ntRemind2" checked><span>Напоминание за 2 часа<small>Короткий сигнал перед визитом.</small></span></label>
-          <label class="toggle"><input type="checkbox" id="ntMarketing"><span>Новости и специальные предложения<small>Отдельное согласие: рекламные push приходят только если галочка стоит.</small></span></label>
-          <div class="field" style="margin-top:12px"><label>Предпочтительный канал</label>
-            <select class="inp" id="ntChannel"><option value="push">Push</option><option value="email">Email</option><option value="telegram">Telegram</option></select>
-          </div>
-          <button class="btn small" id="ntSave">Сохранить настройки</button>
+          <nav class="cab-nav" aria-label="Разделы кабинета" id="cabNav">
+            <button type="button" data-cabtab="home" class="on"><span class="cab-navic">⌂</span><span class="cab-navlabel">Главная</span><span class="cab-navlabel-short">Главная</span></button>
+            <button type="button" data-cabtab="bookings"><span class="cab-navic">◷</span><span class="cab-navlabel">Записи</span><span class="cab-navlabel-short">Записи</span></button>
+            <button type="button" data-cabtab="calendar"><span class="cab-navic">▦</span><span class="cab-navlabel">Календарь</span><span class="cab-navlabel-short">Календарь</span></button>
+            <button type="button" data-cabtab="services"><span class="cab-navic">✂</span><span class="cab-navlabel">Услуги</span><span class="cab-navlabel-short">Услуги</span></button>
+            <button type="button" data-cabtab="notifications"><span class="cab-navic">♢</span><span class="cab-navlabel">Уведомления</span><span class="cab-navlabel-short">События</span><span class="cab-navbadge" id="cabNavUnreadBadge" hidden>0</span></button>
+            <button type="button" data-cabtab="profile"><span class="cab-navic">○</span><span class="cab-navlabel">Профиль</span><span class="cab-navlabel-short">Профиль</span></button>
+          </nav>
+
+          <section class="cab-page" id="cabPanel-home">
+            <div id="cabNextBooking"></div>
+            <div class="cab-stats" id="cabStats"></div>
+            <h3 class="cab-h3">Ближайшие записи</h3>
+            <div id="cabHomeBookings"></div>
+            <h3 class="cab-h3">Последние уведомления</h3>
+            <div id="cabHomeNotifications"></div>
+            <div id="cabRepeatBox"></div>
+          </section>
+
+          <section class="cab-page" id="cabPanel-bookings" hidden>
+            <h3 class="cab-h3">Мои записи</h3>
+            <div class="cab-seg2" role="tablist" aria-label="Категории записей">
+              <button type="button" id="cabBkUpBtn" class="on">Предстоящие</button>
+              <button type="button" id="cabBkHistBtn">История</button>
+            </div>
+            <div id="myBookings"></div>
+          </section>
+
+          <section class="cab-page" id="cabPanel-calendar" hidden>
+            <h3 class="cab-h3">Календарь записей</h3>
+            <div class="cab-seg2" role="tablist" aria-label="Вид календаря">
+              <button type="button" data-calview="month" class="on">Месяц</button>
+              <button type="button" data-calview="week">Неделя</button>
+              <button type="button" data-calview="list">Список</button>
+            </div>
+            <div class="cab-cal-head">
+              <button type="button" class="cab-cal-btn" id="cabCalPrev" aria-label="Назад">‹</button>
+              <h3 id="cabCalTitle"></h3>
+              <button type="button" class="cab-cal-btn" id="cabCalNext" aria-label="Вперёд">›</button>
+            </div>
+            <div style="margin-bottom:10px"><button type="button" class="btn small ghost" id="cabCalToday" style="color:var(--green2);border-color:#b7a77f">Сегодня</button></div>
+            <div id="cabCalendar"></div>
+            <h3 class="cab-h3" id="cabDayTitle">Записи в выбранный день</h3>
+            <div id="cabDayBookings"></div>
+            <div id="cabCalList"></div>
+          </section>
+
+          <section class="cab-page" id="cabPanel-services" hidden>
+            <h3 class="cab-h3">Записаться на услугу</h3>
+            <p class="hint" style="margin-bottom:12px">Профиль подставится автоматически — вводить имя и телефон заново не нужно.</p>
+            <div class="field"><label for="cabSvcSearch">Поиск услуги</label><input class="inp" id="cabSvcSearch" type="search" placeholder="Стрижка, окрашивание, укладка..."></div>
+            <div id="cabSvcDirs" style="display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 16px"></div>
+            <div id="cabSvcList"></div>
+            <h3 class="cab-h3">Избранное</h3>
+            <div id="myFavs"></div>
+          </section>
+
+          <section class="cab-page" id="cabPanel-notifications" hidden>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+              <h3 class="cab-h3" style="margin-bottom:0">Уведомления</h3>
+              <span style="flex:1"></span>
+              <button type="button" class="btn small ghost" id="cabNotifAllRead" style="color:var(--green2);border-color:#b7a77f">Отметить все прочитанными</button>
+            </div>
+            <div id="cabNotifList" style="margin-top:14px"></div>
+          </section>
+
+          <section class="cab-page" id="cabPanel-profile" hidden>
+            <h3 class="cab-h3">Профиль</h3>
+            <div class="cab-sectioncard">
+              <div style="display:flex;gap:14px;align-items:center;margin-bottom:16px;flex-wrap:wrap">
+                <div class="cab-avatar" id="clAvatarPreview" style="width:58px;height:58px;border-radius:18px;background:var(--burgundy);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;background-size:cover;background-position:center;overflow:hidden">?</div>
+                <div style="flex:1;min-width:180px">
+                  <b style="color:var(--green2);font-size:17px">Фото профиля</b>
+                  <p class="hint" style="margin:3px 0 9px">Необязательно. Можно оставить монограмму с инициалами.</p>
+                  <label class="btn small ghost" for="clAvatarFile" style="color:var(--green2);border-color:#b7a77f;display:inline-flex">Выбрать фото</label>
+                  <input type="file" id="clAvatarFile" accept="image/*" hidden>
+                  <button type="button" class="btn small ghost" id="clAvatarRemove" style="color:var(--burgundy);border-color:#d8a7ad">Убрать</button>
+                </div>
+              </div>
+              <div class="field"><label for="clName">Имя и фамилия</label><input class="inp" id="clName" autocomplete="name" placeholder="Как к вам обращаться"></div>
+              <div class="form-row">
+                <div class="field"><label for="clPhone">Телефон</label><input class="inp" id="clPhone" inputmode="tel" autocomplete="tel" placeholder="+7 ___ ___-__-__"></div>
+                <div class="field"><label for="clEmail">Email</label><input class="inp" id="clEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+              </div>
+              <div class="form-row">
+                <div class="field"><label for="clTg">Telegram</label><input class="inp" id="clTg" placeholder="@username"></div>
+                <div class="field"><label for="clBirth">Дата рождения <span style="font-weight:500;color:#8a968d">(необязательно)</span></label><input class="inp" id="clBirth" type="date"></div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 10px">
+                <span class="tag cab-verified" id="cabEmailVerifyStatus">Email не подтверждён</span>
+                <span class="tag cab-pending" id="cabPhoneVerifyStatus">Телефон не подтверждён</span>
+              </div>
+              <div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px">
+                <button type="button" class="btn small ghost" id="cabVerifyEmailBtn" style="color:var(--green2);border-color:#b7a77f">Подтвердить email</button>
+                <button type="button" class="btn small ghost" id="cabVerifyPhoneBtn" style="color:var(--green2);border-color:#b7a77f">Подтвердить телефон</button>
+              </div>
+              <div id="cabVerifyBox" class="cab-resetbox" style="margin:0 0 14px" hidden>
+                <b style="color:var(--green2)" id="cabVerifyTitle">Подтверждение контакта</b>
+                <p class="hint" id="cabVerifyText" style="margin:6px 0 10px">Введите код, отправленный вам студией.</p>
+                <div class="field"><label for="cabVerifyCode">Код подтверждения</label><input class="inp" id="cabVerifyCode" inputmode="numeric" autocomplete="one-time-code" placeholder="6 цифр"></div>
+                <div id="cabVerifyMsg" class="cab-err" role="alert"></div>
+                <div style="display:flex;gap:9px;flex-wrap:wrap">
+                  <button type="button" class="btn small" id="cabVerifyConfirmBtn">Подтвердить код</button>
+                  <button type="button" class="btn small ghost" id="cabVerifyResendBtn" style="color:var(--green2);border-color:#b7a77f">Отправить код ещё раз</button>
+                </div>
+              </div>
+              <button type="button" class="btn small" id="clSave">Сохранить данные</button>
+            </div>
+
+            <h3 class="cab-h3">Уведомления</h3>
+            <div class="cab-sectioncard">
+              <p class="hint" id="pushStatus" style="margin-bottom:12px">Push пока не включён на этом устройстве.</p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+                <button type="button" class="btn small" id="pushOnBtn">Включить push</button>
+                <button type="button" class="btn small ghost" id="pushOffBtn" style="color:var(--green2);border-color:#b7a77f">Выключить push</button>
+                <button type="button" class="btn small ghost" id="cabTgBtn" style="color:var(--green2);border-color:#b7a77f">✈ Привязать Telegram</button>
+              </div>
+              <label class="toggle"><input type="checkbox" id="ntInApp" checked><span>Уведомления внутри кабинета<small>Запись создана, подтверждена, перенесена или отменена.</small></span></label>
+              <label class="toggle"><input type="checkbox" id="ntEmail"><span>Email-уведомления<small>Работают после настройки почтовой доставки студией.</small></span></label>
+              <label class="toggle"><input type="checkbox" id="ntRemind24" checked><span>Напоминание за 24 часа<small>О записи и предстоящем визите.</small></span></label>
+              <label class="toggle"><input type="checkbox" id="ntRemind2" checked><span>Напоминание за 2 часа<small>Короткий сигнал перед визитом.</small></span></label>
+              <label class="toggle"><input type="checkbox" id="ntMarketing"><span>Новости и специальные предложения<small>Отдельное согласие: рекламные сообщения приходят только если галочка стоит.</small></span></label>
+              <div class="field" style="margin-top:12px"><label for="ntChannel">Предпочтительный канал</label>
+                <select class="inp" id="ntChannel"><option value="push">Push</option><option value="email">Email</option><option value="telegram">Telegram</option><option value="inapp">В кабинете</option></select>
+              </div>
+              <p class="hint" style="margin-bottom:12px">SMS не подключено: для него понадобится договор с SMS-провайдером. В кабинете и по push дубли не отправляются — одно событие даёт одно уведомление в выбранном канале.</p>
+              <button type="button" class="btn small" id="ntSave">Сохранить настройки уведомлений</button>
+            </div>
+
+            <h3 class="cab-h3">Безопасность</h3>
+            <div class="cab-sectioncard">
+              <b style="color:var(--green2);font-size:17px">Смена пароля</b>
+              <div class="field" style="margin-top:12px"><label for="cabPassCurrent">Текущий пароль</label><div class="pass-wrap"><input class="inp" id="cabPassCurrent" type="password" autocomplete="current-password"><button type="button" class="pass-eye" data-pass-toggle="cabPassCurrent" aria-label="Показать пароль">◉</button></div></div>
+              <div class="form-row">
+                <div class="field"><label for="cabPassNew">Новый пароль</label><input class="inp" id="cabPassNew" type="password" autocomplete="new-password" placeholder="Не короче 8 символов"></div>
+                <div class="field"><label for="cabPassNew2">Повторите пароль</label><input class="inp" id="cabPassNew2" type="password" autocomplete="new-password"></div>
+              </div>
+              <button type="button" class="btn small" id="cabChangePassBtn">Сменить пароль</button>
+              <hr style="border:0;border-top:1px solid #e7dcc2;margin:22px 0">
+              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+                <b style="color:var(--green2);font-size:17px;flex:1">Активные сессии</b>
+                <button type="button" class="btn small ghost" id="cabLogoutAllBtn" style="color:var(--burgundy);border-color:#d8a7ad">Выйти со всех устройств</button>
+              </div>
+              <div id="cabSessions" style="margin-top:12px"></div>
+              <b style="color:var(--green2);font-size:15px;display:block;margin-top:18px">История входов</b>
+              <div id="cabLoginHistory" style="margin-top:10px"></div>
+            </div>
+
+            <h3 class="cab-h3">Документы и история взаимодействия</h3>
+            <div class="cab-sectioncard">
+              <p class="hint" style="margin-bottom:14px">Подтверждения записей, история изменений и отмен — только ваши данные. Чеки и счета появятся здесь, если студия начнёт выдавать их в электронном виде.</p>
+              <div id="cabDocs"></div>
+              <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:14px">
+                <button type="button" class="btn small ghost" data-doc="privacy" style="color:var(--green2);border-color:#b7a77f">Политика конфиденциальности</button>
+                <button type="button" class="btn small ghost" data-doc="offer" style="color:var(--green2);border-color:#b7a77f">Публичная оферта</button>
+              </div>
+            </div>
+
+            <h3 class="cab-h3">Удаление аккаунта</h3>
+            <div class="cab-danger">
+              <p style="font-size:14px;color:#6d2430;line-height:1.55">Аккаунт и персональные контакты будут удалены, будущие записи отменятся и освободят слоты. История услуг в журнале студии сохранится без ваших контактов.</p>
+              <button type="button" class="btn small" id="cabDeleteBtn" style="background:var(--burgundy);margin-top:12px">Удалить аккаунт</button>
+            </div>
+            <div style="margin-top:18px"><button type="button" class="btn small ghost cab-logout" id="cabLogout2" style="color:var(--burgundy);border-color:#d8a7ad">Выйти из аккаунта</button></div>
+          </section>
         </div>
-      </details>
       </div>
+      <div id="cabSheetWrap" class="cab-sheetwrap" hidden><div class="cab-sheet" id="cabSheet" role="dialog" aria-modal="true"></div></div>
     </div>
   </section>
 </main>
@@ -1008,7 +1317,7 @@ function seedState(){
     masters:[
       {id:'oksana',name:'Оксана',spec:'Основатель студии — запись только к ней',directions:['cuts','color','bio','care'],active:true},
     ],
-    bookings:[], pushSubs:[], pushLog:[], telegramBindings:{},
+    bookings:[], notifications:[], clients:[], pushSubs:[], pushLog:[], telegramBindings:{}, clientAuth:{},
     news:[{id:'n1',title:'Онлайн-запись открыта',text:'Выбирайте направление, услугу и свободное время — кнопка «Записаться» вверху страницы. Сложные окрашивания начнём с консультации.',active:true,createdAt:new Date().toISOString()}],
   };
 }
@@ -1016,7 +1325,7 @@ function seedState(){
 /* ---------- хранилище: сервер (если настроен) или демо-локально ---------- */
 const LS_DB='duh_krasoty_db_v1', LS_PREFS='duh_krasoty_prefs_v1';
 let DB=null, serverMode=false, serverPublic=null, adminAuthed=false, adminTab='overview';
-let prefs={client:{name:'',phone:'',email:'',telegram:''}, favorites:[], notify:{remind24h:true,remind2h:true,marketing:false,channel:'push'}, pushSub:null, telegramBind:{status:'none',username:'',code:'',notify:true,chatId:null}};
+let prefs={client:{name:'',phone:'',email:'',telegram:'',birthDate:'',avatarDataUrl:'',pendingPhone:'',emailVerified:false,phoneVerified:false}, favorites:[], notify:{inApp:true,email:true,push:true,telegram:true,remind24h:true,remind2h:true,marketing:false,channel:'push'}, cabinetSessions:[], cabinetLoginHistory:[], cabinetOAuth:{}, pushSub:null, telegramBind:{status:'none',username:'',code:'',notify:true,chatId:null}};
 try{ const p=JSON.parse(localStorage.getItem(LS_PREFS)||'null'); if(p) prefs={...prefs,...p,client:{...prefs.client,...(p.client||{})},notify:{...prefs.notify,...(p.notify||{})}}; }catch{}
 function savePrefs(){ try{localStorage.setItem(LS_PREFS,JSON.stringify(prefs));}catch{} }
 function loadLocalDB(){
@@ -1059,6 +1368,7 @@ async function saveDB(reason){
     const tok=sessionStorage.getItem('dk_admin_token')||'';
     const r=await apiPost({action:'saveState',adminToken:tok,state:DB});
     if(!r.ok) toast('Не удалось сохранить на сервере: '+(r.error||'')+'. Изменения остались в браузере.','err');
+    else if(r.conflicts&&r.conflicts.length){ toast('Часть записей была изменена клиентами и сохранена серверная версия: '+r.conflicts.join(', ')+'. Данные обновлены.','err'); await loadAdminState(); }
     return r;
   }
   return null;
@@ -1109,6 +1419,7 @@ function normalizeStudioData(){
   if(DB.settings&&DB.settings.bookingRules) DB.settings.bookingRules=DB.settings.bookingRules.replace(' Для онлайн-консультаций ссылка приходит после подтверждения записи.','').replace('Для онлайн-консультаций ссылка приходит после подтверждения записи. ','');
   (DB.bookings||[]).forEach(b=>{b.masterId='oksana'; b.masterName='Оксана';});
   DB.clients=Array.isArray(DB.clients)?DB.clients:[];
+  DB.notifications=Array.isArray(DB.notifications)?DB.notifications:[];
   if(DB.clients.length===0&&(DB.bookings||[]).length){
     const cm=new Map();
     DB.bookings.forEach(b=>{const k=digits(b.phone)||b.clientName; if(k&&!cm.has(k)) cm.set(k,{id:uid('cl'),name:b.clientName||'',phone:b.phone||'',email:b.email||'',telegram:b.telegram||'',createdAt:b.createdAt||new Date().toISOString()});});
@@ -1333,8 +1644,9 @@ function openDoc(kind){
   const d=DOCS[kind]; if(!d) return;
   const box=$('#modalBox'); if(!box) return;
   const inBooking=!!(bk&&box.querySelector('.steps'));
+  const inCabinet=!!(movedSection&&movedSection.classList&&movedSection.classList.contains('cabinet-sec'));
   if(inBooking) readBookingStep();
-  docReturn=inBooking?()=>renderBooking():null;
+  docReturn=inBooking?()=>renderBooking():(inCabinet?()=>openCabinetModal():null);
   if(movedSection) restoreMoved();
   box.classList.add('wide');
   box.innerHTML='<h2>'+d.title+'</h2><p class="sub">'+esc(d.sub)+'</p><div class="doc-body">'+d.html+'</div><div class="btn-row"><span class="sp"></span><button class="btn" id="docBack">Понятно</button></div>';
@@ -1640,6 +1952,7 @@ async function submitBooking(){
     comment:bk.comment, status:'new',
     createdAt:new Date().toISOString(), reminded24:false, reminded2:false,
     pushSub:prefs.pushSub||undefined,
+    clientToken:(serverMode&&clientAuthed())?cabToken():'',
   };
   // локальная проверка конфликта — до подписи
   if(hasConflict(booking.masterId,booking.startsAt,booking.durationMin,booking.id)){
@@ -1655,10 +1968,13 @@ async function submitBooking(){
     }
     if(r.booking){booking.id=r.booking.id;booking.code=r.booking.code;}
   }
+  delete booking.clientToken;
+  if(!booking.history) booking.history=[{id:uid('hist'),at:booking.createdAt,type:'created',actor:clientAuthed()?'client':'guest',to:{startsAt:booking.startsAt,status:'new'}}];
   const ix=DB.bookings.findIndex(b=>b.id===booking.id);
   if(ix>=0) DB.bookings[ix]=booking; else DB.bookings.push(booking);
   addPushLog({type:bk.editId?'reschedule':'new_booking',toLabel:'админ студии',title:'Заявка '+booking.code,body:booking.serviceTitle+' · '+fmtWhen(booking.startsAt)+' · '+booking.clientName,error:serverMode?'': 'Демо-режим браузера: уведомление хранится только здесь, для реальной доставки подключите сервер и VAPID.'});
   upsertClient({name:booking.clientName,phone:booking.phone,email:booking.email,telegram:booking.telegram});
+  if(!serverMode) addCabNotification('booking_created','Запись создана',booking.serviceTitle+' · '+fmtWhen(booking.startsAt)+' · код '+booking.code+'. Студия подтвердит запись сообщением.',booking.id,{code:booking.code});
   if(!serverMode||!adminAuthed) saveLocalDB();
   bk.doneCode=booking.code; bk.step=5; bk.errors='';
   renderBooking(); renderCabinet(); if(adminAuthed) renderAdmin();
@@ -1794,94 +2110,863 @@ function clientBookings(){
   return all; // демо: записи этого браузера
 }
 function statusLabel(s){return ({new:'Новая',confirmed:'Подтверждена',arrived:'Гость прибыл',in_progress:'Идёт визит',done:'Завершена',cancelled:'Отменена',no_show:'Не пришёл'}[s]||s);}
-function bookingCard(b,opts={}){
-  const past=new Date(b.startsAt)<new Date()||['done','no_show'].includes(b.status);
-  const canCancel=['new','confirmed'].includes(b.status);
-  const canReschedule=['new','confirmed'].includes(b.status);
-  return '<article class="booking-item"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><h4>'+esc(b.serviceTitle)+'</h4><span class="status st-'+esc(b.status)+'">'+esc(statusLabel(b.status))+'</span></div>'
-    +'<div class="bk-meta"><span class="tag dur">'+esc(fmtWhen(b.startsAt))+'</span><span class="tag">'+'Оксана'+'</span><span class="tag">'+esc(FORMAT_LABEL[b.format]||b.format)+'</span><span class="tag price">'+esc(b.priceNote||'')+'</span><span class="tag">'+esc(b.code||'')+'</span></div>'
-    +(b.comment?'<p class="hint" style="color:#68766d">'+esc(b.comment)+'</p>':'')
-    +(opts.actions&&(canCancel||canReschedule)?'<div class="btn-row">'+(canReschedule?'<button class="btn small ghost" style="color:var(--green2);border-color:#b7a77f" data-resched="'+b.id+'">Перенести</button>':'')+(canCancel?'<button class="btn small ghost" style="color:var(--burgundy);border-color:#d8a7ad" data-cancel="'+b.id+'">Отменить</button>':'')+'</div>':'')
-    +'</article>';
+const CAB_CANCEL_REASONS=[
+  {key:'plans',label:'Изменились планы'},
+  {key:'cant_time',label:'Не получается прийти в назначенное время'},
+  {key:'sick',label:'Заболел'},
+  {key:'other_time',label:'Выбрал другое время'},
+  {key:'not_relevant',label:'Услуга больше не актуальна'},
+  {key:'other',label:'Другая причина'},
+];
+let cabTab='home', cabBkFilter='upcoming', cabCalView='month', cabCalCursor='', cabCalSelected='';
+let cabSvcQuery='', cabSvcDir='all', cabVerifyChannel='', cabRefreshing=false, cabLastRefreshAt=0;
+function cabPhoneKey(v){ let d=digits(v); if(d.length===11&&d.charAt(0)==='8') d='7'+d.slice(1); if(d.length===10) d='7'+d; return d; }
+function cabTodayKey(){ return dateKey(new Date()); }
+function cabParseDay(day){ const p=String(day||'').split('-').map(Number); return new Date(p[0]||2026,(p[1]||1)-1,p[2]||1); }
+function cabFmtDay(day){ return cabParseDay(day).toLocaleDateString('ru-RU',{day:'2-digit',month:'long',weekday:'short'}); }
+function cabBookingDay(b){ return dateKey(new Date(b.startsAt)); }
+function cabBookingCategory(b){
+  if(['cancelled','done','no_show'].includes(b.status)) return 'history';
+  if(new Date(b.startsAt).getTime() < new Date(cabTodayKey()+'T00:00:00').getTime()) return 'history';
+  return 'upcoming';
 }
+function cabChangeLeadMs(){ const h=Number(DB.settings&&DB.settings.cancelMinHours); return (Number.isFinite(h)&&h>=0?h:3)*3600000; }
+function cabBookingChangeCheck(b){
+  if(!b) return {ok:false,error:'Запись не найдена.'};
+  if(!['new','confirmed'].includes(b.status)) return {ok:false,error:'Запись уже нельзя изменить: текущий статус — '+statusLabel(b.status)+'.'};
+  const left=new Date(b.startsAt).getTime()-Date.now();
+  if(left<cabChangeLeadMs()){
+    const phone=(DB.settings&&DB.settings.phone)||'';
+    return {ok:false,tooLate:true,error:'Изменение доступно не позже чем за '+(cabChangeLeadMs()/3600000)+' ч до визита. Позвоните в студию'+(phone?' по телефону '+phone:'')+' — администратор подскажет, что можно сделать.'};
+  }
+  return {ok:true};
+}
+function pushBookingHistory(b,event){
+  if(!Array.isArray(b.history)) b.history=[];
+  b.history.push({id:uid('hist'),at:new Date().toISOString(),...event});
+  return b.history;
+}
+function ensureCabNotifications(){ if(!Array.isArray(DB.notifications)) DB.notifications=[]; return DB.notifications; }
+function cabNotificationsList(){
+  ensureCabNotifications();
+  const em=(prefs.client.email||'').toLowerCase();
+  return DB.notifications.filter(n=>!em||String(n.email||'').toLowerCase()===em).slice().sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+}
+function addCabNotification(type,title,body,bookingId,data){
+  if(serverMode) return null; // в серверном режиме уведомления создаёт API
+  ensureCabNotifications();
+  const n={id:uid('ntf'),email:(prefs.client.email||'').toLowerCase(),type,title,body,bookingId:bookingId||null,read:false,createdAt:new Date().toISOString(),data:data||{}};
+  DB.notifications.unshift(n);
+  DB.notifications=DB.notifications.slice(0,1000);
+  saveLocalDB();
+  return n;
+}
+function cabUnreadCount(){ return cabNotificationsList().filter(n=>!n.read).length; }
 function cabAccount(){ try{ return JSON.parse(localStorage.getItem('dk_client_auth_v1')||'null'); }catch(e){ return null; } }
-function cabToken(){ return localStorage.getItem('dk_client_token')||''; }
-function clientAuthed(){ return serverMode?!!cabToken():(!!cabAccount()&&sessionStorage.getItem('dk_client_on')==='1'); }
-function cabApplyProfile(p){ prefs.client={name:p.name||'',phone:p.phone||'',email:p.email||'',telegram:p.telegram||''}; savePrefs(); }
-async function cabLoginReq(email,password){
-  if(serverMode){ const r=await apiPost({action:'clientLogin',email,password}).catch(()=>null); if(r&&r.ok){ localStorage.setItem('dk_client_token',r.token); return {ok:true,profile:r.profile}; } return {ok:false,error:(r&&r.error)||'Неверный email или пароль.'}; }
-  const acc=cabAccount();
-  if(!acc||acc.email!==email) return {ok:false,error:'Аккаунта с таким email на этом устройстве нет. Зарегистрируйтесь.'};
-  if((await dkHash(password))!==acc.passHash) return {ok:false,error:'Неверный пароль.'};
+function cabDemoSessionId(){ return sessionStorage.getItem('dk_client_session_id')||localStorage.getItem('dk_client_session_id')||''; }
+function cabToken(){
+  if(serverMode) return localStorage.getItem('dk_client_token')||sessionStorage.getItem('dk_client_token')||'';
+  return cabDemoSessionId();
+}
+function cabSetToken(token,sessionId,remember){
+  try{
+    localStorage.removeItem('dk_client_token'); sessionStorage.removeItem('dk_client_token');
+    localStorage.removeItem('dk_client_session_id'); sessionStorage.removeItem('dk_client_session_id');
+    if(remember===false){ sessionStorage.setItem('dk_client_token',token||''); if(sessionId) sessionStorage.setItem('dk_client_session_id',sessionId); }
+    else{ localStorage.setItem('dk_client_token',token||''); if(sessionId) localStorage.setItem('dk_client_session_id',sessionId); }
+  }catch(e){}
+}
+function cabClearTokenStores(){
+  try{
+    localStorage.removeItem('dk_client_token'); sessionStorage.removeItem('dk_client_token');
+    localStorage.removeItem('dk_client_session_id'); sessionStorage.removeItem('dk_client_session_id');
+    localStorage.removeItem('dk_client_remember'); sessionStorage.removeItem('dk_client_on');
+  }catch(e){}
+}
+function clientAuthed(){
+  if(serverMode) return !!cabToken();
+  const acc=cabAccount(); if(!acc) return false;
+  if(sessionStorage.getItem('dk_client_on')!=='1'){
+    if(localStorage.getItem('dk_client_remember')==='1'&&cabDemoSessionId()) sessionStorage.setItem('dk_client_on','1');
+    else return false;
+  }
+  const sid=cabDemoSessionId();
+  if(Array.isArray(acc.sessions)&&sid) return acc.sessions.some(s=>s.id===sid);
+  return !!acc.passHash&&sessionStorage.getItem('dk_client_on')==='1';
+}
+function cabProfileFromDemo(acc){
+  return {name:acc.name||'',firstName:acc.firstName||'',lastName:acc.lastName||'',phone:acc.phone||'',pendingPhone:acc.pendingPhone||'',email:acc.email||'',telegram:acc.telegram||'',birthDate:acc.birthDate||'',avatarDataUrl:acc.avatarDataUrl||'',emailVerified:!!acc.emailVerifiedAt,phoneVerified:!!acc.phoneVerifiedAt,emailVerifiedAt:acc.emailVerifiedAt||null,phoneVerifiedAt:acc.phoneVerifiedAt||null,notify:acc.notifySettings||{},createdAt:acc.createdAt||null,oauth:acc.oauth||{}};
+}
+function cabApplyProfile(p){
+  if(!p) return;
+  prefs.client={...prefs.client,...p,phone:p.phone||prefs.client.phone||'',email:p.email||prefs.client.email||'',name:p.name||prefs.client.name||'',telegram:p.telegram!==undefined?p.telegram:(prefs.client.telegram||''),birthDate:p.birthDate||prefs.client.birthDate||'',avatarDataUrl:p.avatarDataUrl!==undefined?p.avatarDataUrl:(prefs.client.avatarDataUrl||'')};
+  if(p.notify) prefs.notify={...prefs.notify,...p.notify};
+  prefs.cabinetProfile=p;
+  savePrefs();
+}
+function cabDemoNewSession(acc,label){
+  if(!Array.isArray(acc.sessions)) acc.sessions=[];
+  const s={id:uid('ses'),createdAt:new Date().toISOString(),lastSeenAt:new Date().toISOString(),label:String(label||navigator.userAgent||'Это устройство').slice(0,90)};
+  acc.sessions.push(s);
+  if(acc.sessions.length>12) acc.sessions=acc.sessions.slice(-12);
+  acc.loginHistory=[{at:s.createdAt,result:'ok',label:s.label},...(acc.loginHistory||[])].slice(0,20);
+  return s;
+}
+function cabDemoActivate(acc,session,remember){
+  session.lastSeenAt=new Date().toISOString();
+  localStorage.setItem('dk_client_auth_v1',JSON.stringify(acc));
   sessionStorage.setItem('dk_client_on','1');
-  return {ok:true,profile:{name:acc.name,phone:acc.phone,email:acc.email,telegram:acc.telegram}};
+  sessionStorage.setItem('dk_client_session_id',session.id);
+  localStorage.removeItem('dk_client_session_id');
+  if(remember===false){ localStorage.removeItem('dk_client_remember'); }
+  else{ localStorage.setItem('dk_client_remember','1'); localStorage.setItem('dk_client_session_id',session.id); }
 }
-async function cabRegisterReq(d){
-  if(serverMode){ const r=await apiPost({action:'clientRegister',name:d.name,email:d.email,phone:d.phone,telegram:d.telegram||'',password:d.password}).catch(()=>null); if(r&&r.ok){ localStorage.setItem('dk_client_token',r.token); return {ok:true,profile:r.profile}; } return {ok:false,error:(r&&r.error)||'Не удалось создать аккаунт.'}; }
-  const acc={email:d.email,name:d.name,phone:d.phone,telegram:d.telegram||'',passHash:await dkHash(d.password),createdAt:new Date().toISOString()};
-  localStorage.setItem('dk_client_auth_v1',JSON.stringify(acc)); sessionStorage.setItem('dk_client_on','1');
-  return {ok:true,profile:{name:d.name,phone:d.phone,email:d.email,telegram:d.telegram||''}};
+async function cabLoginReq(identifier,password,remember){
+  const id=String(identifier||'').trim();
+  if(serverMode){
+    const r=await apiPost({action:'clientLogin',identifier:id,email:id,password,remember:remember!==false,sessionLabel:navigator.userAgent}).catch(()=>null);
+    if(r&&r.ok){ cabSetToken(r.token,r.sessionId,remember!==false); if(remember===false) sessionStorage.setItem('dk_client_on','1'); return {ok:true,profile:r.profile}; }
+    return {ok:false,error:(r&&r.error)||'Неверный email/телефон или пароль.',status:r&&r.status};
+  }
+  const acc=cabAccount();
+  if(!acc) return {ok:false,error:'Аккаунта на этом устройстве нет. Зарегистрируйтесь.'};
+  const em=id.toLowerCase(), ph=cabPhoneKey(id);
+  const byId=id.includes('@')?acc.email===em:(ph&&cabPhoneKey(acc.phone)===ph);
+  if(!byId) return {ok:false,error:'Неверный email/телефон или пароль.'};
+  if((await dkHash(password))!==acc.passHash) return {ok:false,error:'Неверный пароль.'};
+  const sess=cabDemoNewSession(acc,navigator.userAgent);
+  cabDemoActivate(acc,sess,remember!==false);
+  return {ok:true,profile:cabProfileFromDemo(acc)};
 }
-function cabLogout(){
-  if(serverMode&&cabToken()) apiPost({action:'clientLogout',token:cabToken()}).catch(()=>{});
-  localStorage.removeItem('dk_client_token'); sessionStorage.removeItem('dk_client_on');
-  renderCabinet(); const tl=document.querySelector('#cabTabLogin'); if(tl) tl.click();
-  toast('Вы вышли из кабинета.');
+async function cabRegisterReq(d,remember){
+  if(serverMode){
+    const r=await apiPost({action:'clientRegister',name:d.name,email:d.email,phone:d.phone,telegram:d.telegram||'',password:d.password,consentPrivacy:true,remember:remember!==false,sessionLabel:navigator.userAgent}).catch(()=>null);
+    if(r&&r.ok){ cabSetToken(r.token,r.sessionId,remember!==false); if(remember===false) sessionStorage.setItem('dk_client_on','1'); return {ok:true,profile:r.profile}; }
+    return {ok:false,error:(r&&r.error)||'Не удалось создать аккаунт.'};
+  }
+  const existing=cabAccount();
+  if(existing&&existing.passHash&&(existing.email===d.email||cabPhoneKey(existing.phone)===cabPhoneKey(d.phone))) return {ok:false,error:'Аккаунт с таким email или телефоном уже есть на этом устройстве. Войдите.'};
+  const parts=String(d.name||'').trim().split(/\s+/).filter(Boolean);
+  const acc={email:d.email,name:d.name,firstName:parts[0]||'',lastName:parts.slice(1).join(' ')||'',phone:d.phone,pendingPhone:'',telegram:d.telegram||'',birthDate:'',avatarDataUrl:'',passHash:await dkHash(d.password),emailVerifiedAt:null,phoneVerifiedAt:null,verifyCodes:{},resetCode:null,notifySettings:{inApp:true,email:true,push:true,telegram:true,remind24h:true,remind2h:true,marketing:false,channel:'push'},oauth:{},sessions:[],loginHistory:[],createdAt:new Date().toISOString()};
+  const sess=cabDemoNewSession(acc,navigator.userAgent);
+  cabDemoActivate(acc,sess,remember!==false);
+  return {ok:true,profile:cabProfileFromDemo(acc)};
 }
-function renderCabinet(){
+function cabLogout(all){
+  const done=()=>{
+    cabClearTokenStores();
+    prefs.cabinetSessions=[]; prefs.cabinetLoginHistory=[];
+    savePrefs();
+    renderCabinet(); const tl=document.querySelector('#cabTabLogin'); if(tl) tl.click(); const mb=$('#modalBox'); if(mb) mb.scrollTop=0;
+    toast(all?'Вы вышли со всех устройств.':'Вы вышли из кабинета.');
+  };
+  if(serverMode&&cabToken()){ apiPost({action:'clientLogout',token:cabToken(),all:!!all}).catch(()=>{}).finally(done); return; }
+  const acc=cabAccount();
+  if(acc){
+    if(all){ acc.sessions=[]; }
+    else{ const sid=cabDemoSessionId(); acc.sessions=(acc.sessions||[]).filter(s=>s.id!==sid); }
+    try{localStorage.setItem('dk_client_auth_v1',JSON.stringify(acc));}catch(e){}
+  }
+  done();
+}
+async function refreshCabinetFromServer(force){
+  if(!serverMode||!clientAuthed()||cabRefreshing) return false;
+  const now=Date.now();
+  if(!force&&now-cabLastRefreshAt<3000) return false;
+  cabRefreshing=true;
+  try{
+    const r=await apiPost({action:'clientCabinet',token:cabToken()});
+    if(!r||!r.ok){
+      if(r&&/Сессия истекла/i.test(r.error||'')){ cabClearTokenStores(); }
+      return false;
+    }
+    cabApplyProfile(r.profile);
+    (r.bookings||[]).forEach(nb=>{ const ix=(DB.bookings||[]).findIndex(x=>x.id===nb.id); if(ix>=0) DB.bookings[ix]=nb; else DB.bookings.push(nb); });
+    ensureCabNotifications();
+    const byId=new Map(DB.notifications.map(n=>[n.id,n]));
+    (r.notifications||[]).forEach(n=>byId.set(n.id,n));
+    DB.notifications=[...byId.values()].sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).slice(0,1000);
+    prefs.cabinetSessions=r.sessions||[]; prefs.cabinetLoginHistory=r.loginHistory||[]; prefs.cabinetOAuth=r.oauth||prefs.cabinetOAuth||{};
+    savePrefs(); saveLocalDB();
+    cabLastRefreshAt=Date.now();
+    return true;
+  }catch(e){ return false; }
+  finally{ cabRefreshing=false; }
+}
+async function cabMarkNotification(id,all){
+  if(serverMode){
+    const r=await apiPost({action:'clientMarkNotification',token:cabToken(),id:id||null,all:!!all}).catch(()=>null);
+    if(r&&r.ok){ ensureCabNotifications(); DB.notifications.forEach(n=>{ if(all||n.id===id) n.read=true; }); saveLocalDB(); }
+    return !!(r&&r.ok);
+  }
+  ensureCabNotifications();
+  DB.notifications.forEach(n=>{ if(all||n.id===id) n.read=true; });
+  saveLocalDB();
+  return true;
+}
+async function cabChangePassword(currentPassword,newPassword){
+  if(serverMode){
+    const r=await apiPost({action:'clientChangePassword',token:cabToken(),currentPassword,newPassword}).catch(()=>null);
+    if(r&&r.ok){ if(r.profile) cabApplyProfile(r.profile); await refreshCabinetFromServer(true); return {ok:true}; }
+    return {ok:false,error:(r&&r.error)||'Не удалось сменить пароль.'};
+  }
+  const acc=cabAccount(); if(!acc) return {ok:false,error:'Сессия истекла.'};
+  if((await dkHash(currentPassword))!==acc.passHash) return {ok:false,error:'Текущий пароль введён неверно.'};
+  acc.passHash=await dkHash(newPassword);
+  const sid=cabDemoSessionId();
+  acc.sessions=(acc.sessions||[]).filter(s=>s.id===sid);
+  localStorage.setItem('dk_client_auth_v1',JSON.stringify(acc));
+  addCabNotification('security','Пароль изменён','Пароль кабинета был изменён. Все остальные устройства выведены из аккаунта.',null,{});
+  return {ok:true,profile:cabProfileFromDemo(acc)};
+}
+async function cabRevokeSession(sessionId){
+  if(serverMode){
+    const r=await apiPost({action:'clientRevokeSession',token:cabToken(),sessionId}).catch(()=>null);
+    if(!r||!r.ok) return {ok:false,error:(r&&r.error)||'Не удалось завершить сессию.'};
+    const sessions=prefs.cabinetSessions||[];
+    const revoked=sessions.find(s=>s.id===sessionId);
+    prefs.cabinetSessions=sessions.filter(s=>s.id!==sessionId); savePrefs();
+    if(revoked&&revoked.current){ cabClearTokenStores(); }
+    return {ok:true};
+  }
+  const acc=cabAccount(); if(!acc) return {ok:false,error:'Сессия истекла.'};
+  const wasCurrent=sessionId===cabDemoSessionId();
+  acc.sessions=(acc.sessions||[]).filter(s=>s.id!==sessionId);
+  localStorage.setItem('dk_client_auth_v1',JSON.stringify(acc));
+  if(wasCurrent) cabClearTokenStores();
+  return {ok:true};
+}
+async function cabResetRequest(identifier){
+  const id=String(identifier||'').trim();
+  if(serverMode){
+    const r=await apiPost({action:'clientPasswordResetRequest',identifier:id,email:id}).catch(()=>null);
+    if(r&&r.ok) return {ok:true,message:r.message,delivery:r.delivery||null,demoCode:r.demoCode||r.code||''};
+    return {ok:false,error:(r&&r.error)||'Не удалось запросить код восстановления.'};
+  }
+  const acc=cabAccount();
+  if(!acc||!(acc.email===id.toLowerCase()||cabPhoneKey(acc.phone)===cabPhoneKey(id))){
+    return {ok:true,message:'Если аккаунт существует, код для демо-режима появится здесь.',demoCode:'',delivery:{delivered:false}};
+  }
+  const code=String(Math.floor(100000+Math.random()*900000));
+  acc.resetCode={code,expiresAt:new Date(Date.now()+15*60000).toISOString(),attempts:0};
+  localStorage.setItem('dk_client_auth_v1',JSON.stringify(acc));
+  return {ok:true,message:'Демо-режим браузера: код показан ниже, потому что почтовая доставка не настроена.',demoCode:code,delivery:{delivered:false,demo:true}};
+}
+async function cabResetConfirm(identifier,code,newPassword){
+  const id=String(identifier||'').trim();
+  if(serverMode){
+    const r=await apiPost({action:'clientPasswordResetConfirm',identifier:id,email:id,code:String(code||'').trim(),newPassword}).catch(()=>null);
+    return r&&r.ok?{ok:true}:{ok:false,error:(r&&r.error)||'Не удалось восстановить пароль.'};
+  }
+  const acc=cabAccount(); if(!acc||!acc.resetCode) return {ok:false,error:'Сначала запросите код восстановления.'};
+  if(new Date(acc.resetCode.expiresAt).getTime()<Date.now()){ acc.resetCode=null; localStorage.setItem('dk_client_auth_v1',JSON.stringify(acc)); return {ok:false,error:'Код истёк. Запросите новый.'}; }
+  if(String(code).trim()!==String(acc.resetCode.code||'')) return {ok:false,error:'Неверный код восстановления.'};
+  acc.passHash=await dkHash(newPassword); acc.resetCode=null; acc.sessions=[];
+  acc.loginHistory=[{at:new Date().toISOString(),result:'password_reset',label:'Восстановление пароля'},...(acc.loginHistory||[])].slice(0,20);
+  localStorage.setItem('dk_client_auth_v1',JSON.stringify(acc));
+  cabClearTokenStores();
+  return {ok:true};
+}
+async function cabVerifyRequest(channel){
+  if(serverMode){
+    const r=await apiPost({action:'clientVerifyRequest',token:cabToken(),channel}).catch(()=>null);
+    if(r&&r.ok) return {ok:true,delivery:r.delivery||null,demoCode:r.demoCode||r.code||''};
+    return {ok:false,error:(r&&r.error)||'Не удалось отправить код.'};
+  }
+  const acc=cabAccount(); if(!acc) return {ok:false,error:'Сессия истекла.'};
+  const value=channel==='email'?acc.email:(acc.pendingPhone||acc.phone);
+  if(!value) return {ok:false,error:'Сначала укажите контакт в профиле.'};
+  const code=String(Math.floor(100000+Math.random()*900000));
+  if(!acc.verifyCodes) acc.verifyCodes={};
+  acc.verifyCodes[channel]={code,value,expiresAt:new Date(Date.now()+15*60000).toISOString(),attempts:0};
+  localStorage.setItem('dk_client_auth_v1',JSON.stringify(acc));
+  return {ok:true,demoCode:code,delivery:{delivered:false,demo:true}};
+}
+async function cabVerifyConfirm(channel,code){
+  if(serverMode){
+    const r=await apiPost({action:'clientVerifyConfirm',token:cabToken(),channel,code:String(code||'').trim()}).catch(()=>null);
+    if(r&&r.ok){ if(r.profile) cabApplyProfile(r.profile); return {ok:true,profile:r.profile}; }
+    return {ok:false,error:(r&&r.error)||'Неверный код подтверждения.'};
+  }
+  const acc=cabAccount(); if(!acc||!acc.verifyCodes||!acc.verifyCodes[channel]) return {ok:false,error:'Сначала запросите код подтверждения.'};
+  const entry=acc.verifyCodes[channel];
+  if(new Date(entry.expiresAt).getTime()<Date.now()){ delete acc.verifyCodes[channel]; localStorage.setItem('dk_client_auth_v1',JSON.stringify(acc)); return {ok:false,error:'Код истёк. Запросите новый.'}; }
+  if(String(code).trim()!==String(entry.code||'')) return {ok:false,error:'Неверный код подтверждения.'};
+  if(channel==='email') acc.emailVerifiedAt=new Date().toISOString();
+  else{ acc.phone=entry.value; acc.pendingPhone=''; acc.phoneVerifiedAt=new Date().toISOString(); }
+  delete acc.verifyCodes[channel];
+  localStorage.setItem('dk_client_auth_v1',JSON.stringify(acc));
+  const profile=cabProfileFromDemo(acc); cabApplyProfile(profile);
+  return {ok:true,profile};
+}
+async function cabDeleteAccount(password){
+  if(serverMode){
+    const r=await apiPost({action:'clientDeleteAccount',token:cabToken(),password}).catch(()=>null);
+    if(!r||!r.ok) return {ok:false,error:(r&&r.error)||'Не удалось удалить аккаунт.'};
+    cabClearTokenStores();
+    prefs.client={name:'',phone:'',email:'',telegram:'',birthDate:'',avatarDataUrl:''}; prefs.cabinetSessions=[]; prefs.cabinetLoginHistory=[];
+    DB.notifications=[]; savePrefs(); saveLocalDB();
+    return {ok:true};
+  }
+  const acc=cabAccount(); if(!acc) return {ok:false,error:'Сессия истекла.'};
+  if((await dkHash(password))!==acc.passHash) return {ok:false,error:'Пароль введён неверно. Удаление отменено.'};
+  const nowIso=new Date().toISOString();
+  const em=(acc.email||'').toLowerCase(), ph=cabPhoneKey(acc.phone);
+  (DB.bookings||[]).forEach(b=>{
+    if(!((b.email||'').toLowerCase()===em||cabPhoneKey(b.phone)===ph)) return;
+    if(ACTIVE_BOOKING_STATUSES_UI.includes(b.status)&&new Date(b.startsAt).getTime()>Date.now()){
+      b.status='cancelled'; b.cancelledAt=nowIso; b.cancelReason={key:'account_deleted',label:'Аккаунт удалён клиентом',comment:'',by:'client',byEmail:em,at:nowIso};
+      pushBookingHistory(b,{type:'cancelled',actor:'client',byEmail:em,reason:b.cancelReason});
+    }
+    b.clientName='Удалённый клиент'; b.phone=''; b.email=''; b.telegram=''; b.comment=''; b.clientEmail=''; b.updatedAt=nowIso;
+  });
+  DB.notifications=(DB.notifications||[]).filter(n=>String(n.email||'').toLowerCase()!==em);
+  DB.clients=(DB.clients||[]).filter(c=>String(c.email||'').toLowerCase()!==em&&cabPhoneKey(c.phone)!==ph);
+  localStorage.removeItem('dk_client_auth_v1');
+  cabClearTokenStores();
+  prefs.client={name:'',phone:'',email:'',telegram:'',birthDate:'',avatarDataUrl:''}; prefs.favorites=[]; prefs.cabinetSessions=[]; prefs.cabinetLoginHistory=[]; prefs.pushSub=null;
+  savePrefs(); saveLocalDB();
+  return {ok:true};
+}
+const ACTIVE_BOOKING_STATUSES_UI=['new','confirmed','arrived','in_progress'];
+function bookingCard(b,opts={}){
+  const svc=svcById(b.serviceId);
+  const canChange=cabBookingChangeCheck(b).ok;
+  const chk=cabBookingChangeCheck(b);
+  const addr=[DB.settings.address,DB.settings.metro?'метро '+DB.settings.metro:''].filter(Boolean).join(' · ');
+  let html='<article class="booking-item"><div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start"><h4>'+esc(b.serviceTitle)+'</h4><span class="status st-'+esc(b.status)+'">'+esc(statusLabel(b.status))+'</span></div>'
+    +'<div class="bk-meta"><span class="tag dur">'+esc(fmtWhen(b.startsAt))+'</span><span class="tag">'+esc(b.masterName||'Оксана')+'</span><span class="tag">'+esc(FORMAT_LABEL[b.format]||b.format||'')+'</span>'+(b.durationMin?'<span class="tag">'+b.durationMin+' мин</span>':'')+(b.priceNote?'<span class="tag price">'+esc(b.priceNote)+'</span>':'')+(b.code?'<span class="tag">'+esc(b.code)+'</span>':'')+'</div>'
+    +(addr?'<p class="hint" style="margin-top:2px">'+esc(addr)+'</p>':'')
+    +(b.comment?'<p class="hint" style="color:#68766d">Комментарий: '+esc(b.comment)+'</p>':'')
+    +(b.cancelReason?'<p class="hint" style="color:#8d2432;margin-top:6px">Отмена: '+esc(b.cancelReason.label||b.cancelReason.key)+(b.cancelReason.comment?' — '+esc(b.cancelReason.comment):'')+'</p>':'');
+  if(opts.cabinet){
+    html+='<div class="cab-booking-actions">'
+      +'<button type="button" class="btn small" data-cabdetail="'+b.id+'">Подробнее</button>'
+      +(canChange?'<button type="button" class="btn small ghost" style="color:var(--green2);border-color:#b7a77f" data-resched="'+b.id+'">Перенести</button><button type="button" class="btn small ghost" style="color:var(--burgundy);border-color:#d8a7ad" data-cancel="'+b.id+'">Отменить</button>':'')
+      +(cabBookingCategory(b)==='history'&&b.serviceId?'<button type="button" class="btn small ghost" style="color:var(--green2);border-color:#b7a77f" data-repeat="'+b.serviceId+'">Повторить</button>':'')
+      +'</div>';
+    if(!canChange&&cabBookingCategory(b)==='upcoming') html+='<p class="hint" style="margin-top:8px">'+esc(chk.error)+'</p>';
+  }else if(opts.actions&&(canChange||['new','confirmed'].includes(b.status))){
+    html+='<div class="btn-row">'+(['new','confirmed'].includes(b.status)?'<button class="btn small ghost" style="color:var(--green2);border-color:#b7a77f" data-resched="'+b.id+'">Перенести</button>':'')+(['new','confirmed'].includes(b.status)?'<button class="btn small ghost" style="color:var(--burgundy);border-color:#d8a7ad" data-cancel="'+b.id+'">Отменить</button>':'')+'</div>';
+  }
+  return html+'</article>';
+}
+function bindCabBookingButtons(root){
+  const scope=root||document;
+  $$('[data-cabdetail]',scope).forEach(x=>x.onclick=()=>openBookingDetail(x.dataset.cabdetail));
+  $$('[data-cancel]',scope).forEach(x=>x.onclick=()=>openCabCancel(x.dataset.cancel));
+  $$('[data-resched]',scope).forEach(x=>x.onclick=()=>openClientReschedule(x.dataset.resched));
+  $$('[data-repeat]',scope).forEach(x=>x.onclick=()=>openBooking({serviceId:x.dataset.repeat}));
+  $$('[data-cabbook]',scope).forEach(x=>x.onclick=()=>openBooking({serviceId:x.dataset.cabbook||undefined}));
+  $$('[data-cabtabgoto]',scope).forEach(x=>x.onclick=()=>{ cabTab=x.dataset.cabtabgoto||'services'; renderCabinetNow(); });
+}
+function cabNotifIcon(type){
+  return ({booking_created:'✓',booking_confirmed:'✓',booking_status:'◆',booking_rescheduled:'◷',booking_cancelled:'✕',reminder:'♢',security:'⬢',message:'✉',service:'✂'}[type]||'♢');
+}
+function cabNotifItem(n){
+  return '<button type="button" class="cab-notif'+(n.read?'':' unread')+'" data-notif="'+n.id+'"><span class="cab-notif-ic">'+cabNotifIcon(n.type)+'</span><span style="flex:1;min-width:0"><b>'+esc(n.title)+'</b><p>'+esc(n.body)+'</p><time>'+esc(fmtWhen(n.createdAt))+'</time></span>'+(n.read?'':'<span class="tag warn">новое</span>')+'</button>';
+}
+function bindCabNotifButtons(root){
+  const scope=root||document;
+  $$('[data-notif]',scope).forEach(el=>el.onclick=async()=>{
+    const id=el.dataset.notif;
+    const n=cabNotificationsList().find(x=>x.id===id);
+    await cabMarkNotification(id,false);
+    renderCabinetNow();
+    if(n&&n.bookingId&&DB.bookings.some(b=>b.id===n.bookingId)) openBookingDetail(n.bookingId);
+  });
+}
+function renderCabHome(mine){
+  const upcoming=mine.filter(b=>cabBookingCategory(b)==='upcoming');
+  const history=mine.filter(b=>cabBookingCategory(b)==='history');
+  const next=upcoming.find(b=>['new','confirmed','arrived','in_progress'].includes(b.status))||upcoming[0]||null;
+  const nb=$('#cabNextBooking');
+  if(nb){
+    if(next){
+      const chk=cabBookingChangeCheck(next);
+      nb.innerHTML='<div class="cab-next"><div class="cab-next-kicker">Ближайшая запись</div><h3>'+esc(next.serviceTitle)+'</h3><div class="cab-next-when">'+esc(fmtWhen(next.startsAt))+'</div>'
+        +'<div class="bk-meta"><span class="status st-'+esc(next.status)+'">'+esc(statusLabel(next.status))+'</span><span class="tag">'+esc(next.masterName||'Оксана')+'</span>'+(next.priceNote?'<span class="tag price">'+esc(next.priceNote)+'</span>':'')+(next.code?'<span class="tag">'+esc(next.code)+'</span>':'')+'</div>'
+        +(chk.ok?'':'<p class="hint" style="margin-bottom:10px">'+esc(chk.error)+'</p>')
+        +'<div class="cab-booking-actions"><button type="button" class="btn small" data-cabdetail="'+next.id+'">Подробности</button>'
+        +(chk.ok?'<button type="button" class="btn small ghost" style="color:var(--green2);border-color:#b7a77f" data-resched="'+next.id+'">Перенести</button><button type="button" class="btn small ghost" style="color:var(--burgundy);border-color:#d8a7ad" data-cancel="'+next.id+'">Отменить</button>':'')
+        +'</div></div>';
+    }else{
+      nb.innerHTML='<div class="cab-empty"><img src="assets/studio-wide.jpg?v=2" alt=""><div class="cab-empty-in"><h3>Пока нет предстоящих записей</h3><p class="hint">Выберите услугу, удобное время — и запись сразу появится здесь.</p><div style="margin-top:14px"><button type="button" class="btn small" data-cabtabgoto="services">Выбрать услугу</button></div></div></div>';
+    }
+    bindCabBookingButtons(nb);
+  }
+  const st=$('#cabStats');
+  if(st){
+    const done=mine.filter(b=>b.status==='done').length;
+    const cancelled=mine.filter(b=>b.status==='cancelled').length;
+    st.innerHTML='<div class="cab-stat"><b>'+mine.length+'</b><span>всего записей</span></div><div class="cab-stat"><b>'+upcoming.length+'</b><span>предстоящих</span></div><div class="cab-stat"><b>'+done+'</b><span>завершённых посещений</span></div><div class="cab-stat"><b>'+cancelled+'</b><span>отменённых</span></div>';
+  }
+  const hb=$('#cabHomeBookings');
+  if(hb){
+    hb.innerHTML=upcoming.length?upcoming.slice(0,3).map(b=>bookingCard(b,{cabinet:true})).join(''):'<div class="cab-sectioncard"><p class="hint">Ближайших записей пока нет.</p></div>';
+    bindCabBookingButtons(hb);
+  }
+  const hn=$('#cabHomeNotifications');
+  if(hn){
+    const list=cabNotificationsList().slice(0,3);
+    hn.innerHTML=list.length?list.map(cabNotifItem).join(''):'<div class="cab-sectioncard"><p class="hint">Уведомлений ещё нет. Здесь появятся подтверждения, переносы и напоминания.</p></div>';
+    bindCabNotifButtons(hn);
+  }
+  const rb=$('#cabRepeatBox');
+  if(rb){
+    const lastDone=[...history].reverse().find(b=>b.serviceId&&['done','new','confirmed'].includes(b.status));
+    rb.innerHTML=lastDone?'<h3 class="cab-h3">Повторить последнее</h3><div class="cab-sectioncard" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:180px"><b style="color:var(--green2)">'+esc(lastDone.serviceTitle)+'</b><div class="hint">'+esc(fmtWhen(lastDone.startsAt))+' · '+esc(statusLabel(lastDone.status))+'</div></div><button type="button" class="btn small" data-repeat="'+lastDone.serviceId+'">Записаться ещё раз</button></div>':'';
+    bindCabBookingButtons(rb);
+  }
+}
+function renderCabBookings(mine){
+  const upBtn=$('#cabBkUpBtn'), histBtn=$('#cabBkHistBtn');
+  if(upBtn) upBtn.classList.toggle('on',cabBkFilter==='upcoming');
+  if(histBtn) histBtn.classList.toggle('on',cabBkFilter==='history');
+  const box=$('#myBookings'); if(!box) return;
+  let list=mine.filter(b=>cabBookingCategory(b)===cabBkFilter);
+  if(cabBkFilter==='history') list=[...list].reverse();
+  box.innerHTML=list.length?list.map(b=>bookingCard(b,{cabinet:true})).join('')
+    :'<div class="cab-empty"><div class="cab-empty-in"><h3>'+(cabBkFilter==='upcoming'?'Предстоящих записей пока нет':'История пуста')+'</h3><p class="hint">'+(cabBkFilter==='upcoming'?'Выберите услугу и удобное время — запись появится здесь.':'После визитов и отмен здесь будет история вашего взаимодействия со студией.')+'</p>'+(cabBkFilter==='upcoming'?'<div style="margin-top:14px"><button type="button" class="btn small" data-cabtabgoto="services">Выбрать услугу</button></div>':'')+'</div></div>';
+  bindCabBookingButtons(box);
+}
+function cabCalStatusClass(b){
+  if(b.status==='cancelled'||b.status==='no_show') return 'bad';
+  if(b.status==='new') return 'wait';
+  if(['confirmed','arrived','in_progress'].includes(b.status)) return 'ok';
+  return '';
+}
+function cabDayBookings(day,mine){ return mine.filter(b=>cabBookingDay(b)===day).sort((a,b)=>new Date(a.startsAt)-new Date(b.startsAt)); }
+function cabCalCell(day,mine,opts={}){
+  const list=cabDayBookings(day,mine);
+  const dots=list.slice(0,3).map(b=>'<i class="'+cabCalStatusClass(b)+'"></i>').join('');
+  const d=cabParseDay(day);
+  return '<button type="button" class="cab-cal-cell'+(opts.out?' out':'')+(day===cabTodayKey()?' today':'')+(day===cabCalSelected?' sel':'')+'" data-caldate="'+day+'" aria-label="'+esc(cabFmtDay(day))+'"><span>'+d.getDate()+'</span>'+(dots?'<span class="cab-cal-dots">'+dots+'</span>':'')+'</button>';
+}
+function renderCabCalendar(mine){
+  if(!cabCalCursor) cabCalCursor=cabTodayKey();
+  if(!cabCalSelected) cabCalSelected=cabTodayKey();
+  $$('#cabPanel-calendar [data-calview]').forEach(b=>b.classList.toggle('on',b.dataset.calview===cabCalView));
+  const titleEl=$('#cabCalTitle'), calEl=$('#cabCalendar'), dayEl=$('#cabDayBookings'), listEl=$('#cabCalList'), dayTitle=$('#cabDayTitle');
+  if(!calEl) return;
+  const cursor=cabParseDay(cabCalCursor);
+  let title='';
+  if(cabCalView==='month'){
+    title=cursor.toLocaleDateString('ru-RU',{month:'long',year:'numeric'});
+    const first=new Date(cursor.getFullYear(),cursor.getMonth(),1);
+    let lead=(first.getDay()+6)%7;
+    const start=new Date(first.getFullYear(),first.getMonth(),1-lead);
+    let html='<div class="cab-cal-grid">'+['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>'<div class="cab-cal-dow">'+x+'</div>').join('');
+    for(let i=0;i<42;i++){
+      const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i);
+      html+=cabCalCell(dateKey(d),mine,{out:d.getMonth()!==cursor.getMonth()});
+    }
+    calEl.innerHTML=html+'</div>';
+  }else if(cabCalView==='week'){
+    const monday=new Date(cursor.getFullYear(),cursor.getMonth(),cursor.getDate()-((cursor.getDay()+6)%7));
+    const sunday=new Date(monday.getFullYear(),monday.getMonth(),monday.getDate()+6);
+    title=monday.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+' — '+sunday.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+    let html='<div class="cab-week">';
+    for(let i=0;i<7;i++){
+      const d=new Date(monday.getFullYear(),monday.getMonth(),monday.getDate()+i);
+      html+='<div>'+cabCalCell(dateKey(d),mine)+'</div>';
+    }
+    calEl.innerHTML=html+'</div>';
+  }else{
+    title='Ближайшие события';
+    calEl.innerHTML='';
+  }
+  if(titleEl) titleEl.textContent=title;
+  const dayList=cabDayBookings(cabCalSelected,mine);
+  if(dayTitle) dayTitle.textContent='Записи · '+cabFmtDay(cabCalSelected);
+  if(dayEl){
+    dayEl.innerHTML=dayList.length?dayList.map(b=>bookingCard(b,{cabinet:true})).join(''):'<div class="cab-sectioncard"><p class="hint">В этот день записей нет.</p></div>';
+    bindCabBookingButtons(dayEl);
+  }
+  if(listEl){
+    if(cabCalView==='list'){
+      const upcoming=mine.filter(b=>cabBookingCategory(b)==='upcoming');
+      listEl.innerHTML='<h3 class="cab-h3">События по порядку</h3>'+(upcoming.length?upcoming.map(b=>bookingCard(b,{cabinet:true})).join(''):'<div class="cab-sectioncard"><p class="hint">Предстоящих событий нет.</p></div>');
+      bindCabBookingButtons(listEl);
+    }else listEl.innerHTML='';
+  }
+  $$('#cabCalendar [data-caldate], #cabCalendar .cab-cal-cell[data-caldate]').forEach(cell=>cell.onclick=()=>{
+    cabCalSelected=cell.dataset.caldate;
+    if(cabCalView==='month'){
+      const d=cabParseDay(cabCalSelected);
+      if(d.getMonth()!==cursor.getMonth()||d.getFullYear()!==cursor.getFullYear()) cabCalCursor=cabCalSelected;
+    }
+    renderCabCalendar(clientBookings());
+  });
+}
+function renderCabServices(){
+  const dirsEl=$('#cabSvcDirs');
+  if(dirsEl){
+    const chips=[{id:'all',title:'Все'},...DIRECTIONS.map(d=>({id:d.id,title:d.title}))];
+    dirsEl.innerHTML=chips.map(d=>'<button type="button" class="fchip'+(cabSvcDir===d.id?' on':'')+'" data-cabsvcdir="'+d.id+'" style="'+(cabSvcDir===d.id?'':'color:var(--green2);border-color:#b7a77f;background:#fffdf7')+'">'+esc(d.title)+'</button>').join('');
+    $$('#cabSvcDirs [data-cabsvcdir]').forEach(b=>b.onclick=()=>{ cabSvcDir=b.dataset.cabsvcdir; renderCabServices(); });
+  }
+  const listEl=$('#cabSvcList'); if(!listEl) return;
+  const q=cabSvcQuery.trim().toLowerCase();
+  const mine=clientBookings();
+  const visited=new Set(mine.map(b=>b.serviceId).filter(Boolean));
+  const services=DB.services.filter(s=>s.active!==false&&(cabSvcDir==='all'||s.direction===cabSvcDir)&&(!q||(s.title+' '+s.subcategory+' '+(s.description||'')+' '+dirById(s.direction).title).toLowerCase().includes(q)));
+  listEl.innerHTML=services.length?services.map(s=>{
+    const fav=(prefs.favorites||[]).includes(s.id);
+    return '<div class="cab-svcrow"><div class="cab-svcrow-main"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><h4>'+esc(s.title)+'</h4>'+(visited.has(s.id)?'<span class="tag cab-verified">вы были</span>':'')+'</div>'
+      +'<div class="hint">'+esc(dirById(s.direction).title)+' · '+esc(s.subcategory)+'</div><p>'+esc(s.description||'')+'</p>'
+      +'<div class="bk-meta"><span class="tag price">'+esc(priceLabel(s))+'</span><span class="tag dur">'+s.durationMin+' мин</span>'+(s.needsConsult?'<span class="tag warn">сначала консультация</span>':'')+'</div>'
+      +'<div style="display:flex;gap:9px;flex-wrap:wrap"><button type="button" class="btn small" data-cabbooksvc="'+s.id+'">Записаться</button><button type="button" class="btn small ghost" style="color:var(--green2);border-color:#b7a77f" data-cabsvcdetail="'+s.id+'">Подробнее</button></div></div>'
+      +'<button type="button" class="cab-fav'+(fav?' on':'')+'" data-cabfav="'+s.id+'" aria-label="В избранное">'+(fav?'♥':'♡')+'</button></div>';
+  }).join(''):'<div class="cab-sectioncard"><p class="hint">Услуги по запросу не найдены. Попробуйте другое название.</p></div>';
+  $$('#cabSvcList [data-cabbooksvc]').forEach(b=>b.onclick=()=>openBooking({serviceId:b.dataset.cabbooksvc}));
+  $$('#cabSvcList [data-cabsvcdetail]').forEach(b=>b.onclick=()=>openCabServiceDetail(b.dataset.cabsvcdetail));
+  $$('#cabSvcList [data-cabfav]').forEach(b=>b.onclick=()=>toggleCabFav(b.dataset.cabfav));
+  const favBox=$('#myFavs');
+  if(favBox){
+    const favs=(prefs.favorites||[]).map(svcById).filter(Boolean);
+    favBox.innerHTML=favs.length?favs.map(s=>'<div class="cab-svcrow"><div class="cab-svcrow-main"><b style="color:var(--green2)">'+esc(s.title)+'</b><div class="hint">'+s.durationMin+' мин · '+esc(priceLabel(s))+'</div></div><button type="button" class="btn small" data-cabbooksvc2="'+s.id+'">Записаться</button><button type="button" class="cab-fav on" data-cabfav="'+s.id+'" aria-label="Убрать из избранного">♥</button></div>').join('')
+      :'<div class="cab-sectioncard"><p class="hint">Избранного пока нет — нажимайте сердечко ♡ на карточках услуг.</p></div>';
+    $$('#myFavs [data-cabbooksvc2]').forEach(b=>b.onclick=()=>openBooking({serviceId:b.dataset.cabbooksvc2}));
+    $$('#myFavs [data-cabfav]').forEach(b=>b.onclick=()=>toggleCabFav(b.dataset.cabfav));
+  }
+}
+function toggleCabFav(id){
+  if(!Array.isArray(prefs.favorites)) prefs.favorites=[];
+  const ix=prefs.favorites.indexOf(id);
+  if(ix>=0) prefs.favorites.splice(ix,1); else prefs.favorites.push(id);
+  savePrefs(); renderCabServices(); if(typeof renderCatalog==='function') renderCatalog();
+}
+function renderCabNotifications(){
+  const box=$('#cabNotifList'); if(!box) return;
+  const list=cabNotificationsList();
+  box.innerHTML=list.length?list.map(cabNotifItem).join(''):'<div class="cab-empty"><div class="cab-empty-in"><h3>Уведомлений пока нет</h3><p class="hint">Здесь появятся создание, подтверждение, перенос и отмена записи, а также напоминания.</p></div></div>';
+  bindCabNotifButtons(box);
+}
+function cabSetField(id,value){
+  const el=document.getElementById(id); if(!el) return;
+  if(document.activeElement===el) return;
+  if(el.value!==String(value||'')) el.value=value||'';
+}
+function cabInitials(name){
+  const parts=String(name||'').trim().split(/\s+/).filter(Boolean);
+  return ((parts[0]||'?').charAt(0)+(parts[1]?parts[1].charAt(0):'')).toUpperCase();
+}
+function cabApplyAvatar(el){
+  if(!el) return;
+  const av=prefs.client.avatarDataUrl||'';
+  if(av){ el.style.backgroundImage='url("'+String(av).replace(/"/g,'')+'")'; el.textContent=''; }
+  else{ el.style.backgroundImage=''; el.textContent=cabInitials(prefs.client.name||'?'); }
+}
+function cabSessionsList(){
+  if(serverMode) return prefs.cabinetSessions||[];
+  const acc=cabAccount(); if(!acc) return [];
+  const sid=cabDemoSessionId();
+  return (acc.sessions||[]).map(s=>({...s,current:s.id===sid}));
+}
+function cabLoginHistoryList(){
+  if(serverMode) return prefs.cabinetLoginHistory||prefs.cabinetProfile?.loginHistory||[];
+  const acc=cabAccount(); return acc?(acc.loginHistory||[]):[];
+}
+function renderCabProfile(){
+  cabSetField('clName',prefs.client.name||'');
+  cabSetField('clPhone',prefs.client.pendingPhone||prefs.client.phone||'');
+  cabSetField('clEmail',prefs.client.email||'');
+  cabSetField('clTg',prefs.client.telegram||'');
+  cabSetField('clBirth',prefs.client.birthDate||'');
+  const ce=$('#clEmail'); if(ce) ce.readOnly=true;
+  cabApplyAvatar($('#clAvatarPreview'));
+  const ev=$('#cabEmailVerifyStatus'), pv=$('#cabPhoneVerifyStatus');
+  if(ev){ ev.textContent=prefs.client.emailVerified?'Email подтверждён':'Email не подтверждён'; ev.className='tag '+(prefs.client.emailVerified?'cab-verified':'cab-pending'); }
+  if(pv){
+    const pending=prefs.client.pendingPhone&&cabPhoneKey(prefs.client.pendingPhone)!==cabPhoneKey(prefs.client.phone);
+    pv.textContent=pending?'Новый телефон ждёт подтверждения':(prefs.client.phoneVerified?'Телефон подтверждён':'Телефон не подтверждён');
+    pv.className='tag '+((prefs.client.phoneVerified&&!pending)?'cab-verified':'cab-pending');
+  }
+  const ntIn=$('#ntInApp'), ntEm=$('#ntEmail');
+  if(ntIn&&document.activeElement!==ntIn) ntIn.checked=prefs.notify.inApp!==false;
+  if(ntEm&&document.activeElement!==ntEm) ntEm.checked=prefs.notify.email!==false;
+  const n24=$('#ntRemind24'), n2=$('#ntRemind2'), nm=$('#ntMarketing'), nch=$('#ntChannel');
+  if(n24&&document.activeElement!==n24) n24.checked=prefs.notify.remind24h!==false;
+  if(n2&&document.activeElement!==n2) n2.checked=prefs.notify.remind2h!==false;
+  if(nm&&document.activeElement!==nm) nm.checked=!!prefs.notify.marketing;
+  if(nch&&document.activeElement!==nch) nch.value=prefs.notify.channel||'push';
+  const sessBox=$('#cabSessions');
+  if(sessBox){
+    const sessions=cabSessionsList();
+    sessBox.innerHTML=sessions.length?sessions.map(s=>'<div class="cab-session"><div style="min-width:0"><b style="color:var(--green2)">'+esc(s.label||'Это устройство')+'</b>'+(s.current?' <span class="tag cab-verified">текущая</span>':'')+'<small>Вход: '+esc(fmtWhen(s.createdAt||new Date().toISOString()))+'<br>Активность: '+esc(fmtWhen(s.lastSeenAt||s.createdAt||new Date().toISOString()))+'</small></div>'+(s.current?'':'<button type="button" class="btn small ghost" style="color:var(--burgundy);border-color:#d8a7ad" data-revokesession="'+s.id+'">Завершить</button>')+'</div>').join('')
+      :'<p class="hint">Активные сессии не загружены. Обновите кабинет.</p>';
+    $$('#cabSessions [data-revokesession]').forEach(b=>b.onclick=async()=>{
+      const r=await cabRevokeSession(b.dataset.revokesession);
+      if(!r.ok){ toast(r.error||'Не удалось завершить сессию.','err'); return; }
+      renderCabinetNow(); toast('Сессия завершена.');
+    });
+  }
+  const histBox=$('#cabLoginHistory');
+  if(histBox){
+    const hist=cabLoginHistoryList().slice(0,8);
+    histBox.innerHTML=hist.length?hist.map(h=>'<div class="cab-docs-item"><div><b style="color:var(--green2);font-size:14px">'+esc(h.result==='ok'?'Успешный вход':h.result==='fail'?'Неудачная попытка входа':h.result||'Вход')+'</b><div class="hint">'+esc(h.label||'')+'</div></div><span class="hint">'+esc(fmtWhen(h.at))+'</span></div>').join('')
+      :'<p class="hint">История входов пока пуста.</p>';
+  }
+  renderCabDocs();
+}
+function renderCabDocs(){
+  const box=$('#cabDocs'); if(!box) return;
+  const mine=clientBookings();
+  const items=[];
+  [...mine].reverse().forEach(b=>{
+    items.push({kind:'Подтверждение записи',title:b.serviceTitle,meta:(b.code||'')+' · '+fmtWhen(b.startsAt)+' · '+statusLabel(b.status),id:b.id});
+    if(b.cancelReason) items.push({kind:'Отмена записи',title:b.serviceTitle,meta:(b.cancelReason.label||'')+(b.cancelReason.comment?' — '+b.cancelReason.comment:'')+' · '+fmtWhen(b.cancelReason.at||b.cancelledAt||b.updatedAt||b.startsAt),id:b.id});
+    (b.history||[]).filter(e=>['rescheduled','status_changed','cancelled'].includes(e.type)).forEach(e=>{
+      items.push({kind:e.type==='rescheduled'?'История изменения':e.type==='cancelled'?'История отмены':'Изменение статуса',title:b.serviceTitle,meta:fmtWhen(e.at)+(e.to&&e.to.startsAt?' → '+fmtWhen(e.to.startsAt):'')+(e.to&&e.to.status?' · '+statusLabel(e.to.status):''),id:b.id});
+    });
+  });
+  box.innerHTML=items.length?items.slice(0,30).map(it=>'<div class="cab-docs-item"><div style="min-width:0"><div class="hint" style="text-transform:uppercase;letter-spacing:.06em;font-size:11px;font-weight:800">'+esc(it.kind)+'</div><b style="color:var(--green2)">'+esc(it.title)+'</b><div class="hint">'+esc(it.meta)+'</div></div>'+(it.id?'<button type="button" class="btn small ghost" style="color:var(--green2);border-color:#b7a77f" data-cabdetail="'+it.id+'">Открыть</button>':'')+'</div>').join('')
+    :'<p class="hint">Документы появятся после первой записи: здесь будут подтверждения и история изменений.</p>';
+  bindCabBookingButtons(box);
+}
+function renderCabinetNow(){
   const authed=clientAuthed();
   const authEl=$('#cabAuth'), appEl=$('#cabApp');
   if(authEl) authEl.hidden=authed;
   if(appEl) appEl.hidden=!authed;
+  const providers=(serverPublic&&serverPublic.oauth)||prefs.cabinetOAuth||{};
+  const vkSoon=$('#cabVkSoon'), yaSoon=$('#cabYandexSoon');
+  if(vkSoon) vkSoon.textContent=providers.vk&&providers.vk.configured?'ключи заданы':'не подключено';
+  if(yaSoon) yaSoon.textContent=providers.yandex&&providers.yandex.configured?'ключи заданы':'не подключено';
   if(!authed) return;
-  const avEl=$('#cabAvatar'); if(avEl) avEl.textContent=((prefs.client.name||'?').trim().charAt(0)||'?').toUpperCase();
-  const unEl=$('#cabUserName'); if(unEl) unEl.textContent=prefs.client.name||'Мой кабинет';
-  const ueEl=$('#cabUserEmail'); if(ueEl) ueEl.textContent=prefs.client.email||'';
-  const ceEl=$('#clEmail'); if(ceEl) ceEl.readOnly=true;
-  $('#clName').value=prefs.client.name||''; $('#clPhone').value=prefs.client.phone||'';
-  $('#clEmail').value=prefs.client.email||''; $('#clTg').value=prefs.client.telegram||'';
-  $('#ntRemind24').checked=prefs.notify.remind24h!==false;
-  $('#ntRemind2').checked=prefs.notify.remind2h!==false;
-  $('#ntMarketing').checked=!!prefs.notify.marketing;
-  $('#ntChannel').value=prefs.notify.channel||'push';
-  renderPushStatus();
+  if(!serverMode){
+    const acc=cabAccount();
+    if(acc){ prefs.cabinetSessions=acc.sessions||[]; prefs.cabinetLoginHistory=acc.loginHistory||[]; }
+  }
+  const first=(prefs.client.name||'').trim().split(/\s+/)[0]||'';
+  const greet=$('#cabGreet'); if(greet) greet.textContent=first?('Здравствуйте, '+first):'Здравствуйте';
+  cabApplyAvatar($('#cabAvatar'));
+  const un=$('#cabUserName'); if(un) un.textContent=prefs.client.name||'Мой кабинет';
+  const ue=$('#cabUserEmail'); if(ue) ue.textContent=prefs.client.email||prefs.client.phone||'';
+  const unread=cabUnreadCount();
+  const badge=$('#cabUnreadBadge'), navBadge=$('#cabNavUnreadBadge');
+  [badge,navBadge].forEach(b=>{ if(b){ b.hidden=!unread; b.textContent=unread; }});
+  $$('#cabNav [data-cabtab]').forEach(b=>b.classList.toggle('on',b.dataset.cabtab===cabTab));
+  $$('.cab-page').forEach(p=>{ p.hidden=p.id!=='cabPanel-'+cabTab; });
   const mine=clientBookings();
-  const upcoming=mine.filter(b=>!['done','cancelled','no_show'].includes(b.status)&&new Date(b.startsAt)>=new Date(new Date().toDateString()));
-  const past=mine.filter(b=>['done','no_show'].includes(b.status)||new Date(b.startsAt)<new Date());
-  $('#myBookings').innerHTML=(upcoming.length?upcoming.map(b=>bookingCard(b,{actions:true})).join(''):'<div class="panel light">Предстоящих записей пока нет. Выберите услугу и свободное время — запись появится здесь.<br><button class="btn small" style="margin-top:12px" data-book="">Записаться</button></div>')
-    +(past.length?'<h3 style="font-size:20px;margin:22px 0 12px;color:var(--milk)">История</h3>'+past.map(b=>bookingCard(b)).join(''):'');
-  $$('#myBookings [data-book]').forEach(b=>b.onclick=()=>openBooking({}));
-  $$('#myBookings [data-cancel]').forEach(b=>b.onclick=()=>clientCancelBooking(b.dataset.cancel));
-  $$('#myBookings [data-resched]').forEach(b=>b.onclick=()=>openClientReschedule(b.dataset.resched));
-  const favs=prefs.favorites.map(svcById).filter(Boolean);
-  $('#myFavs').innerHTML=favs.length?favs.map(s=>'<div class="booking-item" style="display:flex;justify-content:space-between;gap:12px;align-items:center"><div><b>'+esc(s.title)+'</b><div class="hint" style="color:#7a857c">'+s.durationMin+' мин · '+esc(priceLabel(s))+'</div></div><button class="btn small" data-book="'+s.id+'">Записаться</button></div>').join('')
-    :'<div class="panel light">Избранного пока нет — нажимайте сердечко ♡ на карточках услуг.</div>';
-  $$('#myFavs [data-book]').forEach(b=>b.onclick=()=>openBooking({serviceId:b.dataset.book}));
+  renderCabHome(mine);
+  renderCabBookings(mine);
+  renderCabCalendar(mine);
+  renderCabServices();
+  renderCabNotifications();
+  renderCabProfile();
+  renderPushStatus();
+  const mb=$('#cabSvcSearch');
+  if(mb&&document.activeElement!==mb) mb.value=cabSvcQuery;
 }
-async function clientUpdateBooking(id,patch){
+function renderCabinet(){
+  renderCabinetNow();
+  if(serverMode&&clientAuthed()) refreshCabinetFromServer(false).then(changed=>{ if(changed) renderCabinetNow(); });
+}
+function showCabSheet(html){
+  const wrap=$('#cabSheetWrap'), sheet=$('#cabSheet');
+  if(!wrap||!sheet) return;
+  sheet.innerHTML=html;
+  wrap.hidden=false;
+  $$('#cabSheet [data-cabsheetclose]').forEach(b=>b.onclick=closeCabSheet);
+  const focusEl=sheet.querySelector('input:not([type=hidden]),textarea,select,button:not([data-cabsheetclose])');
+  if(focusEl) setTimeout(()=>focusEl.focus({preventScroll:true}),30);
+}
+function closeCabSheet(){
+  const wrap=$('#cabSheetWrap'), sheet=$('#cabSheet');
+  if(wrap) wrap.hidden=true;
+  if(sheet) sheet.innerHTML='';
+}
+function cabSheetOpen(){ const w=$('#cabSheetWrap'); return !!(w&&!w.hidden); }
+function replaceBookingInDB(nb){
+  if(!nb||!nb.id) return;
+  const ix=(DB.bookings||[]).findIndex(x=>x.id===nb.id);
+  if(ix>=0) DB.bookings[ix]={...DB.bookings[ix],...nb}; else DB.bookings.push(nb);
+}
+async function clientCancelBooking(id,reasonKey,comment,idempotencyKey,actor){
   const b=DB.bookings.find(x=>x.id===id); if(!b) return false;
+  const reasonDef=CAB_CANCEL_REASONS.find(r=>r.key===reasonKey)||CAB_CANCEL_REASONS[0];
+  const cleanComment=String(comment||'').trim().slice(0,500);
+  if(reasonDef.key==='other'&&cleanComment.length<3){ toast('Для причины «Другая» напишите короткий комментарий.','err'); return false; }
+  const chk=cabBookingChangeCheck(b);
+  if(!chk.ok){ toast(chk.error,'err'); return false; }
   if(serverMode){
-    const r=await apiPost({action:'clientUpdate',id,phone:b.phone,patch});
+    if(!(adminAuthed&&actor==='admin')){
+      const r=await apiPost({action:'clientCancelBooking',token:cabToken(),id,reason:{key:reasonDef.key,comment:cleanComment},comment:cleanComment,idempotencyKey:idempotencyKey||uid('cancel')}).catch(()=>null);
+      if(!r||!r.ok){ toast('Сервер не принял отмену: '+((r&&r.error)||'проверьте соединение.'),'err'); return false; }
+      if(r.booking) replaceBookingInDB(r.booking);
+      await refreshCabinetFromServer(true);
+      return true;
+    }
+    const r=await apiPost({action:'clientUpdate',id,phone:b.phone,patch:{status:'cancelled',cancelReason:{key:reasonDef.key,label:reasonDef.label,comment:cleanComment}}}).catch(()=>null);
+    if(!r||!r.ok){ toast('Сервер не принял отмену: '+((r&&r.error)||''),'err'); return false; }
+  }
+  const nowIso=new Date().toISOString();
+  b.status='cancelled'; b.cancelledAt=nowIso;
+  b.cancelReason={key:reasonDef.key,label:reasonDef.label,comment:cleanComment,by:'client',byEmail:prefs.client.email||'',at:nowIso};
+  b.updatedAt=nowIso;
+  pushBookingHistory(b,{type:'cancelled',actor:actor||'client',byEmail:prefs.client.email||'',reason:b.cancelReason});
+  if(!serverMode) addCabNotification('booking_cancelled','Запись отменена',b.serviceTitle+' · '+fmtWhen(b.startsAt)+'. Причина: '+reasonDef.label.toLowerCase()+'. Слот освобождён.',b.id,{reason:reasonDef.key});
+  addPushLog({type:'cancelled',toLabel:'админ студии',title:'Отмена записи '+(b.code||''),body:b.serviceTitle+' · '+fmtWhen(b.startsAt)+' · '+reasonDef.label,error:serverMode?'':'Демо-режим: уведомление только в журнале браузера.'});
+  saveLocalDB();
+  return true;
+}
+async function clientRescheduleBooking(id,startsAt,actor){
+  const b=DB.bookings.find(x=>x.id===id); if(!b) return false;
+  const chk=cabBookingChangeCheck(b);
+  if(!chk.ok){ toast(chk.error,'err'); return false; }
+  if(!startsAt||Number.isNaN(new Date(startsAt).getTime())||new Date(startsAt).getTime()<Date.now()){ toast('Новое время должно быть в будущем.','err'); return false; }
+  if(serverMode){
+    if(!(adminAuthed&&actor==='admin')){
+      const r=await apiPost({action:'clientRescheduleBooking',token:cabToken(),id,startsAt}).catch(()=>null);
+      if(!r||!r.ok){ toast('Сервер не принял перенос: '+((r&&r.error)||'проверьте соединение.'),'err'); return false; }
+      if(r.booking) replaceBookingInDB(r.booking);
+      await refreshCabinetFromServer(true);
+      return true;
+    }
+    const r=await apiPost({action:'clientUpdate',id,phone:b.phone,patch:{startsAt}}).catch(()=>null);
+    if(!r||!r.ok){ toast('Сервер не принял перенос: '+((r&&r.error)||''),'err'); return false; }
+  }else{
+    if(hasConflict(b.masterId||'oksana',startsAt,b.durationMin,b.id)){ toast('Этот слот уже занят. Выберите другое время.','err'); return false; }
+  }
+  const prev={startsAt:b.startsAt,status:b.status};
+  b.startsAt=startsAt; b.updatedAt=new Date().toISOString();
+  pushBookingHistory(b,{type:'rescheduled',actor:actor||'client',byEmail:prefs.client.email||'',from:prev,to:{startsAt}});
+  if(!serverMode) addCabNotification('booking_rescheduled','Запись перенесена',b.serviceTitle+': было '+fmtWhen(prev.startsAt)+', стало '+fmtWhen(startsAt)+'.',b.id,{});
+  addPushLog({type:'reschedule',toLabel:'админ студии',title:'Перенос записи '+(b.code||''),body:b.serviceTitle+' → '+fmtWhen(startsAt),error:serverMode?'':'Демо-режим: уведомление только в журнале браузера.'});
+  saveLocalDB();
+  return true;
+}
+async function clientUpdateBooking(id,patch,opts={}){
+  const b=DB.bookings.find(x=>x.id===id); if(!b) return false;
+  if(patch&&patch.status==='cancelled'){
+    const cr=patch.cancelReason||{};
+    return clientCancelBooking(id,cr.key||'plans',cr.comment||patch.cancelReasonComment||'',patch.idempotencyKey||uid('cancel'),opts.actor||(adminAuthed?'admin':'client'));
+  }
+  if(patch&&patch.startsAt){
+    return clientRescheduleBooking(id,patch.startsAt,opts.actor||(adminAuthed?'admin':'client'));
+  }
+  if(serverMode){
+    const r=await apiPost({action:'clientUpdate',id,phone:b.phone,token:cabToken(),patch});
     if(!r.ok){ toast('Сервер не принял изменение: '+(r.error||''),'err'); return false; }
-    Object.assign(b,patch); saveLocalDB(); return true;
   }
   Object.assign(b,patch); saveLocalDB(); return true;
 }
-async function clientCancelBooking(id){
+function openBookingDetail(id){
   const b=DB.bookings.find(x=>x.id===id); if(!b) return;
-  if(!confirm('Отменить запись «'+b.serviceTitle+'» на '+fmtWhen(b.startsAt)+'?')) return;
-  if(await clientUpdateBooking(id,{status:'cancelled'})){
-    addPushLog({type:'cancelled',toLabel:'админ студии',title:'Отмена записи '+b.code,body:b.serviceTitle+' · '+fmtWhen(b.startsAt),error:serverMode?'':'Демо-режим: уведомление только в журнале браузера.'});
-    saveLocalDB(); renderCabinet(); toast('Запись отменена.');
-  }
+  const svc=svcById(b.serviceId);
+  const chk=cabBookingChangeCheck(b);
+  const addr=[DB.settings.city,DB.settings.address,DB.settings.metro?'метро '+DB.settings.metro:''].filter(Boolean).join(', ');
+  const history=[...(b.history||[])].sort((a,b2)=>new Date(a.at)-new Date(b2.at));
+  const histHtml=history.length?'<div class="cab-timeline">'+history.map(e=>{
+    const label=({created:'Запись создана',cancelled:'Запись отменена',rescheduled:'Запись перенесена',status_changed:'Статус изменён'}[e.type]||e.type);
+    let detail='';
+    if(e.type==='rescheduled'&&e.from&&e.to) detail='Было '+fmtWhen(e.from.startsAt)+' → стало '+fmtWhen(e.to.startsAt)+'.';
+    if(e.type==='cancelled'&&e.reason) detail='Причина: '+esc(e.reason.label||e.reason.key||'')+(e.reason.comment?' — '+esc(e.reason.comment):'');
+    if(e.type==='status_changed'&&e.to) detail='Статус: '+esc(statusLabel(e.to.status||e.status||''))+'.';
+    return '<div><b>'+esc(label)+'</b> · '+esc(fmtWhen(e.at))+(detail?'<br>'+detail:'')+'</div>';
+  }).join('')+'</div>':'<p class="hint">История изменений пуста.</p>';
+  showCabSheet(
+    '<div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start"><div><h2>'+esc(b.serviceTitle)+'</h2><p class="sub" style="margin-bottom:0">'+esc(fmtWhen(b.startsAt))+' · '+(b.durationMin?b.durationMin+' мин · ':'')+esc(b.code||'')+'</p></div><button type="button" class="cab-cal-btn" data-cabsheetclose aria-label="Закрыть">×</button></div>'
+    +'<div style="margin-top:12px"><span class="status st-'+esc(b.status)+'">'+esc(statusLabel(b.status))+'</span> '+(b.priceNote?'<span class="tag price">'+esc(b.priceNote)+'</span>':'')+'</div>'
+    +'<dl class="kv" style="margin-top:16px"><dt>Дата и время</dt><dd>'+esc(fmtWhen(b.startsAt))+'</dd><dt>Длительность</dt><dd>'+(b.durationMin?b.durationMin+' мин':'—')+'</dd><dt>Специалист</dt><dd>'+esc(b.masterName||'Оксана')+'</dd><dt>Формат</dt><dd>'+esc(FORMAT_LABEL[b.format]||b.format||'в студии')+'</dd>'+(addr?'<dt>Адрес</dt><dd>'+esc(addr)+'</dd>':'')+(DB.settings.phone?'<dt>Телефон студии</dt><dd>'+esc(DB.settings.phone)+'</dd>':'')+'</dl>'
+    +(svc&&svc.prep?'<div class="sumbox" style="margin-top:16px"><b>Подготовка к визиту:</b> '+esc(svc.prep)+'</div>':'<div class="warnbox" style="margin-top:16px">Приходите за 5 минут. Если опаздываете — предупредите студию, мастер предложит удобный вариант.</div>')
+    +(b.comment?'<p class="hint" style="margin-top:12px">Ваш комментарий: '+esc(b.comment)+'</p>':'')
+    +(b.cancelReason?'<div class="warnbox" style="margin-top:14px"><b>Причина отмены:</b> '+esc(b.cancelReason.label||b.cancelReason.key)+(b.cancelReason.comment?'<br>'+esc(b.cancelReason.comment):'')+'<br>Отменено: '+esc(fmtWhen(b.cancelReason.at||b.cancelledAt||''))+'</div>':'')
+    +'<h3 style="font-size:18px;color:var(--green2);margin-top:20px">История записи</h3>'+histHtml
+    +(!chk.ok&&cabBookingCategory(b)==='upcoming'?'<div class="warnbox" style="margin-top:14px">'+esc(chk.error)+'</div>':'')
+    +'<div class="cab-booking-actions" style="margin-top:18px">'
+    +(chk.ok?'<button type="button" class="btn small ghost" style="color:var(--green2);border-color:#b7a77f" id="cabDetailResched">Перенести</button><button type="button" class="btn small ghost" style="color:var(--burgundy);border-color:#d8a7ad" id="cabDetailCancel">Отменить запись</button>':'')
+    +(b.serviceId?'<button type="button" class="btn small ghost" style="color:var(--green2);border-color:#b7a77f" id="cabDetailRepeat">Записаться ещё раз</button>':'')
+    +(DB.settings.phone?'<a class="btn small ghost" style="color:var(--green2);border-color:#b7a77f" href="tel:+'+digits(DB.settings.phone)+'">Позвонить в студию</a>':'')
+    +'<button type="button" class="btn small ghost" style="color:var(--green2);border-color:#b7a77f" id="cabDetailTg">✈ Написать в Telegram</button>'
+    +'<span style="flex:1"></span><button type="button" class="btn small" data-cabsheetclose>Закрыть</button></div>'
+  );
+  const rs=$('#cabDetailResched'); if(rs) rs.onclick=()=>openClientReschedule(b.id);
+  const cn=$('#cabDetailCancel'); if(cn) cn.onclick=()=>openCabCancel(b.id);
+  const rp=$('#cabDetailRepeat'); if(rp) rp.onclick=()=>{ closeCabSheet(); openBooking({serviceId:b.serviceId}); };
+  const tg=$('#cabDetailTg'); if(tg) tg.onclick=()=>openTelegramBind();
+}
+function openCabCancel(id){
+  const b=DB.bookings.find(x=>x.id===id); if(!b) return;
+  const key=uid('cancel');
+  showCabSheet(
+    '<div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start"><div><h2>Отмена записи</h2><p class="sub" style="margin-bottom:0">Укажите причину — студия увидит её в кабинете администратора.</p></div><button type="button" class="cab-cal-btn" data-cabsheetclose aria-label="Закрыть">×</button></div>'
+    +'<div class="sumbox" style="margin:16px 0"><b>'+esc(b.serviceTitle)+'</b><br>'+esc(fmtWhen(b.startsAt))+' · '+esc(b.code||'')+'</div>'
+    +'<div id="cabCancelReasons">'+CAB_CANCEL_REASONS.map(r=>'<label class="cab-reason"><input type="radio" name="cabCancelReason" value="'+r.key+'"><span>'+esc(r.label)+'</span></label>').join('')+'</div>'
+    +'<div class="field" id="cabCancelOtherWrap" hidden style="margin-top:10px"><label for="cabCancelOther">Комментарий</label><textarea class="inp" id="cabCancelOther" placeholder="Пара слов о причине"></textarea></div>'
+    +'<div class="warnbox">После отмены слот освободится для других клиентов. Изменить или отменить запись можно не позже чем за '+(cabChangeLeadMs()/3600000)+' ч до визита; позже — только через администратора студии.</div>'
+    +'<div id="cabCancelErr" class="cab-err" role="alert"></div>'
+    +'<div class="btn-row"><button type="button" class="btn ghost" data-cabsheetclose style="color:var(--green2);border-color:#b7a77f">Вернуться</button><span class="sp"></span><button type="button" class="btn" id="cabCancelConfirm" style="background:var(--burgundy)" disabled>Подтвердить отмену</button></div>'
+  );
+  const confirmBtn=$('#cabCancelConfirm');
+  $$('#cabCancelReasons input[name="cabCancelReason"]').forEach(radio=>radio.onchange=()=>{
+    const other=radio.value==='other'&&radio.checked;
+    const wrap=$('#cabCancelOtherWrap'); if(wrap) wrap.hidden=!other;
+    if(confirmBtn) confirmBtn.disabled=false;
+  });
+  if(confirmBtn) confirmBtn.onclick=async()=>{
+    const chosen=document.querySelector('input[name="cabCancelReason"]:checked');
+    const err=$('#cabCancelErr');
+    const showErr=(t)=>{ if(err){ err.textContent=t; err.classList.add('on'); }};
+    if(!chosen){ showErr('Выберите причину отмены.'); return; }
+    const comment=($('#cabCancelOther')&&chosen.value==='other')?$('#cabCancelOther').value.trim():'';
+    confirmBtn.disabled=true; confirmBtn.textContent='Отменяем...';
+    const ok=await clientCancelBooking(id,chosen.value,comment,key,'client');
+    if(!ok){ confirmBtn.disabled=false; confirmBtn.textContent='Подтвердить отмену'; showErr('Сервер не принял отмену. Проверьте сообщение выше или позвоните в студию.'); return; }
+    closeCabSheet(); renderCabinetNow(); toast('Запись отменена. Слот освобождён.');
+  };
 }
 function openClientReschedule(id){
   const b=DB.bookings.find(x=>x.id===id); if(!b) return;
-  bk={step:2,editId:id,date:dateKey(new Date()),time:'',serviceId:b.serviceId,directionId:b.directionId,masterId:'oksana',format:b.format,consultFirst:b.kind==='consult',name:b.clientName,phone:b.phone,email:b.email,telegram:b.telegram,comment:b.comment};
-  // мини-режим переноса поверх третьего шага визарда
-  const oldSubmit=submitBooking;
-  bk._rescheduleId=id;
-  renderReschedule();
+  let date=cabTodayKey(), time='';
+  const draw=()=>{
+    const slots=genSlots(date,b.masterId||'oksana',b.durationMin,b.id);
+    showCabSheet(
+      '<div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start"><div><h2>Перенос записи</h2><p class="sub" style="margin-bottom:0">'+esc(b.serviceTitle)+' · сейчас: '+esc(fmtWhen(b.startsAt))+'</p></div><button type="button" class="cab-cal-btn" data-cabsheetclose aria-label="Закрыть">×</button></div>'
+      +'<div class="field" style="margin-top:16px"><label for="cabRsDate">Новая дата</label><input class="inp" id="cabRsDate" type="date" min="'+cabTodayKey()+'" value="'+esc(date)+'"></div>'
+      +(slots.length?'<div class="slots">'+slots.map(t=>'<button type="button" class="slot'+(time===t?' on':'')+'" data-cabrslot="'+t+'">'+t+'</button>').join('')+'</div>':'<div class="warnbox">Свободных слотов на эту дату нет.</div>')
+      +'<div id="cabRsErr" class="cab-err" role="alert"></div>'
+      +'<div class="btn-row"><button type="button" class="btn ghost" data-cabsheetclose style="color:var(--green2);border-color:#b7a77f">Назад</button><span class="sp"></span><button type="button" class="btn" id="cabRsGo" '+(time?'':'disabled')+'>Перенести запись</button></div>'
+    );
+    const dateEl=$('#cabRsDate'); if(dateEl) dateEl.onchange=()=>{ date=dateEl.value; time=''; draw(); };
+    $$('#cabSheet [data-cabrslot]').forEach(x=>x.onclick=()=>{ time=x.dataset.cabrslot; draw(); });
+    const go=$('#cabRsGo'); if(go) go.onclick=async()=>{
+      const startsAt=new Date(date+'T'+time+':00').toISOString();
+      go.disabled=true; go.textContent='Переносим...';
+      const ok=await clientRescheduleBooking(id,startsAt,'client');
+      if(!ok){ const err=$('#cabRsErr'); if(err){ err.textContent='Сервер не принял перенос. Выберите другое время.'; err.classList.add('on'); } go.disabled=false; go.textContent='Перенести запись'; return; }
+      closeCabSheet(); renderCabinetNow(); toast('Запись перенесена.');
+    };
+  };
+  draw();
+}
+function openCabServiceDetail(id){
+  const s=svcById(id); if(!s) return;
+  showCabSheet(
+    '<div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start"><div><h2>'+esc(s.title)+'</h2><p class="sub" style="margin-bottom:0">'+esc(dirById(s.direction).title)+' · '+esc(s.subcategory)+'</p></div><button type="button" class="cab-cal-btn" data-cabsheetclose aria-label="Закрыть">×</button></div>'
+    +'<img src="'+esc(serviceVisual(s))+'" alt="" style="width:100%;height:180px;object-fit:cover;border-radius:16px;margin:16px 0">'
+    +(s.description?'<p style="font-size:15px;margin-bottom:14px">'+esc(s.description)+'</p>':'')
+    +'<div class="bk-meta"><span class="tag price">'+esc(priceLabel(s))+'</span><span class="tag dur">'+s.durationMin+' мин</span>'+(s.needsConsult?'<span class="tag warn">сначала консультация</span>':'')+'<span class="tag">в студии</span></div>'
+    +(s.prep?'<div class="sumbox"><b>Подготовка и особенности:</b> '+esc(s.prep)+'</div>':'')
+    +'<p class="hint" style="color:#7a857c">Запись ведётся сразу к Оксане — выбирать специалиста не нужно. Имя, телефон и email подставятся из вашего профиля.</p>'
+    +'<div class="btn-row"><button type="button" class="btn ghost" data-cabsheetclose style="color:var(--green2);border-color:#b7a77f">Назад</button><span class="sp"></span><button type="button" class="btn" id="cabSvcDetailBook">Записаться</button></div>'
+  );
+  const btn=$('#cabSvcDetailBook'); if(btn) btn.onclick=()=>{ closeCabSheet(); openBooking({serviceId:s.id}); };
+}
+function openCabOAuth(providerId){
+  const providers=(serverPublic&&serverPublic.oauth)||prefs.cabinetOAuth||{};
+  const p=providers[providerId]||{};
+  const defaultEnv=providerId==='vk'?['VK_APP_ID','VK_APP_SECRET','VK_REDIRECT_URI']:['YANDEX_CLIENT_ID','YANDEX_CLIENT_SECRET','YANDEX_REDIRECT_URI'];
+  const missing=(p.missing&&p.missing.length?p.missing:(p.env&&p.env.length?p.env:defaultEnv)).join(', ')||'ключи провайдера';
+  const title=providerId==='vk'?'VK ID':'Яндекс ID';
+  showCabSheet(
+    '<div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start"><div><h2>'+title+' пока не подключён</h2><p class="sub" style="margin-bottom:0">Фиктивных кнопок входа здесь нет: вход заработает после регистрации приложения у провайдера и развёртывания OAuth endpoint.</p></div><button type="button" class="cab-cal-btn" data-cabsheetclose aria-label="Закрыть">×</button></div>'
+    +'<div class="warnbox" style="margin-top:16px">Статус ключей: '+(p.configured?'заданы, но endpoint ещё не развёрнут.':'не хватает переменных окружения: '+esc(missing)+'.')+'</div>'
+    +'<p style="font-size:14px;line-height:1.65;color:#42544b">Что нужно сделать студии:<br>1. Создать приложение у провайдера и указать redirect URI сайта.<br>2. Задать секретные ключи в переменных окружения Vercel.<br>3. Развернуть callback endpoint: проверка state, обмен кода на токен, получение профиля и выдача серверной сессии кабинета.<br>Подробная архитектура и список переменных — в файле CABINET.md проекта.</p>'
+    +'<div class="btn-row"><span class="sp"></span><button type="button" class="btn" data-cabsheetclose>Понятно</button></div>'
+  );
 }
 function renderReschedule(){
   const b=DB.bookings.find(x=>x.id===bk._rescheduleId); if(!b) return;
@@ -1897,9 +2982,9 @@ function renderReschedule(){
   $$('#modalBox [data-rslot]').forEach(x=>x.onclick=()=>{bk.time=x.dataset.rslot;renderReschedule();});
   $('#rsGo').onclick=async()=>{
     const startsAt=new Date(bk.date+'T'+bk.time+':00').toISOString();
-    if(await clientUpdateBooking(b.id,{startsAt})){
+    if(await clientUpdateBooking(b.id,{startsAt},{actor:'admin'})){
       addPushLog({type:'reschedule',toLabel:'админ студии',title:'Перенос записи '+b.code,body:b.serviceTitle+' → '+fmtWhen(startsAt),error:serverMode?'':'Демо-режим: уведомление только в журнале браузера.'});
-      saveLocalDB(); closeModal(); renderCabinet(); toast('Запись перенесена.');
+      saveLocalDB(); closeModal(); renderCabinet(); if(adminAuthed) renderAdmin(); toast('Запись перенесена.');
     }
   };
 }
@@ -2148,7 +3233,7 @@ async function bindAdmin(host){
     const startsAt=new Date(mmDate.value+'T'+mmTime+':00');
     if(hasConflict('oksana',startsAt.toISOString(),svc.durationMin)) return showErr('Это время только что заняли — выберите другое.');
     let code='ДК-'+String(Math.floor(1000+Math.random()*9000)); while((DB.bookings||[]).some(x=>x.code===code)) code='ДК-'+String(Math.floor(1000+Math.random()*9000));
-    const booking={id:uid('bk'),code,serviceId:svc.id,serviceTitle:svc.title,directionId:svc.direction,masterId:'oksana',masterName:'Оксана',format:'studio',startsAt:startsAt.toISOString(),durationMin:svc.durationMin,priceNote:priceLabel(svc),kind:'service',clientName:name,phone,email,telegram,comment,status:'confirmed',manual:true,createdAt:new Date().toISOString(),reminded24:false,reminded2:false};
+    const booking={id:uid('bk'),code,serviceId:svc.id,serviceTitle:svc.title,directionId:svc.direction,masterId:'oksana',masterName:'Оксана',format:'studio',startsAt:startsAt.toISOString(),durationMin:svc.durationMin,priceNote:priceLabel(svc),kind:'service',clientName:name,phone,email,telegram,comment,status:'confirmed',manual:true,clientEmail:(email||'').toLowerCase(),createdAt:new Date().toISOString(),updatedAt:new Date().toISOString(),rev:1,history:[{id:uid('hist'),at:new Date().toISOString(),type:'created',actor:'admin',byEmail:(email||'').toLowerCase(),to:{startsAt:startsAt.toISOString(),status:'confirmed'}}],reminded24:false,reminded2:false};
     DB.bookings.push(booking);
     upsertClient({name,phone,email,telegram});
     await saveDB('manual-booking');
@@ -2159,7 +3244,9 @@ async function bindAdmin(host){
   // статусы записей
   $$('#adminBody [data-bstatus]').forEach(sel=>sel.onchange=async()=>{
     const b=DB.bookings.find(x=>x.id===sel.dataset.bstatus); if(!b) return;
-    const old=b.status; b.status=sel.value;
+    const old=b.status; const prevStatus=b.status; b.status=sel.value; b.updatedAt=new Date().toISOString();
+    pushBookingHistory(b,{type:'status_changed',actor:'admin',from:{startsAt:b.startsAt,status:prevStatus},to:{startsAt:b.startsAt,status:b.status}});
+    if(!serverMode) addCabNotification(b.status==='cancelled'?'booking_cancelled':'booking_status',b.status==='cancelled'?'Запись отменена студией':'Статус записи: '+statusLabel(b.status),b.serviceTitle+' · '+fmtWhen(b.startsAt)+'.',b.id,{status:b.status,by:'admin'});
     addPushLog({type:'status_'+b.status,toLabel:b.clientName,title:'Запись '+b.code+' — '+statusLabel(b.status),body:b.serviceTitle+' · '+fmtWhen(b.startsAt),error:serverMode?'':'Демо-режим: уведомление только в журнале браузера.'});
     await saveDB('booking-status'); renderAdmin(); toast('Статус записи изменён: '+statusLabel(b.status)+(old!==b.status?'':''));
   });
@@ -2288,7 +3375,7 @@ function toast(msg,type=''){
   const t=document.createElement('div'); t.className='toast'+(type==='err'?' err':''); t.textContent=msg;
   $('#toasts').appendChild(t); setTimeout(()=>t.remove(),5200);
 }
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){const w=document.querySelector('.dd.open'); if(w){ddCloseOne(w); const b=w.querySelector('.dd-btn'); if(b) b.focus(); return;} closeModal();}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const w=document.querySelector('.dd.open'); if(w){ddCloseOne(w); const b=w.querySelector('.dd-btn'); if(b) b.focus(); return;} if(typeof cabSheetOpen==='function'&&cabSheetOpen()){ closeCabSheet(); return;} closeModal();}});
 $('#overlay').addEventListener('click',e=>{if(e.target.id==='overlay') closeModal();});
 
 /* ---------- init ---------- */
@@ -2306,51 +3393,260 @@ function bindStatic(){
   $$('[data-dirbook]').forEach(b=>b.onclick=()=>openBooking({directionId:b.dataset.dirbook}));
   $('#svcSearch').addEventListener('input',renderCatalog);
   $('#svcSub').addEventListener('change',e=>{catSub=e.target.value;renderCatalog();});
+  const cabShowErr=(id,msg)=>{ const el=document.getElementById(id); if(el){ el.textContent=msg||''; el.classList.toggle('on',!!msg); } };
   const cabSetTab=(reg)=>{
     const l=$('#cabTabLogin'),r=$('#cabTabReg'),lf=$('#cabLoginForm'),rf=$('#cabRegForm');
     if(l) l.classList.toggle('on',!reg); if(r) r.classList.toggle('on',reg);
     if(lf) lf.hidden=reg; if(rf) rf.hidden=!reg;
+    cabShowErr('cabLoginErr',''); cabShowErr('cabRegErr','');
   };
   const cabTL=$('#cabTabLogin'); if(cabTL) cabTL.onclick=()=>cabSetTab(false);
   const cabTR=$('#cabTabReg'); if(cabTR) cabTR.onclick=()=>cabSetTab(true);
+  $$('[data-pass-toggle]').forEach(btn=>btn.onclick=()=>{
+    const inp=document.getElementById(btn.dataset.passToggle); if(!inp) return;
+    const show=inp.type==='password';
+    inp.type=show?'text':'password';
+    btn.textContent=show?'◎':'◉';
+    btn.setAttribute('aria-label',show?'Скрыть пароль':'Показать пароль');
+  });
   const cabLb=$('#cabLoginBtn'); if(cabLb) cabLb.onclick=async()=>{
-    const em=($('#cabLoginEmail')?.value||'').trim().toLowerCase(), pw=$('#cabPassInp')?.value||'';
-    if(!em||!pw){ toast('Введите email и пароль.','err'); return; }
-    const r=await cabLoginReq(em,pw);
-    if(!r.ok){ toast(r.error||'Не удалось войти.','err'); return; }
-    cabApplyProfile(r.profile); renderCabinet(); toast('С возвращением'+(r.profile.name?', '+r.profile.name:'')+'!');
+    const id=($('#cabLoginEmail')?.value||'').trim(), pw=$('#cabPassInp')?.value||'';
+    const remember=!$('#cabRemember')||$('#cabRemember').checked;
+    if(!id||!pw){ cabShowErr('cabLoginErr','Введите email или телефон и пароль.'); return; }
+    if(id.includes('@')&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(id)){ cabShowErr('cabLoginErr','Проверьте формат email.'); return; }
+    if(!id.includes('@')&&digits(id).length<10){ cabShowErr('cabLoginErr','Введите телефон полностью или email.'); return; }
+    cabShowErr('cabLoginErr','');
+    cabLb.disabled=true;
+    const r=await cabLoginReq(id,pw,remember);
+    cabLb.disabled=false;
+    if(!r.ok){ cabShowErr('cabLoginErr',r.error||'Не удалось войти.'); toast(r.error||'Не удалось войти.','err'); return; }
+    cabApplyProfile(r.profile); cabTab='home'; renderCabinet(); const mb0=$('#modalBox'); if(mb0) mb0.scrollTop=0; toast('С возвращением'+(r.profile.name?', '+r.profile.name:'')+'!');
+  };
+  const cabForgot=$('#cabForgotBtn'); if(cabForgot) cabForgot.onclick=()=>{
+    const box=$('#cabResetBox'); if(!box) return;
+    box.hidden=!box.hidden;
+    const idEl=$('#cabResetId'); if(idEl&&box.hidden===false&&!idEl.value) idEl.value=$('#cabLoginEmail')?.value||'';
+    if(!box.hidden&&idEl) idEl.focus();
+  };
+  const cabResetReq=$('#cabResetReqBtn'); if(cabResetReq) cabResetReq.onclick=async()=>{
+    const id=($('#cabResetId')?.value||'').trim();
+    if(!id){ cabShowErr('cabResetMsg','Укажите email или телефон аккаунта.'); return; }
+    cabResetReq.disabled=true;
+    const r=await cabResetRequest(id);
+    cabResetReq.disabled=false;
+    if(!r.ok){ cabShowErr('cabResetMsg',r.error||'Не удалось запросить код.'); return; }
+    let msg=r.message||'Код восстановления запрошен.';
+    if(r.demoCode) msg+=' Код для демо: '+r.demoCode;
+    else if(r.delivery&&r.delivery.delivered===false) msg+=' Доставка кодов сейчас не настроена на сервере, поэтому письмо могло не прийти. Обратитесь в студию.';
+    cabShowErr('cabResetMsg',msg);
+  };
+  const cabResetConfirmBtn=$('#cabResetConfirmBtn'); if(cabResetConfirmBtn) cabResetConfirmBtn.onclick=async()=>{
+    const id=($('#cabResetId')?.value||'').trim(), code=($('#cabResetCode')?.value||'').trim();
+    const p1=$('#cabResetPass')?.value||'', p2=$('#cabResetPass2')?.value||'';
+    if(!id||!code){ cabShowErr('cabResetMsg','Укажите аккаунт и код из письма.'); return; }
+    if(p1.length<8){ cabShowErr('cabResetMsg','Новый пароль должен быть не короче 8 символов.'); return; }
+    if(p1!==p2){ cabShowErr('cabResetMsg','Пароли не совпадают.'); return; }
+    cabResetConfirmBtn.disabled=true;
+    const r=await cabResetConfirm(id,code,p1);
+    cabResetConfirmBtn.disabled=false;
+    if(!r.ok){ cabShowErr('cabResetMsg',r.error||'Не удалось восстановить пароль.'); return; }
+    const box=$('#cabResetBox'); if(box) box.hidden=true;
+    const rp=$('#cabResetPass'); if(rp) rp.value='';
+    const rp2=$('#cabResetPass2'); if(rp2) rp2.value='';
+    const rc=$('#cabResetCode'); if(rc) rc.value='';
+    cabSetTab(false);
+    toast('Пароль изменён. Войдите с новым паролем.');
   };
   const cabRb=$('#cabRegBtn'); if(cabRb) cabRb.onclick=async()=>{
     const d={name:($('#cabRegName')?.value||'').trim(),email:($('#cabRegEmail')?.value||'').trim().toLowerCase(),phone:($('#cabRegPhone')?.value||'').trim(),password:$('#cabRegPass')?.value||''};
-    if(d.name.length<2){ toast('Укажите имя.','err'); return; }
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){ toast('Укажите корректный email.','err'); return; }
-    if(digits(d.phone).length<10){ toast('Укажите телефон полностью (10 цифр).','err'); return; }
-    if(d.password.length<6){ toast('Пароль должен быть не короче 6 символов.','err'); return; }
-    if(d.password!==($('#cabRegPass2')?.value||'')){ toast('Пароли не совпадают.','err'); return; }
-    const r=await cabRegisterReq(d);
-    if(!r.ok){ toast(r.error||'Не удалось создать аккаунт.','err'); return; }
-    cabApplyProfile(r.profile); renderCabinet(); toast('Аккаунт создан. Добро пожаловать, '+d.name+'!');
+    const fail=(m)=>{ cabShowErr('cabRegErr',m); toast(m,'err'); };
+    if(d.name.length<2) return fail('Укажите имя и фамилию.');
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)) return fail('Укажите корректный email.');
+    if(digits(d.phone).length<10) return fail('Укажите телефон полностью (10 цифр).');
+    if(d.password.length<8) return fail('Пароль должен быть не короче 8 символов.');
+    if(d.password!==($('#cabRegPass2')?.value||'')) return fail('Пароли не совпадают.');
+    if(!$('#cabRegConsent')||!$('#cabRegConsent').checked) return fail('Подтвердите согласие с политикой обработки персональных данных.');
+    cabShowErr('cabRegErr','');
+    cabRb.disabled=true;
+    const r=await cabRegisterReq(d,true);
+    cabRb.disabled=false;
+    if(!r.ok) return fail(r.error||'Не удалось создать аккаунт.');
+    cabApplyProfile(r.profile); cabTab='home'; renderCabinet(); const mb1=$('#modalBox'); if(mb1) mb1.scrollTop=0; toast('Аккаунт создан. Добро пожаловать, '+d.name+'!');
   };
-  const cabLo=$('#cabLogout'); if(cabLo) cabLo.onclick=cabLogout;
+  ['cabVkBtn','cabVkBtn2'].forEach(id=>{ const b=document.getElementById(id); if(b) b.onclick=()=>openCabOAuth('vk'); });
+  ['cabYandexBtn','cabYandexBtn2'].forEach(id=>{ const b=document.getElementById(id); if(b) b.onclick=()=>openCabOAuth('yandex'); });
+  $$('#cabNav [data-cabtab]').forEach(b=>b.onclick=()=>{ cabTab=b.dataset.cabtab; renderCabinetNow(); const mb=$('#modalBox'); if(mb) mb.scrollTop=0; });
+  const cabBell=$('#cabBellBtn'); if(cabBell) cabBell.onclick=()=>{ cabTab='notifications'; renderCabinetNow(); const mb=$('#modalBox'); if(mb) mb.scrollTop=0; };
+  const cabLo=$('#cabLogout'); if(cabLo) cabLo.onclick=()=>cabLogout(false);
+  const cabLo2=$('#cabLogout2'); if(cabLo2) cabLo2.onclick=()=>cabLogout(false);
+  const cabBkUp=$('#cabBkUpBtn'); if(cabBkUp) cabBkUp.onclick=()=>{ cabBkFilter='upcoming'; renderCabinetNow(); };
+  const cabBkHist=$('#cabBkHistBtn'); if(cabBkHist) cabBkHist.onclick=()=>{ cabBkFilter='history'; renderCabinetNow(); };
+  $$('#cabPanel-calendar [data-calview]').forEach(b=>b.onclick=()=>{ cabCalView=b.dataset.calview; renderCabCalendar(clientBookings()); });
+  const cabShiftCal=(dir)=>{
+    if(!cabCalCursor) cabCalCursor=cabTodayKey();
+    const d=cabParseDay(cabCalCursor);
+    if(cabCalView==='week') d.setDate(d.getDate()+7*dir); else d.setMonth(d.getMonth()+dir);
+    cabCalCursor=dateKey(d);
+    renderCabCalendar(clientBookings());
+  };
+  const cabCalPrev=$('#cabCalPrev'); if(cabCalPrev) cabCalPrev.onclick=()=>cabShiftCal(-1);
+  const cabCalNext=$('#cabCalNext'); if(cabCalNext) cabCalNext.onclick=()=>cabShiftCal(1);
+  const cabCalToday=$('#cabCalToday'); if(cabCalToday) cabCalToday.onclick=()=>{ cabCalCursor=cabTodayKey(); cabCalSelected=cabTodayKey(); renderCabCalendar(clientBookings()); };
+  const cabSvcSearch=$('#cabSvcSearch'); if(cabSvcSearch) cabSvcSearch.oninput=()=>{ cabSvcQuery=cabSvcSearch.value; renderCabServices(); };
+  const cabNotifAll=$('#cabNotifAllRead'); if(cabNotifAll) cabNotifAll.onclick=async()=>{ await cabMarkNotification(null,true); renderCabinetNow(); toast('Все уведомления отмечены прочитанными.'); };
+  const cabSheetWrap=$('#cabSheetWrap'); if(cabSheetWrap) cabSheetWrap.addEventListener('click',e=>{ if(e.target===cabSheetWrap) closeCabSheet(); });
+  const cabOpenVerify=async(channel,btn)=>{
+    cabVerifyChannel=channel;
+    const box=$('#cabVerifyBox'); if(box) box.hidden=false;
+    const title=$('#cabVerifyTitle'), text=$('#cabVerifyText');
+    if(title) title.textContent=channel==='email'?'Подтверждение email':'Подтверждение телефона';
+    if(text) text.textContent=channel==='email'?'Введите код, отправленный на email аккаунта.':'Введите код, отправленный на новый телефон. После подтверждения телефон станет основным для входа и связи.';
+    cabShowErr('cabVerifyMsg','');
+    const oldText=btn?btn.textContent:'';
+    if(btn) btn.disabled=true;
+    const r=await cabVerifyRequest(channel);
+    if(btn){ btn.disabled=false; btn.textContent=oldText; }
+    if(!r.ok){ cabShowErr('cabVerifyMsg',r.error||'Не удалось отправить код.'); return; }
+    let msg='';
+    if(r.demoCode) msg='Демо-код: '+r.demoCode;
+    else if(r.delivery&&r.delivery.delivered===false) msg='Код сформирован, но доставка сейчас не настроена на сервере. Студия должна подключить почту или SMS-webhook.';
+    cabShowErr('cabVerifyMsg',msg);
+    const codeEl=$('#cabVerifyCode'); if(codeEl) codeEl.focus();
+  };
+  const cabVerEmail=$('#cabVerifyEmailBtn'); if(cabVerEmail) cabVerEmail.onclick=()=>cabOpenVerify('email',cabVerEmail);
+  const cabVerPhone=$('#cabVerifyPhoneBtn'); if(cabVerPhone) cabVerPhone.onclick=()=>cabOpenVerify('phone',cabVerPhone);
+  const cabVerResend=$('#cabVerifyResendBtn'); if(cabVerResend) cabVerResend.onclick=()=>cabOpenVerify(cabVerifyChannel||'email',cabVerResend);
+  const cabVerConfirm=$('#cabVerifyConfirmBtn'); if(cabVerConfirm) cabVerConfirm.onclick=async()=>{
+    const code=($('#cabVerifyCode')?.value||'').trim();
+    if(!code){ cabShowErr('cabVerifyMsg','Введите код подтверждения.'); return; }
+    cabVerConfirm.disabled=true;
+    const r=await cabVerifyConfirm(cabVerifyChannel||'email',code);
+    cabVerConfirm.disabled=false;
+    if(!r.ok){ cabShowErr('cabVerifyMsg',r.error||'Неверный код подтверждения.'); return; }
+    const box=$('#cabVerifyBox'); if(box) box.hidden=true;
+    const codeEl=$('#cabVerifyCode'); if(codeEl) codeEl.value='';
+    renderCabinetNow();
+    toast(cabVerifyChannel==='email'?'Email подтверждён.':'Телефон подтверждён и стал основным.');
+  };
+  const cabAvatarFile=$('#clAvatarFile'); if(cabAvatarFile) cabAvatarFile.onchange=async()=>{
+    const file=cabAvatarFile.files&&cabAvatarFile.files[0]; if(!file) return;
+    if(!file.type.startsWith('image/')){ toast('Выберите изображение.','err'); return; }
+    try{
+      const url=URL.createObjectURL(file);
+      const img=await new Promise((res,rej)=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=rej; im.src=url; });
+      const max=160, scale=Math.min(1,max/Math.max(img.width,img.height));
+      const canvas=document.createElement('canvas');
+      canvas.width=Math.max(1,Math.round(img.width*scale)); canvas.height=Math.max(1,Math.round(img.height*scale));
+      canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+      URL.revokeObjectURL(url);
+      const dataUrl=canvas.toDataURL('image/jpeg',0.85);
+      prefs.client.avatarDataUrl=dataUrl; savePrefs();
+      if(serverMode&&cabToken()){
+        const r=await apiPost({action:'clientUpdateProfile',token:cabToken(),patch:{avatarDataUrl:dataUrl}}).catch(()=>null);
+        if(!r||!r.ok){ toast('Фото сохранено в браузере, но сервер его не принял.','err'); }
+        else if(r.profile) cabApplyProfile(r.profile);
+      }else{
+        const acc=cabAccount(); if(acc){ acc.avatarDataUrl=dataUrl; localStorage.setItem('dk_client_auth_v1',JSON.stringify(acc)); }
+      }
+      renderCabinetNow(); toast('Фото профиля обновлено.');
+    }catch(e){ toast('Не удалось обработать фото.','err'); }
+    cabAvatarFile.value='';
+  };
+  const cabAvatarRemove=$('#clAvatarRemove'); if(cabAvatarRemove) cabAvatarRemove.onclick=async()=>{
+    prefs.client.avatarDataUrl=''; savePrefs();
+    if(serverMode&&cabToken()) await apiPost({action:'clientUpdateProfile',token:cabToken(),patch:{avatarDataUrl:''}}).catch(()=>null);
+    else{ const acc=cabAccount(); if(acc){ acc.avatarDataUrl=''; localStorage.setItem('dk_client_auth_v1',JSON.stringify(acc)); } }
+    renderCabinetNow(); toast('Фото убрано, осталась монограмма.');
+  };
   $('#clSave').onclick=async()=>{
-    const prof={name:$('#clName').value.trim(),phone:$('#clPhone').value.trim(),email:$('#clEmail').value.trim(),telegram:$('#clTg').value.trim()};
-    if(prof.name.length<2){ toast('Укажите имя.','err'); return; }
-    if(digits(prof.phone).length<10){ toast('Укажите телефон полностью (10 цифр) — по нему связаны ваши записи.','err'); return; }
-    prefs.client=prof; savePrefs();
-    if(serverMode&&cabToken()){ const r=await apiPost({action:'clientUpdateProfile',token:cabToken(),patch:prof}).catch(()=>null); if(!r||!r.ok) toast('Профиль на сервере не обновился, проверьте соединение.','err'); }
-    else if(cabAccount()){ const acc=cabAccount(); acc.name=prof.name; acc.phone=prof.phone; acc.telegram=prof.telegram; localStorage.setItem('dk_client_auth_v1',JSON.stringify(acc)); }
-    renderCabinet(); toast('Данные кабинета сохранены.');
+    const prof={name:$('#clName').value.trim(),phone:$('#clPhone').value.trim(),email:$('#clEmail').value.trim(),telegram:$('#clTg').value.trim(),birthDate:$('#clBirth')?.value||''};
+    if(prof.name.length<2){ toast('Укажите имя и фамилию.','err'); return; }
+    if(digits(prof.phone).length<10){ toast('Укажите телефон полностью (10 цифр).','err'); return; }
+    let pending=false;
+    if(serverMode&&cabToken()){
+      const r=await apiPost({action:'clientUpdateProfile',token:cabToken(),patch:prof}).catch(()=>null);
+      if(!r||!r.ok){ toast('Профиль на сервере не обновился: '+((r&&r.error)||'проверьте соединение.'),'err'); return; }
+      cabApplyProfile(r.profile);
+      pending=!!(r.profile.pendingPhone&&cabPhoneKey(r.profile.pendingPhone)!==cabPhoneKey(r.profile.phone));
+    }else{
+      const acc=cabAccount();
+      if(acc){
+        acc.name=prof.name; acc.telegram=prof.telegram; acc.birthDate=prof.birthDate;
+        const parts=prof.name.split(/\s+/).filter(Boolean); acc.firstName=parts[0]||''; acc.lastName=parts.slice(1).join(' ')||'';
+        if(cabPhoneKey(prof.phone)!==cabPhoneKey(acc.phone)){ acc.pendingPhone=prof.phone; acc.phoneVerifiedAt=null; pending=true; }
+        else{ acc.phone=prof.phone; acc.pendingPhone=''; }
+        localStorage.setItem('dk_client_auth_v1',JSON.stringify(acc));
+        cabApplyProfile(cabProfileFromDemo(acc));
+      }else{
+        prefs.client={...prefs.client,...prof}; savePrefs();
+      }
+    }
+    renderCabinetNow();
+    if(pending){
+      const box=$('#cabVerifyBox'); if(box) box.hidden=false;
+      cabVerifyChannel='phone';
+      const title=$('#cabVerifyTitle'), text=$('#cabVerifyText');
+      if(title) title.textContent='Подтверждение телефона';
+      if(text) text.textContent='Новый телефон сохранён как ожидающий. Отправьте код кнопкой ниже и введите его здесь — после этого телефон станет основным.';
+      toast('Телефон нужно подтвердить кодом.');
+    }else toast('Данные кабинета сохранены.');
   };
   $('#pushOnBtn').onclick=async()=>{await subscribePush('client'); renderPushStatus();};
   $('#pushOffBtn').onclick=async()=>{await unsubscribePush();};
   $('#ntSave').onclick=async()=>{
-    prefs.notify={remind24h:$('#ntRemind24').checked,remind2h:$('#ntRemind2').checked,marketing:$('#ntMarketing').checked,channel:$('#ntChannel').value};
+    prefs.notify={inApp:$('#ntInApp')?.checked!==false,email:$('#ntEmail')?.checked!==false,push:true,telegram:true,remind24h:$('#ntRemind24').checked,remind2h:$('#ntRemind2').checked,marketing:$('#ntMarketing').checked,channel:$('#ntChannel').value};
     DB.settings.remind24h=prefs.notify.remind24h; DB.settings.remind2h=prefs.notify.remind2h;
     savePrefs();
+    if(serverMode&&cabToken()){
+      const r=await apiPost({action:'clientUpdateProfile',token:cabToken(),patch:{notify:prefs.notify}}).catch(()=>null);
+      if(r&&r.profile) cabApplyProfile(r.profile);
+      else if(!r||!r.ok) toast('Настройки сохранены в браузере, но сервер их не принял.','err');
+    }else{
+      const acc=cabAccount(); if(acc){ acc.notifySettings=prefs.notify; localStorage.setItem('dk_client_auth_v1',JSON.stringify(acc)); }
+    }
     if(serverMode&&prefs.pushSub){
       await apiPost({action:'pushSubscribe',subscription:prefs.pushSub,role:'client',label:prefs.client.name||'клиент',marketing:prefs.notify.marketing});
     }
-    toast('Настройки уведомлений сохранены. Рекламные push включены только если стоит отдельная галочка.');
+    renderCabinetNow();
+    toast('Настройки уведомлений сохранены. Рекламные сообщения включены только если стоит отдельная галочка.');
+  };
+  const cabChangePass=$('#cabChangePassBtn'); if(cabChangePass) cabChangePass.onclick=async()=>{
+    const cur=$('#cabPassCurrent')?.value||'', n1=$('#cabPassNew')?.value||'', n2=$('#cabPassNew2')?.value||'';
+    if(!cur){ toast('Укажите текущий пароль.','err'); return; }
+    if(n1.length<8){ toast('Новый пароль должен быть не короче 8 символов.','err'); return; }
+    if(n1!==n2){ toast('Новые пароли не совпадают.','err'); return; }
+    cabChangePass.disabled=true;
+    const r=await cabChangePassword(cur,n1);
+    cabChangePass.disabled=false;
+    if(!r.ok){ toast(r.error||'Не удалось сменить пароль.','err'); return; }
+    ['cabPassCurrent','cabPassNew','cabPassNew2'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=''; });
+    renderCabinetNow();
+    toast('Пароль изменён. Остальные устройства выведены из аккаунта.');
+  };
+  const cabLogoutAll=$('#cabLogoutAllBtn'); if(cabLogoutAll) cabLogoutAll.onclick=()=>cabLogout(true);
+  const cabDelete=$('#cabDeleteBtn'); if(cabDelete) cabDelete.onclick=()=>{
+    showCabSheet(
+      '<div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start"><div><h2>Удаление аккаунта</h2><p class="sub" style="margin-bottom:0">Действие необратимо для доступа в кабинет.</p></div><button type="button" class="cab-cal-btn" data-cabsheetclose aria-label="Закрыть">×</button></div>'
+      +'<div class="warnbox" style="margin-top:16px">Будут удалены аккаунт и персональные контакты. Будущие записи отменятся и освободят слоты. В журнале студии история услуг сохранится без ваших имени, телефона и email.</div>'
+      +'<div class="field"><label for="cabDeletePass">Пароль для подтверждения</label><div class="pass-wrap"><input class="inp" id="cabDeletePass" type="password" autocomplete="current-password"><button type="button" class="pass-eye" data-pass-toggle="cabDeletePass" aria-label="Показать пароль">◉</button></div></div>'
+      +'<div id="cabDeleteErr" class="cab-err" role="alert"></div>'
+      +'<div class="btn-row"><button type="button" class="btn ghost" data-cabsheetclose style="color:var(--green2);border-color:#b7a77f">Оставить аккаунт</button><span class="sp"></span><button type="button" class="btn" id="cabDeleteConfirm" style="background:var(--burgundy)">Удалить окончательно</button></div>'
+    );
+    $$('#cabSheet [data-pass-toggle]').forEach(btn=>btn.onclick=()=>{
+      const inp=document.getElementById(btn.dataset.passToggle); if(!inp) return;
+      const show=inp.type==='password'; inp.type=show?'text':'password'; btn.textContent=show?'◎':'◉';
+    });
+    const delBtn=$('#cabDeleteConfirm');
+    if(delBtn) delBtn.onclick=async()=>{
+      const pw=$('#cabDeletePass')?.value||'';
+      const err=$('#cabDeleteErr');
+      if(!pw){ if(err){ err.textContent='Введите пароль для подтверждения удаления.'; err.classList.add('on'); } return; }
+      delBtn.disabled=true; delBtn.textContent='Удаляем...';
+      const r=await cabDeleteAccount(pw);
+      if(!r.ok){ delBtn.disabled=false; delBtn.textContent='Удалить окончательно'; if(err){ err.textContent=r.error||'Не удалось удалить аккаунт.'; err.classList.add('on'); } return; }
+      closeCabSheet(); cabTab='home'; renderCabinet(); cabSetTab(false);
+      toast('Аккаунт удалён. Ваши контакты больше не используются для входа и связи по кабинету.');
+    };
   };
   document.addEventListener('click',e=>{ const a=e.target.closest?e.target.closest('[data-doc]'):null; if(a){ e.preventDefault(); openDoc(a.dataset.doc); } });
   const cbar=$('#cookieBar');
