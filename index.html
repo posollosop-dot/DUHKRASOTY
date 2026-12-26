@@ -596,13 +596,13 @@ footer b{font-family:var(--sans);color:var(--milk);font-size:15px}
 #adminLoginBox{max-width:440px!important;padding:26px;border-radius:18px;box-shadow:0 14px 36px rgba(25,40,32,.12)}
 @media(max-width:760px){#adminBody .panel.light{padding:18px}.admin-top{flex-wrap:wrap}.admin-actions-top{width:100%}}
 /* R16: кабинет клиента по логину, мобильная вёрстка */
-#view-cabinet .wrap{max-width:640px}
+.cabinet-sec .wrap{max-width:600px}
 .cab-auth{background:#fffdf9;border:1px solid #e0d3b4;border-radius:20px;padding:20px;box-shadow:0 14px 36px rgba(25,40,32,.10);margin-top:20px}
 .cab-seg{display:flex;background:#f1e9d8;border-radius:999px;padding:4px;margin-bottom:18px}
 .cab-seg button{flex:1;border:0;background:transparent;color:#5a6a61;font-weight:700;font-size:15px;padding:12px;border-radius:999px;cursor:pointer;min-height:44px}
 .cab-seg button.on{background:var(--green2);color:#fff}
-#view-cabinet .inp{font-size:16px;padding:14px 15px;min-height:50px;border-radius:14px}
-#view-cabinet .field label{font-size:14px;font-weight:600}
+.cabinet-sec .inp{font-size:16px;padding:14px 15px;min-height:50px;border-radius:14px}
+.cabinet-sec .field label{font-size:14px;font-weight:600}
 .cab-big{width:100%;min-height:52px;font-size:16px;border-radius:14px;margin-top:4px}
 .cab-auth-hint{margin-top:12px;text-align:center}
 .cab-user{display:flex;align-items:center;gap:12px;background:#fffdf9;border:1px solid #e0d3b4;border-radius:18px;padding:14px 16px;margin-top:18px;box-shadow:0 10px 26px rgba(25,40,32,.08)}
@@ -611,12 +611,11 @@ footer b{font-family:var(--sans);color:var(--milk);font-size:15px}
 .cab-user-meta b{font-size:16.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cab-user-meta span{font-size:13.5px;color:#6E7A70;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cab-logout{flex:none;min-height:44px}
-#view-cabinet .btn{min-height:48px}
-#view-cabinet .btn.small{min-height:44px}
-#view-cabinet .toggle{min-height:52px;align-items:center}
-#view-cabinet .toggle input{width:22px;height:22px;flex:none;accent-color:#17614a}
-#view-cabinet .about-grid{grid-template-columns:1fr}
-#view-cabinet .booking-item{padding:16px;border-radius:16px}
+.cabinet-sec .btn{min-height:48px}
+.cabinet-sec .btn.small{min-height:44px}
+.cabinet-sec .toggle{min-height:52px;align-items:center}
+.cabinet-sec .toggle input{width:22px;height:22px;flex:none;accent-color:#17614a}
+.cabinet-sec .booking-item{padding:16px;border-radius:16px}
 /* R17: сворачиваемые подгруппы внутри выбора услуги */
 .dd-grp{display:flex;flex-direction:column;gap:2px}
 .dd-group{display:flex;align-items:center;gap:8px;width:100%;background:#f7f0df;border:1px solid #eadfc6;border-radius:10px;padding:10px 12px;font-family:inherit;font-weight:700;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:#5a6a61;cursor:pointer;position:sticky;top:0;z-index:2;text-align:left}
@@ -625,6 +624,19 @@ footer b{font-family:var(--sans);color:var(--milk);font-size:15px}
 .dd-group.closed .dd-gchev{transform:rotate(-45deg)}
 .dd-group-items{display:flex;flex-direction:column;gap:2px;padding:3px 0 6px 12px}
 .dd-group-items .dd-opt-sub{display:none}
+/* R18: лаконичный кабинет клиента одной колонкой */
+.cab-h3{font-size:20px;margin:24px 0 12px;color:var(--green2)}
+.cabinet-sec .panel.light{padding:18px;border-radius:16px;overflow-wrap:break-word}
+.cab-det{margin-top:24px;background:#fffdf9;border:1px solid #e0d3b4;border-radius:16px;overflow:hidden}
+.cab-det>summary{cursor:pointer;padding:17px 18px;font-weight:700;font-size:15.5px;color:var(--green2);list-style:none;min-height:24px}
+.cab-det>summary::-webkit-details-marker{display:none}
+.cab-det>summary::after{content:'▾';float:right;display:inline-block;transition:transform .2s}
+.cab-det[open]>summary::after{transform:rotate(180deg)}
+.cab-det .cab-panel{border:0;border-radius:0;box-shadow:none;margin:0;padding:2px 18px 20px}
+#cabLogout{color:var(--burgundy)!important;border-color:#d8a7ad;background:#fff}
+#cabLogout:hover{background:#f9ecec}
+.cab-logout:hover{background:#f9ecec}
+.cabinet-sec .booking-item h4,.cabinet-sec .booking-item p{overflow-wrap:break-word}
 </style>
 </head>
 <body>
@@ -791,7 +803,7 @@ footer b{font-family:var(--sans);color:var(--milk);font-size:15px}
 
 <!-- ===================== CABINET ===================== -->
 <main class="view" id="view-cabinet">
-  <section>
+  <section class="cabinet-sec">
     <div class="wrap">
       <div class="kicker">Личный кабинет</div>
       <h2 class="sec">Кабинет клиента</h2>
@@ -823,8 +835,15 @@ footer b{font-family:var(--sans);color:var(--milk);font-size:15px}
         <div class="cab-user-meta"><b id="cabUserName">Мой кабинет</b><span id="cabUserEmail"></span></div>
         <button type="button" class="btn small ghost cab-logout" id="cabLogout">Выйти</button>
       </div>
-      <div class="about-grid" style="margin-top:18px">
-        <div class="panel light">
+      <div class="cab-bookings">
+        <h3 class="cab-h3">Мои записи</h3>
+        <div id="myBookings"></div>
+        <h3 class="cab-h3">Избранное</h3>
+        <div id="myFavs"></div>
+      </div>
+      <details class="cab-det">
+        <summary>Мои данные и уведомления</summary>
+        <div class="panel light cab-panel">
           <b style="font-family:var(--serif);font-size:20px;color:var(--green2)">Мои данные</b>
           <div style="margin-top:14px">
             <div class="field"><label>Имя</label><input class="inp" id="clName" placeholder="Как обращаться"></div>
@@ -851,13 +870,7 @@ footer b{font-family:var(--sans);color:var(--milk);font-size:15px}
           </div>
           <button class="btn small" id="ntSave">Сохранить настройки</button>
         </div>
-        <div>
-          <h3 style="font-size:24px;margin-bottom:14px">Мои записи</h3>
-          <div id="myBookings"></div>
-          <h3 style="font-size:24px;margin:26px 0 14px">Избранные услуги</h3>
-          <div id="myFavs"></div>
-        </div>
-      </div>
+      </details>
       </div>
     </div>
   </section>
